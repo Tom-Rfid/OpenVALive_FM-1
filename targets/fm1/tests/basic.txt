@@ -108,6 +108,28 @@ release ARP
 key 18 up
 wait 50
 expect bars 2
+# the creative FORCE: 50 % at power-on; ARP held + K1, by 10 %; under 0 %: VEL (the key's velocity); A's arpeggio
+# and the loop untouched
+expect force 50
+press ARP
+turn K1 3 5
+wait 50
+release ARP
+wait 50
+expect force 80
+press ARP
+turn K1 -12 5
+wait 50
+release ARP
+wait 50
+expect force 255
+press ARP
+turn K1 6 5
+wait 50
+release ARP
+wait 50
+expect force 50
+expect bars 2
 expect notes 4
 # REC on track 1 while playing: one note in
 turn SELECT -1
@@ -249,8 +271,8 @@ tap SEL
 release GLO
 wait 50
 expect map_open 1
-# MAP CONTROL: the pages (7 rows), MACRO, LIVE, EQ (12), then USER K1
-turn SELECT 19 5
+# MAP CONTROL: the pages (8 rows, DIST last), MACRO, LIVE, EQ (12), then USER K1
+turn SELECT 20 5
 wait 50
 turn PRESET 1 10
 wait 50
@@ -500,6 +522,16 @@ wait 50
 expect muted 1
 wavstop
 expect dropped 0
+# CLOCK OUT on: SEL + white key 9 (CKO), SEL let go first; kept by SAVE ALL below (CLOCK IN stays off)
+expect clock_out 0
+press SEL
+key w8 down 100
+wait 50
+release SEL
+key w8 up
+wait 50
+expect clock_out 1
+expect clock_in 0
 # SAVE + the 6th black key (SAVE ALL), SAVE let go first, then restart: the whole live set comes back (SAVE goes
 # in steps over about a second); SAVE tapped alone saves nothing
 tap SAVE
@@ -517,6 +549,8 @@ expect dirty 0
 reboot
 wait 700
 expect bpm 130
+expect clock_out 1
+expect clock_in 0
 expect track 0
 expect notes 4
 expect muted 1
