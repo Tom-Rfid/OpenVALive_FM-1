@@ -1,6 +1,9 @@
 # 20. Les sons et les touches de batterie
 
-PRESET fait défiler les 65 sons d'usine dans cet ordre (neuf familles par caractère, F1–F9 : ACID, BASS, DRUMS, PERC, LEAD, KEYS, SOFT, FX, DARK, les plus joués en premier dans chacune ; puis USER en « US » ; OCT− / OCT+ sautent de l'une à l'autre, SOUNDS choisit ceux que PRESET propose), puis USER 1–8 : le son d'une piste tel que tu l'as réglé (boutons, SOUND EDIT), gardé avec SAVE + touches blanches 9–16, rechargé avec SAVE + 1–8 ou PRESET. Leur nom dit d'où ils viennent : « U3 ACID 303 » (U = USER).
+PRESET fait défiler les 66 sons d'usine dans cet ordre (neuf familles par caractère, F1–F9 : ACID, BASS, DRUMS, PERC, LEAD, KEYS, SOFT, FX, DARK, les plus joués en premier dans chacune ; puis USER en « US » ; OCT− / OCT+ sautent de l'une à l'autre, SOUNDS choisit ceux que PRESET propose), puis USER 1–8 : le son d'une piste tel que tu l'as réglé (boutons, SOUND EDIT), gardé avec SAVE + touches blanches 9–16, rechargé avec SAVE + 1–8 ou PRESET. Leur nom dit d'où ils viennent : « U3 ACID 303 » (U = USER).
+
+L'ordre, les familles et les sons compilés viennent du `sounds.conf` d'OpenVALive CORE (une ligne par son ; `~` caché au départ, `-` laissé hors du firmware) : voir le guide des forks du CORE, section 3b. Un son garde son numéro quel que soit l'ordre.
+
 La piste 1 démarre sur **ACID 303** (pistes 2, 3, 4 : BASS, LEAD, DRUMS 808). A joue les sons de synthé et les sons
 USER qui contiennent un synthé. La même liste sur le FM-1 et le SMK-37. Chaque bouton et touche du FM-1 :
 [05](05-utilisation-fm1.md).
@@ -39,45 +42,46 @@ qui siffle de SCREECH, le son pur de WHALE, les deux scies d'INIT, une grosse ca
 | 24 | **PLATE** | F4 perc | une plaque de métal frappée qui résonne : deux carrés à un intervalle étrange dans un passe-bande qui chante, une longue résonance, chorus et écho sombre. |
 | 25 | **BLIP** | F4 perc | un tout petit carré, chaque note une hauteur et une brillance au hasard : des motifs rapides et glitchés derrière le mix. |
 | 26 | **DROPS** | F4 perc | des gouttes d'eau : un son rond dont la hauteur remonte en s'éteignant (le « ploc »), chacune un peu différente, un écho ; joué vite ou en arpège : un ruissellement. |
-| 27 | **LEAD** | F5 lead | mono legato : carré à largeur modulée + scie une octave au-dessus, vibrato, delay. |
-| 28 | **GOA LEAD** | F5 lead | le lead psytrance / goa : une scie et un carré une octave au-dessus, filtre résonant, vibrato, glissé, long écho. |
-| 29 | **HOOVER** | F5 lead | le « hoover » rave / hard techno : deux scies très écartées, les deux chorus, un glissé lent, saturé. |
-| 30 | **ARP** | F5 lead | taillé pour les arpèges rapides et hypnotiques : scie et carré, filtre claquant, corps court, un écho. |
-| 31 | **RAVE SAX** | F5 lead | le sax rave / house des années 90, cuivré : deux scies proches, le filtre soufflé grand ouvert à l'attaque puis qui se pose (le « blat » d'un cuivre), la hauteur qui monte dans la note, un souffle, de la saturation, vibrato, un écho. |
-| 32 | **BRASS** | F5 lead | le filtre s'ouvre après l'attaque, comme un souffle. |
-| 33 | **BAGPIPE** | F5 lead | une cornemuse électro : deux scies à une quarte (le bourdon sous le chalumeau), un filtre nasillard résonant, saturée, tenue. |
-| 34 | **INIT** | F5 lead | deux scies légèrement désaccordées : un départ neutre pour SOUND EDIT. |
-| 35 | **STAB** | F6 keys | le « stab » d'accord house / techno : deux scies et un peu de sub, une attaque de filtre claquante, puis un corps qui tient avec les touches, chorus, un écho. Joue des accords. |
-| 36 | **DEEP STAB** | F6 keys | le stab deep house, plus rond et plus chaud que STAB : carré et scie, un claquement de filtre doux, un corps qui tient avec les touches. |
-| 37 | **DUB CHORD** | F6 keys | l'accord dub techno : deux scies, un filtre sombre et feutré, un corps court jeté dans un long écho sombre qui tourne. Joue des accords, courts. |
-| 38 | **POLY** | F6 keys | des accords chauds façon Juno : deux scies légèrement désaccordées, filtre à moitié ouvert, attaque douce, les deux chorus. |
-| 39 | **ORGAN** | F6 keys | triangle + carré une octave au-dessus + sub, chorus II en guise de cabine tournante. |
-| 40 | **VINTAGE KEYS** | F6 keys | un piano électrique des années 70 : une attaque de cloche qui s'éteint, plus sombre joué doux, un trémolo lent et le chorus I. |
-| 41 | **LUTE** | F6 keys | un luth électro sombre : une note pincée et sa quinte (les modes anciens), un claquement résonant, un phaser lent, un écho sombre. |
-| 42 | **PAD** | F7 doux | attaque lente, filtre qui bouge, chorus façon Juno, delay. |
-| 43 | **STRINGS** | F7 doux | ensemble de cordes : scies désaccordées, attaque lente, les deux chorus. |
-| 44 | **DEEP PAD** | F7 doux | sombre et lent : deux scies et le sub, un filtre bas qui respire sur un LFO lent, longues attaque et relâche, les deux chorus. |
-| 45 | **STRINGS 70** | F7 doux | l'orgue à cordes des années 70 : deux scies proches, une attaque douce, les deux chorus à fond (l'ensemble) et un phaser lent. |
-| 46 | **CHOIR** | F7 doux | des scies désaccordées dans un passe-bande autour de la voix, un souffle lent, vibrato, les deux chorus : le chœur synthétique des breaks. |
-| 47 | **SWEEP** | F7 doux | le pad à travers le phaser. |
-| 48 | **FLUTE** | F7 doux | une flûte à bec dans une grotte : un triangle rond, du souffle, une attaque douce, vibrato, un long écho sombre. |
-| 49 | **WHALE** | F7 doux | un son pur qui glisse pendant des secondes d'une note à l'autre, balancement lent, échos lointains. Jouer legato, grave. |
-| 50 | **RISER** | F8 FX | bruit et scie, entendus tout de suite, filtre et hauteur (une octave) qui montent pendant environ 8 s tant que la note est tenue (4 mesures à 120 BPM), puis restent en haut. |
-| 51 | **DOWNLIFTER** | F8 FX | l'inverse : ouvert et une octave plus haut, il descend et s'éteint en environ 8 s (tenu). |
-| 52 | **NOISE** | F8 FX | du bruit blanc dans un passe-bas, tenu : K1 (cutoff) l'ouvre pour faire ta propre montée. |
-| 53 | **ZAP** | F8 FX | la hauteur plonge de deux octaves en un éclair, un petit écho. |
-| 54 | **LASER** | F8 FX | une plongée plus longue, le filtre qui chante en descendant, des échos qui le font voler. |
-| 55 | **DUB SIREN** | F8 FX | la sirène dub : un carré qui monte et descend sur un LFO lent, dans un long écho. Tenir une note. |
-| 56 | **SHAKER** | F8 FX | du bruit passe-haut qui pulse à la double croche (un LFO au tempo) : une boucle de charley à tenir. |
-| 57 | **RAIN** | F8 FX | la pluie : un bruit clair dans un passe-bande, des gouttes par un niveau et un filtre aléatoires rapides ; plus aigu, plus fine. Le chorus l'élargit. |
-| 58 | **THUNDER** | F8 FX | le tonnerre : du bruit dans un passe-bas fermé qui monte et gronde ; les notes graves font le boum (le sub), une note frappée fort claque. Tiens-la pour un long roulement. |
-| 59 | **DRONE** | F9 sombre | un carré une octave plus bas sous une scie, un filtre qui respire sur une demi-minute. Tenir un accord. |
-| 60 | **RUMBLE** | F9 sombre | le « rumble » techno sous la grosse caisse : un sub sombre et un peu de bruit, le filtre bas, un écho sombre qui se réinjecte. |
-| 61 | **WIND** | F9 sombre | bruit filtré : les touches déplacent la bande, un LFO lent respire. |
-| 62 | **HOLD** | F9 sombre | la cale d'un navire : craquements, la coque qui gémit, longs échos. |
-| 63 | **CREAK** | F9 sombre | une porte ou une coque qui grince : une scie grave dans un passe-bande serré, découpée en grains, la hauteur qui ploie lentement ; lent ça gémit, fort ça craque. |
-| 64 | **GRUNGE** | F9 sombre | scies désaccordées et sub, très saturées, phaser et bitcrusher. |
-| 65 | **SCREECH** | F9 sombre | crissement métallique : un filtre au bord du sifflement, balayé et écrasé. |
+| 27 | **TRIBAL** | F4 perc | un tambour à main (djembé, tom) : la hauteur tombe de quelques demi-tons à la frappe, une claque de bruit, une peau courte ; chaque coup un peu différent, plus doux joué léger. |
+| 28 | **LEAD** | F5 lead | mono legato : carré à largeur modulée + scie une octave au-dessus, vibrato, delay. |
+| 29 | **GOA LEAD** | F5 lead | le lead psytrance / goa : une scie et un carré une octave au-dessus, filtre résonant, vibrato, glissé, long écho. |
+| 30 | **HOOVER** | F5 lead | le « hoover » rave / hard techno : deux scies très écartées, les deux chorus, un glissé lent, saturé. |
+| 31 | **ARP** | F5 lead | taillé pour les arpèges rapides et hypnotiques : scie et carré, filtre claquant, corps court, un écho. |
+| 32 | **RAVE SAX** | F5 lead | le sax rave / house des années 90, cuivré : deux scies proches, le filtre soufflé grand ouvert à l'attaque puis qui se pose (le « blat » d'un cuivre), la hauteur qui monte dans la note, un souffle, de la saturation, vibrato, un écho. |
+| 33 | **BRASS** | F5 lead | le filtre s'ouvre après l'attaque, comme un souffle. |
+| 34 | **BAGPIPE** | F5 lead | une cornemuse électro : deux scies à une quarte (le bourdon sous le chalumeau), un filtre nasillard résonant, saturée, tenue. |
+| 35 | **INIT** | F5 lead | deux scies légèrement désaccordées : un départ neutre pour SOUND EDIT. |
+| 36 | **STAB** | F6 keys | le « stab » d'accord house / techno : deux scies et un peu de sub, une attaque de filtre claquante, puis un corps qui tient avec les touches, chorus, un écho. Joue des accords. |
+| 37 | **DEEP STAB** | F6 keys | le stab deep house, plus rond et plus chaud que STAB : carré et scie, un claquement de filtre doux, un corps qui tient avec les touches. |
+| 38 | **DUB CHORD** | F6 keys | l'accord dub techno : deux scies, un filtre sombre et feutré, un corps court jeté dans un long écho sombre qui tourne. Joue des accords, courts. |
+| 39 | **POLY** | F6 keys | des accords chauds façon Juno : deux scies légèrement désaccordées, filtre à moitié ouvert, attaque douce, les deux chorus. |
+| 40 | **ORGAN** | F6 keys | triangle + carré une octave au-dessus + sub, chorus II en guise de cabine tournante. |
+| 41 | **VINTAGE KEYS** | F6 keys | un piano électrique des années 70 : une attaque de cloche qui s'éteint, plus sombre joué doux, un trémolo lent et le chorus I. |
+| 42 | **LUTE** | F6 keys | un luth électro sombre : une note pincée et sa quinte (les modes anciens), un claquement résonant, un phaser lent, un écho sombre. |
+| 43 | **PAD** | F7 doux | attaque lente, filtre qui bouge, chorus façon Juno, delay. |
+| 44 | **STRINGS** | F7 doux | ensemble de cordes : scies désaccordées, attaque lente, les deux chorus. |
+| 45 | **DEEP PAD** | F7 doux | sombre et lent : deux scies et le sub, un filtre bas qui respire sur un LFO lent, longues attaque et relâche, les deux chorus. |
+| 46 | **STRINGS 70** | F7 doux | l'orgue à cordes des années 70 : deux scies proches, une attaque douce, les deux chorus à fond (l'ensemble) et un phaser lent. |
+| 47 | **CHOIR** | F7 doux | des scies désaccordées dans un passe-bande autour de la voix, un souffle lent, vibrato, les deux chorus : le chœur synthétique des breaks. |
+| 48 | **SWEEP** | F7 doux | le pad à travers le phaser. |
+| 49 | **FLUTE** | F7 doux | une flûte à bec dans une grotte : un triangle rond, du souffle, une attaque douce, vibrato, un long écho sombre. |
+| 50 | **WHALE** | F7 doux | un son pur qui glisse pendant des secondes d'une note à l'autre, balancement lent, échos lointains. Jouer legato, grave. |
+| 51 | **RISER** | F8 FX | bruit et scie, entendus tout de suite, filtre et hauteur (une octave) qui montent pendant environ 8 s tant que la note est tenue (4 mesures à 120 BPM), puis restent en haut. |
+| 52 | **DOWNLIFTER** | F8 FX | l'inverse : ouvert et une octave plus haut, il descend et s'éteint en environ 8 s (tenu). |
+| 53 | **NOISE** | F8 FX | du bruit blanc dans un passe-bas, tenu : K1 (cutoff) l'ouvre pour faire ta propre montée. |
+| 54 | **ZAP** | F8 FX | la hauteur plonge de deux octaves en un éclair, un petit écho. |
+| 55 | **LASER** | F8 FX | une plongée plus longue, le filtre qui chante en descendant, des échos qui le font voler. |
+| 56 | **DUB SIREN** | F8 FX | la sirène dub : un carré qui monte et descend sur un LFO lent, dans un long écho. Tenir une note. |
+| 57 | **SHAKER** | F8 FX | du bruit passe-haut qui pulse à la double croche (un LFO au tempo) : une boucle de charley à tenir. |
+| 58 | **RAIN** | F8 FX | la pluie : un bruit clair dans un passe-bande, des gouttes par un niveau et un filtre aléatoires rapides ; plus aigu, plus fine. Le chorus l'élargit. |
+| 59 | **THUNDER** | F8 FX | le tonnerre : du bruit dans un passe-bas fermé qui monte et gronde ; les notes graves font le boum (le sub), une note frappée fort claque. Tiens-la pour un long roulement. |
+| 60 | **DRONE** | F9 sombre | un carré une octave plus bas sous une scie, un filtre qui respire sur une demi-minute. Tenir un accord. |
+| 61 | **RUMBLE** | F9 sombre | le « rumble » techno sous la grosse caisse : un sub sombre et un peu de bruit, le filtre bas, un écho sombre qui se réinjecte. |
+| 62 | **WIND** | F9 sombre | bruit filtré : les touches déplacent la bande, un LFO lent respire. |
+| 63 | **HOLD** | F9 sombre | la cale d'un navire : craquements, la coque qui gémit, longs échos. |
+| 64 | **CREAK** | F9 sombre | une porte ou une coque qui grince : une scie grave dans un passe-bande serré, découpée en grains, la hauteur qui ploie lentement ; lent ça gémit, fort ça craque. |
+| 65 | **GRUNGE** | F9 sombre | scies désaccordées et sub, très saturées, phaser et bitcrusher. |
+| 66 | **SCREECH** | F9 sombre | crissement métallique : un filtre au bord du sifflement, balayé et écrasé. |
 
 Sur un son de synthé, les quatre boutons SOUND sont CUTOFF, RESO, ENV, FX (delay) ; SOUND EDIT (ARP + SEL) ouvre
 tous les paramètres.
