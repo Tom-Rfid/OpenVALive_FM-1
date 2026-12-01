@@ -1,5 +1,14 @@
 # Changelog
 
+## 1 December 2026 — branch evo (preview, not released): CORE evo
+
+- OpenVALive CORE evo: the **DIST** page (MODE TUBE / HARD / FOLD, DRIVE, CRUSH, VOLUME), **motion lanes** (ARP held +
+  K2), the creative **FORCE** (ARP held + K1), CLOCK IN / OUT kept by SAVE ALL and the clock sent while stopped
+  (CORE's CHANGELOG).
+- Simulator: `menus.txt` (8 pages, DIST, the new sound's page), `basic.txt` (FORCE, CLOCK OUT after a reboot),
+  `motion.txt` (new); 258 checks.
+- Docs: 05, 21 (the creative layer in detail, DIST, the clock), 22 (MCL, the DIST screen, keys-arp.png).
+
 # v0.1.1 — 27 November 2026
 
 - `fmhub.json`: the SMK-37 card (`smk37`: what, image docs/img/smk37-card.png, install, guide). The firmware is 0.1.0's.
