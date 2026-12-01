@@ -73,7 +73,7 @@ select it.
 | MASTER | volume |
 
 The four tracks start as a band: **1 ACID 303** (mono, glide, accents), **2 BASS** (mono, glide), **3 LEAD** (mono,
-vibrato), **4 DRUMS 808**. PRESET shows the sounds in this order: ACID 303, the basses, the five drum kits, the leads
+vibrato), **4 DRUMS 808**. PRESET shows the sounds in this order: ACID 303, the basses, the seven drum kits, the leads
 and keys, the pads, the textures, INIT last, then USER 1–8. Each track has its own engines and its own effects. There are 11 synth voices in all, which keeps
 the CPU safe when all four tracks play.
 
