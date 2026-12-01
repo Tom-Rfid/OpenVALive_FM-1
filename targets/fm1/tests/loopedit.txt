@@ -1,4 +1,4 @@
-# LOOP EDIT (HOME + key 15): a loop of 3 notes, then one moved, one taken out, one added; a screenshot
+# LOOP EDIT (HOME + the 4th black key, C#4): a loop of 3 notes, then one moved, one taken out, one added; a screenshot
 #   targets/fm1/build/host/openvalive_host targets/fm1/tests/loopedit.txt targets/fm1/build/loopedit
 master 3000
 wait 1050
@@ -25,10 +25,10 @@ tap PLAY
 wait 100
 expect notes 3
 press HOME
-key 24 down 100
+key 8 down 100
 wait 50
 release HOME
-key 24 up
+key 8 up
 wait 200
 turn SELECT 1 10
 wait 50
@@ -43,5 +43,15 @@ expect notes 2
 tap EDIT
 wait 100
 expect notes 3
+# EDIT held + two keys: a chord on the note (two notes at the same place), EDIT let go adds nothing more
+press EDIT
+tapkey 11 100
+wait 100
+tapkey 14 100
+wait 100
+release EDIT
+wait 100
+expect notes 5
+shot loopedit_chord.png
 tap HOME
 wait 100

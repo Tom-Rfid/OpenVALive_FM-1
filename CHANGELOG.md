@@ -1,8 +1,258 @@
 # Changelog
 
+# v0.1.1 — 27 November 2026
 
+- `fmhub.json`: the SMK-37 card (`smk37`: what, image docs/img/smk37-card.png, install, guide). The firmware is 0.1.0's.
 
+## 26 November 2026 — CORE 8416fe9: MOOD per track, FX held aligns the tracks, a taken sound in green, BLEEP / METAL levels
 
+- MACRO renamed MOOD, each track its own; USER's knobs on the selected track keep a value per track; FX held + a knob:
+  the other tracks come to its value in five detents (mint bars); a sound taken: the title green with a check mark.
+- BLEEP 20 % louder, METAL 10 % softer. (CORE's CHANGELOG has the details.)
+
+## 20 November 2026 — the sounds levelled by measure; the slicer on a track; SEL and SEQ rearranged
+
+- Every synth sound levelled by measure (`tools/level_sounds.py`: a K-weighted level, each note by its loudest 100 ms,
+  to the median, 3 dB of headroom at the peak): 50 of 59 within 0.1 dB; it replaces the levels set by ear today.
+- SLICER: the selected track only (on A, the whole mix as before); OCT- / OCT+ while it runs: 1/4 … 1/64.
+- SEL layer: A VOL on the 6th white key, CLEAR TRACK on the 4th black key (red name), LOOP EDIT on the 3rd black key
+  (at once). SEL + SELECT: "SWAP TRACK" / "SELECT LINE" in the title; OCT- / OCT+ give it up.
+- SEQ layer in groups: the loops, SLICER, DELAY (time), FILTER shut / open, DRIVE, CRUSH, the cuts, OFF; the names
+  coloured by group. FX: the drum keys ORIGINAL / GM on the 6th / 7th white keys.
+- SEQ lit with FX and SEL; SAVE no longer lit for something to save (its SAVE ALL key blinks).
+- The C lines on the screen keyboard 2 pixels wide.
+- A setting kept at once (HELP AT START...) is written with the sound paused and tried again if the flash refuses.
+- SAVE can go in one step behind a fade (APP_SAVE_ONE_GO, the SMK-37).
+
+## 20 November 2026 — bigger key names on the screen keyboard
+
+- The keys' names on the screen keyboard in a 5x7 font (was 3x5): easier to read. The black keys are 20 % shorter
+  from the bottom, so the white keys' names sit under them.
+
+## 20 November 2026 — LOAD USER takes the sound at once
+
+- SAVE + white key 1–8 (LOAD USER) puts the sound on the line at once, also while its loop plays (it waited for SEL,
+  as a sound turned on PRESET does).
+
+## 20 November 2026 — sound levels evened out
+
+- Louder: DEEP SUB, ARP and DUB CHORD by 20 %; RUBBER, PLUCK, POLY, VINTAGE KEYS, LUTE and the whole F7 family (PAD,
+  STRINGS, DEEP PAD, STRINGS 70, CHOIR, SWEEP, FLUTE, WHALE) by 10 %.
+- Softer: PSY BASS by 20 %; the whole F9 family (DRONE, RUMBLE, WIND, HOLD, CREAK, GRUNGE, SCREECH) by 5 %.
+
+## 20 November 2026 — the package named openvalive-fm1
+
+- The release's firmware package is openvalive-fm1-X.Y.Z.fwsc (it was openvalive-X.Y.Z.fwsc): the machine is in its
+  name, as the SMK-37's. The rescue (recovery/) tells the unit from the file's name.
+
+## 20 November 2026 — the help pages go by themselves; GOA LEAD and METAL 10 % lower
+
+- The help pages go by themselves after three rounds (six pages, 18 s).
+- GOA LEAD and METAL 10 % lower.
+
+## 20 November 2026 — nine new families; SEL on the help pages turns them off
+
+- The 65 sounds in nine families, the most played first in each: ACID, BASS, DRUMS, PERC (short tones), LEAD, KEYS
+  (stabs, chords, keys), SOFT, FX, DARK (drones and the harsh ones); USER last. The sounds' numbers in saves are kept.
+- On the help pages SEL (NOTE on the SMK-37) turns HELP AT START off for good ("SEL: NO HELP AT START"), and that
+  press does nothing else (no tracks layer); another button closes them.
+
+## 20 November 2026 — LOOP REC on EDIT, SAVE on A, sounds
+
+- EDIT tapped while playing arms a loop take: the first note starts it (the line paints green), EDIT again or a menu
+  button ends it, and everything played since the first note becomes the loop, to the end of the take (Live Core:
+  LIVE_CAPTURE_ARM, LIVE_CAPTURE b = 1). EDIT held + notes is still the punch, over what was there.
+- SAVE + SU1–SU8 on A keeps A's own sound (it took the last track's).
+- CLICK, DROPS and BLIP longer and louder, DUB CHORD as loud as the other chords, RAVE SAX brassier (two saws, the
+  filter blown open on the attack, the pitch scooping up, drive).
+
+## 20 November 2026 — help page KEY COLOURS redrawn; doc 22 and the README at a glance
+
+- KEY COLOURS shows do ré mi (do# ré# neutral) in each colour; pink reads ON RELEASE, LET GO BTN MENU FIRST, THEN KEY,
+  with green arrows up.
+- Doc 22 (EN / FR): the key colours, the help pages, every layer with its keys' names, the buttons, the set-up
+  menus and the sound families, with the firmware's screens; the README shows it at a glance.
+
+## 20 November 2026 — help pages at start
+
+- After the logo, two help pages in turn every 3 s: KEY COLOURS (blue set-up screens, pink on release, mint ready)
+  and IN PLAY (EDIT: push FULL LOOP AT END, hold PART LIVE LOOP; REC: LIVE OVERDUB, adds notes on top). Notes and
+  SEL (NOTE on the SMK-37) leave them up; any other button or a knob closes them and does its job. A logo cut short
+  skips them. OPTION CONTROL: HELP AT START ON / OFF (in a byte that was padding: the settings format stays OLSF).
+
+## 20 November 2026 — key names on the screen keyboard
+
+- The screen keyboard writes each key's name, 3 characters at most, stacked down the key in a 3x5 font (white keys
+  at the bottom, every name starting on the same line; black keys at the top). Some names are coloured: E3–E5 and
+  SV1–SV8 yellow, STP / FX's RST / T-1 / O- red, HOME's RST / T+1 / O+ green. A dark orange line marks each C.
+- SAVE ALL moves to the 6th black key (F#4), between LOAD 8 and SAVE 1.
+
+## 20 November 2026 — WORLD family, RAVE SAX, LUTE, FLUTE, BAGPIPE, DROPS (65 sounds)
+
+- New family **WORLD** (instruments in the module's electro / underground style): RAVE SAX, LUTE, FLUTE, BAGPIPE.
+  DROPS (water drops) joins MINIMAL. Nine factory families F1–F9, then USER shown as "US".
+- Settings OLSF: the drum kits and USER sounds 5 higher, OLSE / OLSD moved (hidden sounds, USER origins too).
+
+## 20 November 2026 — USER sounds named after their origin
+
+- A USER sound shows the factory sound it was made from: "U3 ACID 303" (in place of "F9 USER 3"); one kept before
+  shows "U3 -- NA --". Settings OLSE (OLSD moved, the origins unknown).
+
+## 20 November 2026 — SLICER, LOOP 1/32 by OCT+, effects at once
+
+- PERFORM key 6 is the **SLICER** (the whole mix cut in 1/16s on the beat, smoothed edges). LOOP 1/32 has no key:
+  OCT+ from LOOP 1/16 reaches it, OCT- comes back.
+- On a track, only the loops are valid on release (SEQ let go first); the effects and breaks (SLICER, filters, delay,
+  DRIVE, CRUSH, BREAK, SOLO...) act at once: hold = while held, tap = latched.
+
+## 20 November 2026 — 12 new sounds (60), families by style and dynamics
+
+- New: PLATE (struck metal sheet), DUB CHORD, DEEP STAB, DEEP PAD, RUMBLE (deep, dub, underground), BOOM (808-style
+  bass), RUBBER, BLEEP, CLICK (minimal), SQUELCH (between acid and techno), GOA LEAD, HOOVER (psytrance, rave).
+- Families: ACID, BASSES, DRUMS, PUNCH (leads, stabs, keys: GOA LEAD, HOOVER, ARP join), MINIMAL (RUBBER, BLEEP,
+  CLICK, BLIP, METAL), UNDER (deep, dub, underground), SFX (ZAP and LASER join the transitions), SOFT, USER.
+- Settings OLSD: the drum kits and USER sounds 12 higher, older settings moved (hidden sounds too).
+
+## 20 November 2026 — CAPTURE only on an empty track, METAL rings
+
+- CAPTURE's green line (EDIT blinking fast) starts only on a track without a loop: after a REC take, the next note
+  no longer starts it. Simulator script capture.txt.
+- METAL rings on while held and after (longer decay and release, a little chorus and echo).
+
+## 20 November 2026 — STAB, PLUCK, RISER
+
+- STAB and PLUCK hold with the keys (a body after the attack, a longer release) instead of a 200 ms blip; RISER is
+  heard at once (shorter attack, the filter a little open).
+
+## 20 November 2026 — CAPTURE shows what it takes; clips in less RAM
+
+- Playing on the selected track (not recording), from the first note the line paints green as the playhead goes (what
+  CAPTURE would take: you see when the loop comes round), the red infinity sign shows and EDIT blinks fast; CAPTURE
+  (EDIT tapped) puts the line back at once. A stop, REC or another line ends it too.
+- Clips keep their notes in one pool (160 notes for the 14): 3 KB of RAM less.
+
+## 20 November 2026 — REC + key 1: RESET
+
+- REC is a layer too: REC + the leftmost white key, REC let go first, RESETs (clears) the selected track's loop (ENV
+  undoes it). REC alone now acts on release.
+
+## 20 November 2026 — families: PSY BASS with the basses, PSY before USER
+
+- PSY BASS joins the basses (F2) and holds as long as the key. The psy hits (ZAP, LASER, BLIP, METAL, ARP) go to F8,
+  just before USER: ACID, BASSES, DRUMS, PUNCH, SFX, UNDER, SOFT, PSY, USER.
+
+## 20 November 2026 — no breathing
+
+- Lights and the screen keyboard: offered but not on = dim (steady), on = lit, a few blink fast (MUTE ALL...);
+  nothing breathes any more (keys, buttons, A VOL).
+
+## 20 November 2026 — boot screen, hints, HOME set-up keys, sounds
+
+- Fixed: on the FM-1 a key played at power-on did not end the boot screen (keys read between frames).
+- "REC (arrow down) PLAY FIRST": green, 1.6 s. A layer button held, its title gone: the header stays empty.
+- Stopped: the tracks' notes mint. CAPTURE: "LOOP CAPTURED T1" in green, the line cyan a moment.
+- The red infinity sign shows while EDIT is held playing (a loop being made), in place of PLAY.
+- HOME: OPTIONS on white key 7, SOUNDS on 8, LOOP EDIT on the 4th black key.
+- SOUNDS screen: the families' names stay on their lines, the chosen sound's name on top.
+- SCREECH 20 % lower; PSY BASS redone (two saws, strong sub, driven, a little sustain).
+
+## 20 November 2026 — scroll bars, NEXT PAGE
+
+- MAP CONTROL, OPTION CONTROL and SOUND EDIT show a scroll bar on the right when their list is longer than the screen.
+- The menus' last line is "→ NEXT PAGE" (was MENU); on it, the help says "<- PRESET ->".
+
+## 20 November 2026 — SAVE ALL is a key
+
+- SAVE alone saves nothing any more: SAVE + the 1st black key = **SAVE ALL** (blinking when something is to be
+  saved). Every SAVE-layer key is valid on release (SAVE let go first): LOAD USER 1–8, SAVE USER 1–8, SAVE ALL.
+- On a screen keyboard: LOAD keys violet when they hold a sound, grey when empty.
+
+## 20 November 2026 — SAVE in steps, lights by meaning
+
+As OpenVALive CORE: SAVE without the long freeze (in steps, only what changed), SAVE not lit by a mute, FX / SEL lit,
+ARP / SEQ / GLO breathing over 2 s, EDIT lit while playing, A VOL valid on release. Simulator scripts updated.
+
+## 20 November 2026 — LOAD / SAVE keys
+
+- SAVE + white keys 1–8 **LOAD** USER 1–8 on the selected line, 9–16 **SAVE** (was 1–8); GLO: titles LOAD / SAVE.
+- Screen keyboard (KEYS ON SCREEN): held keys yellow, muted tracks red, SAVE keys pink. Simulator script updated.
+
+## 20 November 2026 — boot screen, PERFORM's title
+
+- Fixed: a key pressed right at power-on played but the boot logo stayed; any key or button now ends it.
+- SEQ (PERFORM) held: the title is "∞ DIV / FILTER".
+- OPTION CONTROL: **PLAY MODE** LIVE (default) / FULL MIDI. Doc 21: the FM-1 ↔ SMK-37 controls side by side.
+
+## 20 November 2026 — brighter glow, breathing keys
+
+- `APP_DIM_LEVELS`: the dim lights 2.5× brighter; under a layer button the keys it offers breathe over a second.
+
+## 20 November 2026 — HOME keys 8–10, titles, REC / CAPTURE while playing
+
+- HOME + white keys 8 / 9 / 10: SOUNDS, LOOP EDIT, OPTIONS; titles: green check when taken, red when given up,
+  gone when another key is pressed; REC and CAPTURE need PLAY; OCT -/+ in SOUNDS.
+
+## 19 November 2026 — SEL valid on release, lights, drum levels
+
+- SEL + white keys 6–16 valid on release; muted tracks blink fast, MUTE ALL lit; SEL blinks while a sound waits;
+  infinity sign in place of PLAY while loops play; kick +10 %, D# keys −10 %, G# keys −20 %.
+
+## 19 November 2026 — LOOP EDIT chords, UNDER
+
+- LOOP EDIT: EDIT held + keys = a chord on the note. F7 renamed UNDER. The recording's infinity sign appears with
+  the pink line, left of REC.
+
+## 19 November 2026 — 12 new sounds, families by character
+
+- Psytrance and transitions: TALK, PSY BASS, ZAP, LASER, BLIP, METAL, ARP, CHOIR, NOISE, RISER, DOWNLIFTER,
+  SHAKER. Families: ACID, PSY, BASSES, DRUMS, PUNCH, SFX, DARK, SOFT, USER.
+
+## 19 November 2026 — recording's pink from the first note
+
+- The pink line starts at the first note recorded (or the punch), to see where the take began and when to stop.
+
+## 19 November 2026 — lights checked, PAN
+
+- Every layer's key lights checked; SAVE held lights the USER slots; the set-up screens light their buttons; SOUND
+  EDIT and LOOP EDIT close with any menu button. MAP CONTROL target PAN: stereo on a knob.
+
+## 19 November 2026 — new sounds, MAP CONTROL, OPTION CONTROL, EQ page
+
+- THUNDER, RAIN, CREAK, STRINGS 70, VINTAGE KEYS; nine families (KEYS and SFX added, USER last).
+- MAP CONTROL (GLO + SEL): the pages' order, hide a page, the knobs of MACRO, LIVE, EQ and USER; EDIT = default.
+- OPTION CONTROL (HOME + key 16): PERC 1–4 (each D# / G# drum key its own sound, new bells and triangle), the page
+  a new sound brings per track.
+- EQ page: BASS, MID, TREBLE, MID FREQ on the whole mix.
+- Playhead green on a red / pink line; a LOOP left on another track is let go by SEQ tapped. Tests: menus.txt,
+  loopstop.txt.
+
+## 19 November 2026 — A VOL, MUTE ALL moved
+
+- SEL + first black key (F#3): MUTE ALL, blinking fast while all are out (white key 5 is free now).
+- SEL + fourth black key (C#4): **A VOL**, the levels brought together over the longest loop, then it stops.
+- SOUNDS: "3/5" under the family names. Test plan: tested on the latest FM-1 revision (no logo under the screen).
+
+## 19 November 2026 — SOUNDS and SETTINGS tidied
+
+- SOUNDS: place / family / ON-HIDDEN under the title, family names in colour, coloured help (SEL ON/OFF, OCT +/-,
+  arrow down MENU: OUT). SETTINGS: DRUM KEYS drawn as the two keys (violet = in use; FX + key 15 / 16 still switch
+  it live), KEYS ON SCREEN ON green / OFF red.
+
+## 19 November 2026 — SOUNDS: one line a family
+
+- SOUNDS stays open with HOME let go; one line a family (green all offered, blue “F2” some, red line none), a bottom
+  MENU line to switch to SETTINGS (PRESET or OCT), any menu button closes and saves. SETTINGS has the MENU line too.
+
+## 19 November 2026 — SOUNDS (favourites)
+
+- HOME + key 14: **SOUNDS**, the sounds PRESET offers, family by family (green offered, red hidden; OCT− / OCT+ the
+  whole family). PRESET and the family jumps skip what is hidden and the families left empty. The set-up keys blink
+  slowly while HOME is held.
+## 19 November 2026 — STAB, POLY, DRUM EQ
+
+- Two sounds: **STAB** (house / techno chord stab, with the leads and keys) and **POLY** (warm Juno-style chords,
+  with the pads). 31 sounds; the drum kits and USER sounds 2 higher (settings OLS9, older ones moved by themselves).
+- **DRUM EQ** page (red), on a drum track only: BASS, TREBLE, the kick's and the hats' levels.
 ## 19 November 2026 — titles held, ARP %, recording shown, drums louder; recovery scripts
 
 - A layer button held keeps its title; gestures show ↑ and the button; ARP shows the % a key gives, a tap chooses

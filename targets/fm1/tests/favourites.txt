@@ -1,0 +1,34 @@
+# SOUNDS (HOME + key 12, HOME let go): F2 hidden with OCT-, SEL on a sound, the NEXT PAGE line to OPTIONS and back
+# out with a menu button; then OCT+ from F1 skips F2 (BASSES) to the drums (sound 60, the first kit); screenshots
+master 3000
+wait 3600
+press HOME
+key 12 down 100
+wait 50
+release HOME
+key 12 up
+wait 200
+shot fav1.png
+turn SELECT 1 10
+wait 50
+tap OCT-
+wait 50
+turn SELECT 2 10
+wait 50
+turn PRESET 2 10
+wait 50
+tap SEL
+wait 100
+shot fav2.png
+turn SELECT 9 10
+wait 50
+turn PRESET 1 10
+wait 200
+shot fav3.png
+tap HOME
+wait 100
+turn PRESET 1 10
+wait 50
+tap OCT+
+wait 50
+expect preset 60

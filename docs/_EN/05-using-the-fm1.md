@@ -12,26 +12,29 @@ This page is the quick reference. How the loops, CAPTURE and the Creative Engine
 |---|---|
 | **Keys** | play the selected track, with velocity; also out over USB-MIDI (channel 1) |
 | **SELECT** (turn) | track 1 to 4 |
-| **PRESET** (turn) | sound of the track: in this order: ACID 303, BASS, SUB, the 5 drum kits (808, 909, TIGHT, LOFI, IRON), LEAD, PLUCK, BRASS, ORGAN, PAD, STRINGS, SWEEP, GRUNGE, SCREECH, DRONE, WIND, HOLD, WHALE, INIT, then USER 1–8 |
+| **PRESET** (turn) | sound of the track: the 65 factory sounds family by family (ACID, BASS, DRUMS, PERC, LEAD, KEYS, SOFT, FX, DARK: [20](20-sounds-and-drum-keys.md)), then USER 1–8 |
 | **ALGO** (turn) | tempo, 20 to 300 BPM |
 | **K1..K4** | the knob page (below) |
-| **FX** | next knob page (SOUND orange / MACRO cyan / LIVE mint / SETUP pink / USER violet) |
-| **SEL** | held: the tracks layer (below); pressed: takes a sound waiting (**+SEL**); held + SELECT: point at a line, let go: select it — from A (SEL lit): **swap** A and that track (sounds, effects, octaves; ENV on the track swaps back) |
+| **FX** | next knob page (SOUND orange / MOOD cyan / LIVE mint / SETUP pink / USER violet) |
+| **SEL** | held: the tracks layer (below); pressed: takes a sound waiting (**+SEL**); held + SELECT: point at a line, let go: select it — from A (SEL lit): **swap** A and that track (sounds, effects, octaves; ENV on the track swaps back). The title says it ("SWAP TRACK A <> T2", "SELECT LINE T3"; the screen keyboard steps aside); OCT− or OCT+ with SEL still held gives it up, SELECT starts again |
 | **SELECT past track 4** | **A**, the live line: the keys play A's own sound live (PRESET), not recorded; ARP tapped = arpeggio UP / DOWN / UP-DOWN / RANDOM; gestures act on every track |
 | **PLAY** | play / stop |
-| **REC** | record into the track (starts playing); a take is one undo step |
-| **EDIT** | tapped: **CAPTURE** (the phrase just played becomes the loop); held + keys while playing: **PUNCH** (records over, replacing, until EDIT is let go; EDIT flickers while recording) |
+| **REC** | record into the track while playing (on release); a take is one undo step. **REC + the leftmost white key, REC let go first: RESET** the selected track's loop (ENV undoes it) |
+| **EDIT** | tapped while playing: **LOOP REC** ("FULL LOOP AT END"): EDIT blinks fast and the red infinity sign shows, the **first note** starts the take (the line paints green as the playhead goes), and **EDIT** again, or a menu button (SEL, SEQ, ARP, GLO, HOME, SAVE, FX, PLAY, REC), ends it: everything played since the first note becomes the track's loop, its length rounded to 1, 2, 4 or 8 bars; EDIT with no note: nothing; held + keys while playing: **PUNCH** (records over, replacing, until EDIT is let go; EDIT flickers while recording) |
 | **ENV / LFO** | UNDO / REDO (8 steps) of the selected track; none on A (live only) |
-| **SAVE** | saves the whole live set (sounds, loops, scenes, tempo...) on release; lit when something changed |
-| **SAVE + white key 1–8** | keeps the track's sound as USER 1–8 |
-| **SEL + REC / SEL + PLAY** | metronome (REC from stop counts one bar in) / tap tempo |
+| **SAVE** + **6th black key** (F#4, between LOAD 8 and SAVE 1), SAVE let go first | **SAVE ALL**: the whole live set (sounds, loops, scenes, tempo...), in steps over about a second, only what changed; the key blinks when something is to be saved, SAVE blinks while it saves. SAVE alone saves nothing (SAVE itself is no longer lit for something to save: the 6th black key under it blinks) |
+| **SAVE + white key 1–8** / **9–16**, SAVE let go first | **LOAD** USER 1–8 on the selected line, at once even while its loop plays (on a screen keyboard: violet = a sound to load, grey = empty) / **SAVE** the line's sound as USER 1–8 (on A: A's own sound) (pink; mint / pink in turn = one there already, replaced) |
+| **SEL + REC / SEL + PLAY** | metronome / tap tempo. REC and LOOP REC (EDIT) only while playing: at STOP, “PLAY FIRST” |
 | **HOME held at power-on** | safe start: the saved set is not loaded |
 | **HOME** + white key 1 / 2 / 3, HOME let go first | PANIC / RESTART (every track from its start) / STOP ALL |
 | **FX** + white key 1, FX let go first | the line's reset: effects off, unmuted, octave 0, level unity |
-| **FX** + white key 15 / 16, FX let go first | drum keys ORIGINAL / GM ([20](20-sounds-and-drum-keys.md)), kept at once |
-| **HOME** + white key 16, HOME let go first | the settings: DRUM KEYS, DRUM D#, DRUM G#, KEYS ON SCREEN |
-| **PRESET**, then OCT− / OCT+ within 2 s (or while a sound waits for SEL) | jump to the previous / next **family** of sounds, shown before the name: F1 acid, F2 basses, F3 drums, F4 leads and keys, F5 pads, F6 textures, F7 USER |
-| **HOME** + white key 15, HOME let go first | **LOOP EDIT** of the selected track: SELECT goes from note to note (it sounds), a key gives it its pitch, K1 position (1/16), K2 length, K3 velocity, K4 pitch; REC takes the note out, EDIT adds one a 1/16 later; PLAY plays on; HOME or SEL back. The whole edit is one UNDO (ENV) |
+| **FX** + white key 6 / 7 (D4 / E4), FX let go first | drum keys ORIGINAL / GM ([20](20-sounds-and-drum-keys.md)), kept at once |
+| **HOME** + white key 7 (E4), HOME let go first | **OPTION CONTROL**: DRUM KEYS (ORIGINAL / GM), **PERC 1–4** (each D# / G# key of the drum keyboard its own percussion: G#3, D#4, G#4, D#5; COWBELL, CLAP, TRIANGLE, RIM, PEDAL HAT, BELL HIGH, BELL LOW, TRI MUTE, TAMBOURINE, CLAVES), KEYS ON SCREEN, **HELP AT START** (the help pages after the logo), **T1–T4 / A NEW SOUND** (the page a new sound on that line brings: KEEP or a page). EDIT: the row's default |
+| **GLO + SEL** | **MAP CONTROL**: the knob pages in FX's order (PRESET moves one, ALGO shows / hides it), then what K1–K4 do on MOOD, LIVE, EQ and USER (PRESET the target, ALGO the option; a changed one in cyan). Among the targets **PAN**: a knob puts a track left / right in the stereo field (notched in the middle), the FM-1's stereo control. EDIT: the row's default. The last row of SOUNDS, MAP CONTROL and OPTION CONTROL (MENU) goes from one to the next with PRESET or OCT; any menu button closes and keeps |
+| **PRESET**, then OCT− / OCT+ within 2 s (or while a sound waits for SEL) | jump to the previous / next **family** of sounds, shown before the name: F1 ACID, F2 BASS, F3 DRUMS, F4 PERC (short tones), F5 LEAD, F6 KEYS (stabs, chords, keys), F7 SOFT (pads, strings, choir), F8 FX (risers, zaps, weather), F9 DARK (drones, the harsh ones), then USER |
+| **FX** (tap) on a drum track | the pages go round SOUND → MOOD → LIVE → SETUP → USER → **EQ** → **DRUM EQ** (red; the order and the pages shown: MAP CONTROL): K1 BASS, K2 TREBLE, K3 the kick's level, K4 the hats' (a synth track skips it) |
+| **HOME** + white key 8 (F4), HOME let go first | **SOUNDS**: which sounds PRESET offers. The screen stays open with HOME let go (both hands free). One line a family F1–F9: the whole line red = family hidden, “F2” blue = partly, green = all offered; a square a sound; on the chosen line, the chosen sound's name (and under the title its place “3/5”, its family and ON / HIDDEN). Each family's name takes its colour. SELECT the line, PRESET the sound, SEL offered (green) / hidden (red), OCT− / OCT+ the whole family hidden / offered. Last line **→ NEXT PAGE** (the help says "<- PRESET ->"): PRESET or OCT goes on to **MAP CONTROL** (OCT−: **OPTION CONTROL**), which have the same last line; a list longer than the screen has a scroll bar on the right. Any menu button (HOME, FX, ARP, SEQ, GLO, SAVE) closes and saves. A hidden sound still plays where it is; PRESET and the family jumps skip it |
+| **HOME** + the 4th black key (C#4), HOME let go first, or **SEL** + the 3rd black key (A#3), at once | **LOOP EDIT** of the selected track: SELECT goes from note to note (it sounds), a key gives it its pitch, K1 position (1/16), K2 length, K3 velocity, K4 pitch; REC takes the note out, EDIT adds one a 1/16 later, **EDIT held + keys** add notes at the same place (a chord); PLAY plays on; HOME or SEL back. The whole edit is one UNDO (ENV) |
 | **OCT− / OCT+** | octave of the selected line, −3 to +3 (T1..T4 and A each their own; a USER sound brings back its octave); a LOOP running: ×2 / ÷2 |
 | **MASTER** | volume |
 
@@ -42,19 +45,28 @@ This page is the quick reference. How the loops, CAPTURE and the Creative Engine
 | SOUND, synth | CUTOFF | RESO | ENV | FX (delay) |
 | SOUND, drums | TUNE | DECAY | CUTOFF | DRIVE |
 | SOUND, controller mode | CC 74 | CC 71 | CC 75 | CC 94 |
-| MACRO (all tracks) | ENERGY | SPACE | TENSION | DENSITY |
+| MOOD (the selected track's own) | ENERGY | SPACE | TENSION | DENSITY |
 | LIVE | MORPH (between the last two scenes recalled) | SWING | PUMP (sidechain) | LEVEL (0–100, 67 = unity) |
 | SETUP (preparation) | MIDI IN | XFADE (cut, 1, 2, 4 bars) | QUANTIZE | BARS (1–8; bars added repeat the loop) |
-| USER (the CONTROL MAP) | what you gave them | | | |
+| USER | what you gave them (MAP CONTROL) | | | |
+| EQ (the master, orange) | BASS (±12 dB, 120 Hz) | MID (±12 dB) | TREBLE (±12 dB, 8 kHz) | MID FREQ (250 Hz – 4 kHz) |
+
+MOOD, LIVE and EQ's knobs can be given other targets in MAP CONTROL, like USER's. MOOD (formerly MACRO) and the
+knobs on the selected track (USER's effects on SEL TRK, LEVEL, PAN) keep a value per track: back on a track, its own
+values. **FX held + a knob**, on every page but SETUP: the knob turns the selected track as usual, and every other track
+goes toward that value at its own pace, on it after five detents ("ALL 1/5" … "ALL ON IT"); the bars are mint while FX
+is held, and FX let go then turns no page.
+
+A sound taken (SEL): the title stays as it was while it waited ("T1 BLEEP"), green and still, with a check mark.
 
 ### Hold a layer button + a white key (F3 = key 1 ... G5 = key 16)
 
 | Layer | Keys |
 |---|---|
 | **ARP** creative | 1 MUTATE · 2 HUMANIZE · 3 FILL · 4 SIMPLIFY · 5/6 ROTATE </> · 7 REVERSE · 8/9 TRANSPOSE −/+ · 10 EXPAND · 11 CONTRACT · 12 CHANCE · 13 RATCHET · 14/15 OCTAVE −/+ — strength = velocity; on a track, let ARP go before the key to apply (mint), the key first to give up |
-| **GLO** scenes (GLO let go before the key = taken, the key first = given up) | 1–8 recall scene 1–8 (playing: on the next bar, cut or cross-fade) · 9–16 store scene 1–8 · GLO + PLAY scene chain · ARP + SEL **SOUND EDIT** (every parameter of the track's sound: waves, filter, envelopes, tempo-locked LFOs, modulation matrix) · GLO + SEL **CONTROL MAP** (what the USER page's 4 knobs do: an effect, a level, a macro, a MIDI CC…) · GLO + ALGO bars per scene |
-| **SEQ** perform (on a track: SEQ let go before the key = on, latched, again = off; SEQ tapped = the loop lets go; OCT−/OCT+ = loop ×2 / ÷2. On A: hold = while held, tap = latched) | 1–6 LOOP 1 bar…1/32 · 7 FILTER SHUT · 8 FILTER OPEN · 9 DELAY THROW · 10 DRIVE · 11 CRUSH · 12 BREAK · 13 SOLO · 14 DRUMS ONLY · 15 ALL OUT · 16 ALL FX OFF — tracks taken out come back on the next bar; a LOOP running: its track turns red, SEQ flickers; an effect taken: white on green at the bottom, 0.5 s |
-| **SEL** tracks | 1–4 mute · 5 MUTE ALL 4 (A plays on) · 6 CLEAR (A: every track) · 7 QUANTIZE · 8 CLOCK IN · 9 CLOCK OUT · 10–15 EUCLID 3..8 hits / 16 · 16 CONTROLLER mode |
+| **GLO** scenes (GLO let go before the key = taken, the key first = given up) | 1–8 **LOAD** scene 1–8 (playing: on the next bar, cut or cross-fade) · 9–16 **SAVE** scene 1–8 (pink on a screen keyboard) · GLO + PLAY scene chain · ARP + SEL **SOUND EDIT** (every parameter of the track's sound: waves, filter, envelopes, tempo-locked LFOs, modulation matrix) · GLO + SEL **MAP CONTROL** (what the USER page's 4 knobs do: an effect, a level, a macro, a MIDI CC…) · GLO + ALGO bars per scene |
+| **SEQ** perform: title "∞ DIV / FILTER". The loops (keys 1–5), on a track: SEQ let go before the key = on, latched, again = off (on A: at once); SEQ tapped = the loop lets go; OCT−/OCT+ = loop ×2 / ÷2, OCT+ from 1/16 reaches **1/32** (no key). The effects and breaks (6–16) act **at once**: hold = while held, tap = latched | In groups. Time: 1–5 LOOP 1 bar…1/16 · 6 **SLICER** (the selected track cut in 1/16s, on the beat; on A: the whole mix; OCT− / OCT+ while it runs: 1/4 … 1/64) · 7 DELAY THROW. Filters: 8 FILTER SHUT · 9 FILTER OPEN. Sound: 10 DRIVE · 11 CRUSH. Cuts: 12 BREAK · 13 SOLO · 14 DRUMS ONLY · 15 ALL OUT. 16 ALL FX OFF — tracks taken out come back on the next bar; a LOOP running: its track turns red, SEQ flickers; an effect taken: white on green at the bottom, 0.5 s |
+| **SEL** tracks | 1–4 mute, at once (lit: playing; fast blink: muted) · 5 (free) · 6 to 16 **valid on release** (SEL let go first, the key still held), like ARP / SEQ / GLO: 6 **A VOL** (below) · 7 QUANTIZE · 8 CLOCK IN · 9 CLOCK OUT · 10–15 EUCLID 3..8 hits / 16 · 16 **PLAY MODE** LIVE ↔ FULL MIDI (also in OPTION CONTROL). Black keys: **1st (F#3) MUTE ALL 4** (A plays on; fast blink while all are out) · **3rd (A#3) LOOP EDIT**, at once (violet key, LE in blue) · **4th (C#4) CLEAR TRACK** (red; valid on release; A: every track). **A VOL** (6th white key, D4, valid on release): the playing tracks' levels and A's go to one level — the 2 middle ones averaged with 4 tracks, the 2 loudest with 2 or 3 — step by step over the longest loop (a 4-bar loop: 4 bars), then it stops (again: stopped; a LEVEL turned by hand stops it; the key swells slowly, 2 s, while it runs; “A VOL” at the right of the SEL title) |
 
 ## The screen
 

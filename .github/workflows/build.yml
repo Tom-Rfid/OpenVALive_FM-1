@@ -38,8 +38,9 @@ jobs:
 
       - name: Packages
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq python3-pil python3-numpy zip
+          # the Ubuntu mirrors sometimes answer 503: pip then (zip is on the runner already)
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq python3-pil python3-numpy zip || python3 -m pip install -q --break-system-packages pillow numpy
 
       - name: fm1-base (FM-1 platform, MPL-2.0)
         run: |
@@ -92,13 +93,13 @@ jobs:
       - name: Collect the files
         run: |
           mkdir -p dist
-          cp "targets/fm1/build/openvalive-$VERSION.fwsc" dist/
+          cp "targets/fm1/build/openvalive-$VERSION.fwsc" "dist/openvalive-fm1-$VERSION.fwsc"   # (the machine in its name)
           cp targets/fm1/build/firmware.json dist/
           cp "$HOME/fm1-base/tools/fm1_install.py" "$HOME/fm1-base/tools/fm1ports.py" dist/
           cp scripts/windows/flash.ps1 scripts/windows/FLASH-FM1.bat dist/
           (cd build/site && zip -qr "../../dist/openvalive-fm1-site-$VERSION.zip" .)
           # one zip for Windows: browsers often refuse to download a bare .bat
-          zip -qj "dist/OpenVALive-FM1-$VERSION.zip" "dist/openvalive-$VERSION.fwsc" dist/firmware.json \
+          zip -qj "dist/OpenVALive-FM1-$VERSION.zip" "dist/openvalive-fm1-$VERSION.fwsc" dist/firmware.json \
             dist/fm1_install.py dist/fm1ports.py dist/flash.ps1 dist/FLASH-FM1.bat
           ls -la dist
 
@@ -142,13 +143,16 @@ jobs:
       - name: Site -> gh-pages (main and tags)
         if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         run: |
-          cd site
-          git init -q -b gh-pages
+          # a commit on top of gh-pages, no force push (the repository's rules refuse force pushes)
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 --branch gh-pages "$URL" pages || { mkdir pages && git -C pages init -q -b gh-pages; }
+          rsync -a --delete --exclude .git site/ pages/
+          cd pages
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
-          git commit -q -m "Site for OpenVALive FM-1 $VERSION ($GITHUB_SHA)"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          git commit -q -m "Site for OpenVALive FM-1 $VERSION ($GITHUB_SHA)" || exit 0
+          git push -q "$URL" HEAD:gh-pages
 
       - name: Release (tag)
         if: startsWith(github.ref, 'refs/tags/v')

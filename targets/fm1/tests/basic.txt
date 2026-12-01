@@ -46,9 +46,16 @@ expect p9 0
 midi B0 4A 7F
 wait 50
 expect p9 100
-# CAPTURE: transport stopped, a pause (a phrase ends after 1.5 bars of silence),
-# four notes one per beat (120 BPM), then EDIT
+# The loop take needs PLAY (at STOP: "PLAY FIRST"); playing: EDIT tapped arms it, the first note starts it, four notes
+# one per beat (120 BPM), EDIT again: the loop, from the first note to now
+tap EDIT
+wait 50
+expect notes 0
+tap PLAY
 wait 3500
+tap EDIT
+wait 50
+expect cap 0
 key 0 down 110
 wait 250
 key 0 up
@@ -147,9 +154,11 @@ wait 50
 expect scenes 1
 # tracks layer: hold FX + white key 11 = Euclid 4/16 on track 1, white key 1 = mute track 1
 press SEL
-tapkey 18 100
+key 18 down 100
+wait 30
 tapkey 0 100
 release SEL
+key 18 up
 wait 50
 expect notes 4
 expect steps 16
@@ -234,12 +243,15 @@ turn K2 -1 10
 tap FX
 wait 50
 expect xfade 0
-# USER page (SEL again) and the CONTROL MAP (GLO + SEL): K1 = FILTER on the selected track by default
+# USER page (SEL again) and MAP CONTROL (GLO + SEL): USER K1 = FILTER on the selected track by default
 press GLO
 tap SEL
 release GLO
 wait 50
 expect map_open 1
+# MAP CONTROL: the pages (7 rows), MACRO, LIVE, EQ (12), then USER K1
+turn SELECT 19 5
+wait 50
 turn PRESET 1 10
 wait 50
 expect map_k1 10
@@ -283,10 +295,12 @@ press GLO
 tap PLAY
 release GLO
 expect chain 0
-# keep track 1's sound as USER 1 (hold SAVE + white key 1); SAVE alone still saves on release
+# keep track 1's sound as USER 1 (SAVE + white key 9, SAVE let go first: SAVE on the right, LOAD on the left)
 press SAVE
-tapkey 0 100
+key 14 down 100
+wait 50
 release SAVE
+key 14 up
 wait 50
 expect user 1
 # metronome (FX + REC) and tap tempo (FX + PLAY)
@@ -316,23 +330,27 @@ expect voices 1
 wait 1600
 # CONTROLLER mode (hold FX + white key 16): the keys only send MIDI
 press SEL
-tapkey 26 100
+key 26 down 100
+wait 30
 release SEL
+key 26 up
 expect controller 1
 tapkey 7 120
 expect voices 0
 press SEL
-tapkey 26 100
+key 26 down 100
+wait 30
 release SEL
+key 26 up
 expect controller 0
-# a drum kit on track 3 (PRESET's order: LEAD - 5 = DRUMS 808, the kits sit after the basses), then back
+# a drum kit on track 3 (PRESET's order: LEAD - 12 = DRUMS 808, the kits sit after the basses), then back
 turn SELECT -1
 wait 50
 expect kind 0
-turn PRESET -5 10
+turn PRESET -12 10
 wait 50
 expect kind 1
-turn PRESET 5 10
+turn PRESET 12 10
 wait 50
 expect kind 0
 turn SELECT -2
@@ -399,17 +417,18 @@ expect undo_track 0
 tap ENV
 wait 50
 expect on_a 1
-# its sound on PRESET (synth sounds only), its arpeggio: ARP tapped (UP), two keys held play one at a time
+# its sound on PRESET (synth sounds only), its arpeggio: ARP tapped (UP), two keys held play one at a time (the one
+# before still in its release: two voices at most)
 turn PRESET 1 10
 wait 50
-expect live_sound 4
+expect live_sound 50
 tap ARP
 wait 50
 expect arp_mode 1
 key 7 down 100
 key 11 down 100
 wait 300
-expect lv_voices <2
+expect lv_voices <3
 key 7 up
 key 11 up
 tap ARP
@@ -418,24 +437,26 @@ tap ARP
 tap ARP
 wait 50
 expect arp_mode 0
-# FX + white key 5: the four tracks out (A plays on) and A let go; again: back
+# SEL + the first black key (F#3): the four tracks out (A plays on) and A let go; again: back
 press SEL
-tapkey w4 100
+tapkey b0 100
 release SEL
 wait 50
 expect muted 15
 expect on_a 0
 press SEL
-tapkey w4 100
+tapkey b0 100
 release SEL
 wait 50
 expect muted 0
-# per-track UNDO: CLEAR on track 2, ENV undoes it; track 1 keeps its loop
+# per-track UNDO: CLEAR (SEL + the 4th black key) on track 2, ENV undoes it; track 1 keeps its loop
 turn SELECT -2
 wait 50
 press SEL
-tapkey w5 100
+key b3 down 100
+wait 30
 release SEL
+key b3 up
 wait 50
 expect undo_track 1
 expect notes 0
@@ -449,7 +470,7 @@ expect notes 4
 expect pending -1
 turn PRESET 1 10
 wait 50
-expect preset 29
+expect preset 65
 expect pending 0
 tap SEL
 wait 50
@@ -458,7 +479,7 @@ expect pending -1
 turn PRESET -1 10
 tap SEL
 wait 50
-expect preset 29
+expect preset 65
 turn PRESET 1 10
 turn SELECT 1
 wait 50
@@ -479,9 +500,19 @@ wait 50
 expect muted 1
 wavstop
 expect dropped 0
-# SAVE then restart: the whole live set comes back
+# SAVE + the 6th black key (SAVE ALL), SAVE let go first, then restart: the whole live set comes back (SAVE goes
+# in steps over about a second); SAVE tapped alone saves nothing
 tap SAVE
 wait 50
+expect dirty 1
+press SAVE
+key b5 down 100
+wait 50
+release SAVE
+key b5 up
+wait 300
+expect dirty 1
+wait 1000
 expect dirty 0
 reboot
 wait 700
@@ -503,23 +534,23 @@ release HOME
 wait 100
 expect bpm 120
 expect notes 0
-# the drum keys: original (D# = COWBELL 56) by default; FX + white key 16, FX let go first: GM (D# = clap 39),
-# kept at once (no SAVE): still GM after the reboot; HOME + white key 16 opens the settings rows
+# the drum keys: original (D# = COWBELL 56) by default; FX + white key 7 (E4), FX let go first: GM (D# = clap 39),
+# kept at once (no SAVE): still GM after the reboot; HOME + white key 7 (E4) opens the settings rows
 expect drum_map 0
 expect drum_key_d# 56
 press FX
-key 26 down 100
+key w6 down 100
 wait 50
 release FX
-key 26 up
+key w6 up
 wait 50
 expect drum_map 1
 expect drum_key_d# 39
 press HOME
-key 26 down 100
+key 11 down 100
 wait 50
 release HOME
-key 26 up
+key 11 up
 wait 50
 expect map_open 1
 tap HOME
