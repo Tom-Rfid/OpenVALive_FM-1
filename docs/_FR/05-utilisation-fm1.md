@@ -29,7 +29,7 @@ Le manuel illustré publié avec le firmware est [`targets/fm1/docs/MANUAL.md`](
 | **HOME** + touche blanche 1 / 2 / 3, HOME relâché d'abord | PANIC / RESTART (toutes les pistes à leur début) / STOP ALL |
 | **FX** + touche blanche 1, FX relâché d'abord | remise à zéro de la ligne : effets coupés, réactivée, octave 0, niveau d'origine |
 | **FX** + touche blanche 6 / 7 (Ré4 / Mi4), FX relâché d'abord | touches de batterie ORIGINAL / GM ([20](20-sons-et-touches-batterie.md)), gardé tout de suite |
-| **HOME** + touche blanche 7 (Mi4), HOME relâché d'abord | **OPTION CONTROL** : DRUM KEYS (ORIGINAL / GM), **PERC 1–4** (chaque touche Ré# / Sol# du clavier de batterie sa propre percussion : Sol#3, Ré#4, Sol#4, Ré#5 ; COWBELL, CLAP, TRIANGLE, RIM, PEDAL HAT, BELL HIGH, BELL LOW, TRI MUTE, TAMBOURINE, CLAVES), KEYS ON SCREEN, **HELP AT START** (les pages d'aide après le logo), **T1–T4 / A NEW SOUND** (la page qu'un nouveau son amène sur cette ligne : KEEP ou une page). EDIT : la valeur par défaut de la ligne |
+| **HOME** + touche blanche 7 (Mi4), HOME relâché d'abord | **OPTION CONTROL** : DRUM KEYS (ORIGINAL / GM), **PERC 1–4** (chaque touche Ré# / Sol# du clavier de batterie sa propre percussion : Sol#3, Ré#4, Sol#4, Ré#5 ; COWBELL, CLAP, TRIANGLE, RIM, PEDAL HAT, BELL HIGH, BELL LOW, TRI MUTE, TAMBOURINE, CLAVES), KEYS ON SCREEN, **HELP AT START** (les pages d'aide après le logo), **QUANTIZE** (OFF / 1/16 / AUTO) et **QUANT FORCE** (0–100 %, voir Quantize plus bas), **T1–T4 / A NEW SOUND** (la page qu'un nouveau son amène sur cette ligne : KEEP ou une page). EDIT : la valeur par défaut de la ligne |
 | **GLO + SEL** | **MAP CONTROL** : les pages de boutons dans l'ordre de FX (PRESET en déplace une, ALGO l'affiche / la masque), puis ce que font K1–K4 sur MOOD, LIVE, EQ et USER (PRESET la cible, ALGO l'option ; une ligne changée en cyan). Parmi les cibles, **PAN** : un bouton place une piste à gauche / droite dans la stéréo (cran au milieu), la commande stéréo du FM-1. EDIT : la valeur par défaut de la ligne. La dernière ligne de SOUNDS, MAP CONTROL et OPTION CONTROL (MENU) passe de l'un à l'autre avec PRESET ou OCT ; n'importe quel bouton de menu ferme et garde |
 | **PRESET**, puis OCT− / OCT+ dans les 2 s (ou tant qu'un son attend SEL) | famille de sons précédente / suivante, affichée devant le nom : F1 ACID, F2 BASS, F3 DRUMS, F4 PERC (sons courts), F5 LEAD, F6 KEYS (stabs, accords, claviers), F7 SOFT (nappes, cordes, chœur), F8 FX (montées, zaps, météo), F9 DARK (drones, les sons durs), puis USER |
 | **FX** (tap) sur une piste de batterie | les pages font SOUND → MOOD → LIVE → SETUP → USER → **EQ** → **DRUM EQ** (rouge ; l'ordre et les pages affichées : MAP CONTROL) : K1 graves (BASS), K2 aigus (TREBLE), K3 le niveau de la grosse caisse, K4 celui des charleys (une piste synthé la saute) |
@@ -47,7 +47,7 @@ Le manuel illustré publié avec le firmware est [`targets/fm1/docs/MANUAL.md`](
 | SOUND, mode contrôleur | CC 74 | CC 71 | CC 75 | CC 94 |
 | MOOD (la piste choisie, chacune la sienne) | ENERGY | SPACE | TENSION | DENSITY |
 | LIVE | MORPH (entre les deux dernières scènes rappelées) | SWING | PUMP (sidechain) | LEVEL (volume de piste, 0–100, 67 = tel quel) |
-| SETUP (préparation) | MIDI IN | XFADE (coupe, 1, 2, 4 mesures) | QUANTIZE | BARS (1–8 mesures ; les mesures ajoutées répètent la boucle) |
+| SETUP (préparation) | MIDI IN | XFADE (coupe, 1, 2, 4 mesures) | — (libre ; QUANTIZE : OPTION CONTROL) | BARS (1–8 mesures ; les mesures ajoutées répètent la boucle) |
 | USER | ce que tu leur as donné (MAP CONTROL) | | | |
 | EQ (la sortie, orange) | BASS graves (±12 dB, 120 Hz) | MID médiums (±12 dB) | TREBLE aigus (±12 dB, 8 kHz) | MID FREQ (250 Hz – 4 kHz) |
 
@@ -67,7 +67,7 @@ Un son pris (SEL) : le titre reste celui de l'attente (« T1 BLEEP »), en vert 
 | **ARP** créatif | 1 MUTATE · 2 HUMANIZE · 3 FILL · 4 SIMPLIFY · 5/6 ROTATE </> · 7 REVERSE · 8/9 TRANSPOSE −/+ · 10 EXPAND · 11 CONTRACT · 12 CHANCE · 13 RATCHET · 14/15 OCTAVE −/+ — force = vélocité ; sur une piste, relâcher ARP avant la touche applique (menthe), la touche d'abord annule |
 | **GLO** scènes (GLO relâché avant la touche = pris, la touche d'abord = annulé) | 1–8 **LOAD** : rappelle la scène 1–8 (en lecture : à la mesure suivante, coupe nette ou fondu) · 9–16 **SAVE** : mémorise la scène 1–8 (roses sur un clavier à l'écran) · GLO + PLAY chaîne de scènes · ARP + SEL **SOUND EDIT** (tous les paramètres du son de la piste : formes, filtre, enveloppes, LFO calés sur le tempo, matrice de modulation) · GLO + SEL **MAP CONTROL** (ce que font les 4 boutons de la page USER : un effet, un volume, une macro, un CC MIDI…) · GLO + ALGO mesures par scène |
 | **SEQ** jeu : titre « ∞ DIV / FILTER ». Les boucles (touches 1–5), sur une piste : SEQ relâché avant la touche = allumé, verrouillé, refait = éteint (sur A : tout de suite) ; SEQ tapé = la boucle se relâche ; OCT−/OCT+ = boucle ×2 / ÷2, OCT+ depuis 1/16 atteint **1/32** (sans touche). Les effets et les breaks (6–16) agissent **tout de suite** : tenir = tant qu'on tient, taper = verrouillé | Par groupes. Le temps : 1–5 LOOP 1 mesure…1/16 · 6 **SLICER** (la piste choisie hachée en doubles croches, sur le temps ; sur A : tout le mix ; OCT− / OCT+ pendant qu'il tourne : 1/4 … 1/64) · 7 ENVOI DE DELAY. Les filtres : 8 FILTRE FERMÉ · 9 FILTRE OUVERT. Le son : 10 DRIVE · 11 CRUSH. Les coupures : 12 BREAK · 13 SOLO · 14 DRUMS ONLY · 15 ALL OUT. 16 TOUT COUPER — les pistes retirées reviennent sur la mesure suivante ; une LOOP en cours : sa piste passe en rouge, SEQ clignote ; un effet pris : blanc sur vert en bas, 0,5 s |
-| **SEL** pistes | 1–4 muet, tout de suite (allumée : joue ; clignote vite : coupée) · 5 (libre) · 6 à 16 **validés au relâché** (SEL relâché d'abord, la touche encore tenue), comme ARP / SEQ / GLO : 6 **A VOL** (plus bas) · 7 QUANTIZE · 8 HORLOGE MIDI EN ENTRÉE · 9 HORLOGE EN SORTIE · 10–15 EUCLIDE 3..8 coups / 16 · 16 **PLAY MODE** LIVE ↔ FULL MIDI (aussi dans OPTION CONTROL). Touches noires : **1re (Fa#3) MUET LES 4** (A continue ; clignote vite quand tout est coupé) · **3e (La#3) LOOP EDIT**, tout de suite (touche violette, LE en bleu) · **4e (Do#4) CLEAR TRACK** (rouge ; validé au relâché ; A : toutes les pistes). **A VOL** (6e blanche, Ré4, validé au relâché) : les niveaux des pistes qui jouent et celui de A vont vers un même niveau — la moyenne des 2 du milieu avec 4 pistes, des 2 plus fortes avec 2 ou 3 — pas à pas sur la boucle la plus longue (une boucle de 4 mesures : 4 mesures), puis le mode s'arrête (refait : arrêté ; un LEVEL tourné à la main l'arrête ; la touche monte et descend lentement, 2 s, pendant qu'il tourne ; « A VOL » à droite du titre de SEL) |
+| **SEL** pistes | 1–4 muet, tout de suite (allumée : joue ; clignote vite : coupée) · 5 (libre) · 6 à 16 **validés au relâché** (SEL relâché d'abord, la touche encore tenue), comme ARP / SEQ / GLO : 6 **A VOL** (plus bas) · 7 (libre) · 8 HORLOGE MIDI EN ENTRÉE · 9 HORLOGE EN SORTIE · 10–15 EUCLIDE 3..8 coups / 16 · 16 **PLAY MODE** LIVE ↔ FULL MIDI (aussi dans OPTION CONTROL). Touches noires : **1re (Fa#3) MUET LES 4** (A continue ; clignote vite quand tout est coupé) · **3e (La#3) LOOP EDIT**, tout de suite (touche violette, LE en bleu) · **4e (Do#4) CLEAR TRACK** (rouge ; validé au relâché ; A : toutes les pistes). **A VOL** (6e blanche, Ré4, validé au relâché) : les niveaux des pistes qui jouent et celui de A vont vers un même niveau — la moyenne des 2 du milieu avec 4 pistes, des 2 plus fortes avec 2 ou 3 — pas à pas sur la boucle la plus longue (une boucle de 4 mesures : 4 mesures), puis le mode s'arrête (refait : arrêté ; un LEVEL tourné à la main l'arrête ; la touche monte et descend lentement, 2 s, pendant qu'il tourne ; « A VOL » à droite du titre de SEL) |
 
 ## L'écran
 
@@ -83,6 +83,25 @@ CUTOFF  RESO   ENV    SEQ
 55      20     58     25
             OCT +0       SOUND
 ```
+
+## Quantize : les boucles en place, toujours jouées
+
+À la fin d'une prise (REC éteint, CAPTURE, STOP), ses notes sont recalées sur la grille en deux temps :
+
+1. **Le départ** : la première note de la prise va sur la double-croche la plus proche, et toute la prise bouge
+   avec elle. Les écarts entre tes notes restent tels que tu les as joués.
+2. **La force** : chaque note fait ensuite une partie du chemin vers sa propre double-croche. QUANT FORCE dit
+   jusqu'où : **0 %** laisse ton jeu tel quel, **100 %** met chaque note sur la grille (le son « robot »), **60 %**
+   (par défaut) amène une note jouée 30 ms en retard à 12 ms : en place, et toujours jouée.
+
+Une note à un tiers de double-croche ou plus de la grille (un triolet, une note poussée exprès) reste où elle est ;
+un flam (deux coups à moins de ~25 ms) bouge d'un bloc. **AUTO** (par défaut) trouve aussi les roulements, trois
+coups ou plus bien plus rapprochés qu'une double-croche, et les cale sur la triple-croche (1/32) ou le triolet de
+double-croche, selon leur allure. **1/16** garde la double-croche partout ; **OFF** laisse tout tel que joué. Pendant
+la prise tu l'entends comme tu la joues ; UNDO enlève toute la prise.
+
+QUANTIZE et QUANT FORCE sont des réglages, pas des commandes de live : **OPTION CONTROL** (HOME + touche blanche 7),
+gardés avec les réglages (ouvrir un live set ne les change pas). EDIT sur l'une des deux lignes : AUTO à 60 %.
 
 ## Le groupe
 
