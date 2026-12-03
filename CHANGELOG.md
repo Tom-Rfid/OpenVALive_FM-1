@@ -2,6 +2,12 @@
 
 # Next (dev)
 
+## 3 December 2026 — dev-sons: dev merged in; va: CORE 54a25e3 (sounds.conf, fixed sound numbers, settings OLSI)
+
+- The sounds' numbers are fixed for good (drum kits from 96, USER from 112): the simulator scripts follow. Settings
+  "OLSI" read the OLSH of the dev-sons previews and every older format. dev-sounds is dropped: its settings go back to
+  the defaults. The sounds a firmware builds, their order and families: CORE's `sounds.conf`.
+
 ## 3 December 2026 — CORE 5204735: LOOP REC, an elastic take (4 → 8 → 12 bars)
 
 - The take keeps the track's own length and grows by it when played past the point it started from (an 8th after
