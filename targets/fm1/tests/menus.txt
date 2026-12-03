@@ -1,5 +1,5 @@
 # MAP CONTROL: the EQ page in FX's turn and its BASS knob, then DIST (HARD, DRIVE up); a page moved and hidden; EDIT puts the order back.
-# OPTION CONTROL: PERC 3 (G#4) its own percussion, MAX VOLUME at 80 %, T1's new sound brings the EQ page. The MENU rows go round
+# OPTION CONTROL: PERC 3 (G#4) its own percussion, MAX VOLUME at 80 %, SCALE LOCK PENTA, T1's new sound brings the EQ page. The MENU rows go round
 # SOUNDS -> MAP CONTROL -> OPTION CONTROL. A new sound (THUNDER) on PRESET. Screenshots.
 master 3000
 wait 3600
@@ -90,6 +90,10 @@ turn PRESET -4 10
 wait 50
 expect max_vol 80
 expect master_cap 3277
+turn SELECT 1 10
+turn PRESET 3 10
+wait 50
+expect scale 3
 turn SELECT 1 10
 turn PRESET -2 10
 wait 50

@@ -82,6 +82,13 @@ jobs:
       - name: FM-1 firmware (release build)
         run: python3 "$HOME/fm1-base/tools/build.py" targets/fm1 --release "$VERSION"
 
+      - name: Each theme's firmware (va/profiles/: kids)
+        run: |
+          for theme in kids; do
+            sh scripts/profile.sh $theme
+            python3 "$HOME/fm1-base/tools/build.py" targets/fm1-$theme --release "$VERSION"
+          done
+
       - name: Browser emulator
         run: python3 "$HOME/fm1-base/tools/build.py" targets/fm1 --web --release "$VERSION"
 
@@ -102,6 +109,16 @@ jobs:
           # one zip for Windows: browsers often refuse to download a bare .bat
           zip -qj "dist/OpenVALive-FM1-$VERSION.zip" "dist/openvalive-fm1-$VERSION.fwsc" dist/firmware.json \
             dist/fm1_install.py dist/fm1ports.py dist/flash.ps1 dist/FLASH-FM1.bat
+          for theme in kids; do                 # a theme: its own firmware and zip, the same installer
+            T="$(echo ${theme:0:1} | tr a-z A-Z)${theme:1}"
+            mkdir -p "dist/$theme"
+            cp "targets/fm1-$theme/build/openvalive-$VERSION.fwsc" "dist/openvalive-fm1-$theme-$VERSION.fwsc"
+            cp "targets/fm1-$theme/build/firmware.json" "dist/$theme/"
+            cp "targets/fm1-$theme/build/openvalive-$VERSION.fwsc" "dist/$theme/openvalive-fm1-$theme-$VERSION.fwsc"
+            zip -qj "dist/OpenVALive-FM1-$T-$VERSION.zip" "dist/$theme/openvalive-fm1-$theme-$VERSION.fwsc" \
+              "dist/$theme/firmware.json" dist/fm1_install.py dist/fm1ports.py dist/flash.ps1 dist/FLASH-FM1.bat
+            rm -r "dist/$theme"
+          done
           ls -la dist
 
       - uses: actions/upload-artifact@v4

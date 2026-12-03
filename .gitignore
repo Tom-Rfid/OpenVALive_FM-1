@@ -4,3 +4,4 @@ targets/fm1/web/
 *.wav
 *.f32
 __pycache__/
+targets/fm1-*/

@@ -2,6 +2,15 @@
 
 # Next (dev)
 
+## 3 December 2026 — dev-kids: themes; va: CORE dev-kids 068aeaf
+
+- **A firmware per theme** (OpenVALive CORE `profiles/`): electro as before, and **kids** (`openvalive-fm1-kids-X.fwsc`, `OpenVALive-FM1-Kids-X.zip`):
+  its 54 sounds in 8 families (20 of its own, synthesised), its toy-block boot picture, MAX VOLUME 70 % and SCALE LOCK
+  PENTA at start. Built by `sh scripts/profile.sh kids && python3 ~/fm1-base/tools/build.py targets/fm1-kids`; CI builds both.
+- OPTION CONTROL: **MAX VOLUME** (the MASTER's ceiling) and **SCALE LOCK** (OFF / MAJOR / MINOR / PENTA / PENTA MIN /
+  BLUES), for every theme. Doc 21 = CORE's doc 19.
+- Tests: the kids build in the simulator (`targets/fm1/tests/kids.txt`: its sounds at start, limits, the scale on three keys); menus: SCALE LOCK.
+
 ## 3 December 2026 — dev-sons: dev merged in; va: CORE 54a25e3 (sounds.conf, fixed sound numbers, settings OLSI)
 
 - The sounds' numbers are fixed for good (drum kits from 96, USER from 112): the simulator scripts follow. Settings

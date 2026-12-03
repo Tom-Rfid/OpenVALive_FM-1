@@ -69,6 +69,20 @@ if [ -n "${FM1_BASE:-}" ] && [ -f "$FM1_BASE/include/fastmath.h" ]; then
         tail -20 $B/fm1_build.log
         fail "FM-1: simulator build"
     fi
+
+    # 4. each theme of OpenVALive CORE (va/profiles/) in its own build: kids
+    for theme in kids; do
+        if sh scripts/profile.sh $theme >$B/fm1_$theme.log 2>&1 \
+           && python3 "$FM1_BASE/tools/build.py" targets/fm1-$theme --host >>$B/fm1_$theme.log 2>&1 \
+           && targets/fm1-$theme/build/host/openvalive_host targets/fm1/tests/$theme.txt targets/fm1-$theme/build/host \
+              >$B/fm1_${theme}_run.log 2>&1 && ! grep -q FAIL $B/fm1_${theme}_run.log; then
+            pass "FM-1 theme $theme: simulator ($(grep -c '^  ok' $B/fm1_${theme}_run.log) checks)"
+        else
+            tail -20 $B/fm1_$theme.log
+            cat $B/fm1_${theme}_run.log 2>/dev/null
+            fail "FM-1 theme $theme"
+        fi
+    done
 else
     skip "FM-1 tests (set FM1_BASE=path/to/fm1-base)"
 fi

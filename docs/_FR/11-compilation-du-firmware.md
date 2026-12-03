@@ -88,6 +88,15 @@ pour qu'un PC le détecte désormais.
 
 Une installation interrompue laisse le FM-1 en mode mise à jour : relancer l'installateur la termine.
 
+## Les thèmes (kids...)
+
+Les thèmes d'OpenVALive CORE (`va/profiles/`, son guide des forks 3c) se compilent en firmwares séparés à partir du même
+code : `sh scripts/profile.sh kids` écrit `targets/fm1-kids/` (pas dans git : un `app.h` qui définit
+`OLS_PROFILE_KIDS` puis inclut `targets/fm1/app.h`, les mêmes `app.c`, `ols_dsp.c` et `fm1.toml` avec la définition
+pour l'unité DSP), puis `python3 ~/fm1-base/tools/build.py targets/fm1-kids` le compile (`--host` : le simulateur,
+`targets/fm1/tests/kids.txt`). La CI compile chaque thème à côté d'electro : `openvalive-fm1-kids-X.fwsc` et
+`OpenVALive-FM1-Kids-X.zip` (le même installeur).
+
 ## Dans la CI
 
 `.github/workflows/build.yml` fait tout cela sur un Ubuntu vierge : récupère fm1-base, la toolchain et le SDK,
