@@ -89,6 +89,7 @@ jobs:
         run: |
           python3 "$HOME/fm1-base/tools/make_site.py" targets/fm1 \
             "targets/fm1/build/openvalive-$VERSION.fwsc" "$VERSION" build/site
+          python3 targets/fm1/site/install_tweak.py build/site/install/index.html   # recovery lines at the end
 
       - name: Collect the files
         run: |
@@ -146,7 +147,11 @@ jobs:
           # a commit on top of gh-pages, no force push (the repository's rules refuse force pushes)
           URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git clone -q --depth 1 --branch gh-pages "$URL" pages || { mkdir pages && git -C pages init -q -b gh-pages; }
-          rsync -a --delete --exclude .git site/ pages/
+          # the home page (index.html EN, fr.html FR) is the hand-made one, as on the SMK-37's site: kept when it
+          # is there (make_site's landing page only fills an empty site)
+          KEEP=""
+          [ -f pages/index.html ] && [ -f pages/fr.html ] && KEEP="--exclude /index.html --exclude /fr.html"
+          rsync -a --delete --exclude .git $KEEP site/ pages/
           cd pages
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"

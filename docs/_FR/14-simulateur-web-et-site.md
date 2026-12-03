@@ -15,7 +15,7 @@ La CI construit un site complet avec `tools/make_site.py` de fm1-base :
 
 | Chemin | Quoi |
 |---|---|
-| `/` | page d'accueil (`targets/fm1/site/landing.md`) |
+| `/` | la page d'accueil, `index.html` (EN) et `fr.html` (FR) : faite à la main comme le site du SMK-37 et poussée sur `gh-pages` ; la CI les garde (`targets/fm1/site/landing.md` ne remplit qu'un site vide) |
 | `/emu/` | l'émulateur |
 | `/install/` | l'**installateur web** : flashe le FM-1 depuis Chrome ou Edge par Web MIDI, sans Python |
 | `/manual/` | le manuel (`targets/fm1/docs/MANUAL.md` et ses captures) |

@@ -1,5 +1,25 @@
 # Changelog
 
+# Next (dev)
+
+## 3 December 2026 — CORE 5204735: LOOP REC, an elastic take (4 → 8 → 12 bars)
+
+- The take keeps the track's own length and grows by it when played past the point it started from (an 8th after
+  it: the phrase's end on the "1"); silent there, it plays itself back, a note reopens it, a round untouched ends it.
+  The line orange while it grows, its bars on the right. Loops up to 12 bars.
+
+## 3 December 2026 — CORE 4264873: LOOP REC and the punch, the track's old loop goes quiet
+
+- From EDIT (GLOBE on the SMK-37) pressed to the take's end, the selected track's old loop is silent: only the keys
+  and the take sound, the other tracks play on. Another line selected ends the take on its own track.
+
+## 1 December 2026 — QUANTIZE AUTO and its force, in OPTION CONTROL (CORE 1497892; tried on the keyboard 2 Dec: it works)
+
+- When a take ends, its first note goes on the 16th with the whole take, then each note QUANT FORCE % of the way to
+  its grid line (60 % by default); triplets and pushed notes stay, a flam moves as one; AUTO (default) puts rolls on
+  the 32nd or the 16th triplet. QUANTIZE (OFF / 1/16 / AUTO) and QUANT FORCE are OPTION CONTROL rows, kept with the
+  settings; SETUP's K3 and SEL's 7th white key (QNT) are free. Docs: the user guide's "Quantize" section, doc 21, 22.
+
 ## 1 December 2026 — branch dev-sons (on dev-tribal, with evo)
 
 - CORE dev-sons: 13 new synth sounds (PWM PAD, SYNTH BASS, FAT MONO, FOREST BASS, AIRPORT PAD, BREATH, OB BRASS,

@@ -20,7 +20,7 @@ This page is the quick reference. How the loops, CAPTURE and the Creative Engine
 | **SELECT past track 4** | **A**, the live line: the keys play A's own sound live (PRESET), not recorded; ARP tapped = arpeggio UP / DOWN / UP-DOWN / RANDOM; gestures act on every track |
 | **PLAY** | play / stop |
 | **REC** | record into the track while playing (on release); a take is one undo step. **REC + the leftmost white key, REC let go first: RESET** the selected track's loop (ENV undoes it) |
-| **EDIT** | tapped while playing: **LOOP REC** ("FULL LOOP AT END"): EDIT blinks fast and the red infinity sign shows, the **first note** starts the take (the line paints green as the playhead goes), and **EDIT** again, or a menu button (SEL, SEQ, ARP, GLO, HOME, SAVE, FX, PLAY, REC), ends it: everything played since the first note becomes the track's loop, its length rounded to 1, 2, 4 or 8 bars; EDIT with no note: nothing; held + keys while playing: **PUNCH** (records over, replacing, until EDIT is let go; EDIT flickers while recording) |
+| **EDIT** | tapped while playing: **LOOP REC** ("FULL LOOP AT END"): EDIT blinks fast and the red infinity sign shows, the **first note** starts the take (the line paints green as the playhead goes), and **EDIT** again, or a menu button (SEL, SEQ, ARP, GLO, HOME, SAVE, FX, PLAY, REC), ends it: everything played since the first note becomes the track's loop. The take is **elastic**: it keeps the track's length (4 bars) and folds onto its start if you stop before the point it started from comes round; played past it, it grows: 8, then 12 bars (the line turns orange, its bars show on the right; a note an 8th or less after that point counts as the phrase's end, on the "1"). Silent at that point, it plays itself back ("8 BARS >"): a note reopens it, a round untouched ends it. With no loop in the set: 1, 2, 4 or 8 bars, from the first note to EDIT; EDIT with no note: nothing; held + keys while playing: **PUNCH** (records over, replacing, until EDIT is let go; EDIT flickers while recording) |
 | **ENV / LFO** | UNDO / REDO (8 steps) of the selected track; none on A (live only) |
 | **SAVE** + **6th black key** (F#4, between LOAD 8 and SAVE 1), SAVE let go first | **SAVE ALL**: the whole live set (sounds, loops, scenes, tempo...), in steps over about a second, only what changed; the key blinks when something is to be saved, SAVE blinks while it saves. SAVE alone saves nothing (SAVE itself is no longer lit for something to save: the 6th black key under it blinks) |
 | **SAVE + white key 1–8** / **9–16**, SAVE let go first | **LOAD** USER 1–8 on the selected line, at once even while its loop plays (on a screen keyboard: violet = a sound to load, grey = empty) / **SAVE** the line's sound as USER 1–8 (on A: A's own sound) (pink; mint / pink in turn = one there already, replaced) |
@@ -29,7 +29,7 @@ This page is the quick reference. How the loops, CAPTURE and the Creative Engine
 | **HOME** + white key 1 / 2 / 3, HOME let go first | PANIC / RESTART (every track from its start) / STOP ALL |
 | **FX** + white key 1, FX let go first | the line's reset: effects off, unmuted, octave 0, level unity |
 | **FX** + white key 6 / 7 (D4 / E4), FX let go first | drum keys ORIGINAL / GM ([20](20-sounds-and-drum-keys.md)), kept at once |
-| **HOME** + white key 7 (E4), HOME let go first | **OPTION CONTROL**: DRUM KEYS (ORIGINAL / GM), **PERC 1–4** (each D# / G# key of the drum keyboard its own percussion: G#3, D#4, G#4, D#5; COWBELL, CLAP, TRIANGLE, RIM, PEDAL HAT, BELL HIGH, BELL LOW, TRI MUTE, TAMBOURINE, CLAVES), KEYS ON SCREEN, **HELP AT START** (the help pages after the logo), **T1–T4 / A NEW SOUND** (the page a new sound on that line brings: KEEP or a page). EDIT: the row's default |
+| **HOME** + white key 7 (E4), HOME let go first | **OPTION CONTROL**: DRUM KEYS (ORIGINAL / GM), **PERC 1–4** (each D# / G# key of the drum keyboard its own percussion: G#3, D#4, G#4, D#5; COWBELL, CLAP, TRIANGLE, RIM, PEDAL HAT, BELL HIGH, BELL LOW, TRI MUTE, TAMBOURINE, CLAVES), KEYS ON SCREEN, **HELP AT START** (the help pages after the logo), **QUANTIZE** (OFF / 1/16 / AUTO) and **QUANT FORCE** (0–100 %, see Quantize below), **T1–T4 / A NEW SOUND** (the page a new sound on that line brings: KEEP or a page). EDIT: the row's default |
 | **GLO + SEL** | **MAP CONTROL**: the knob pages in FX's order (PRESET moves one, ALGO shows / hides it), then what K1–K4 do on MOOD, LIVE, EQ and USER (PRESET the target, ALGO the option; a changed one in cyan). Among the targets **PAN**: a knob puts a track left / right in the stereo field (notched in the middle), the FM-1's stereo control. EDIT: the row's default. The last row of SOUNDS, MAP CONTROL and OPTION CONTROL (MENU) goes from one to the next with PRESET or OCT; any menu button closes and keeps |
 | **PRESET**, then OCT− / OCT+ within 2 s (or while a sound waits for SEL) | jump to the previous / next **family** of sounds, shown before the name: F1 ACID, F2 BASS, F3 DRUMS, F4 PERC (short tones), F5 LEAD, F6 KEYS (stabs, chords, keys), F7 SOFT (pads, strings, choir), F8 FX (risers, zaps, weather), F9 DARK (drones, the harsh ones), then USER |
 | **FX** (tap) on a drum track | the pages go round SOUND → MOOD → LIVE → SETUP → USER → **EQ** → **DRUM EQ** (red; the order and the pages shown: MAP CONTROL): K1 BASS, K2 TREBLE, K3 the kick's level, K4 the hats' (a synth track skips it) |
@@ -48,7 +48,7 @@ This page is the quick reference. How the loops, CAPTURE and the Creative Engine
 | SOUND, controller mode | CC 74 | CC 71 | CC 75 | CC 94 |
 | MOOD (the selected track's own) | ENERGY | SPACE | TENSION | DENSITY |
 | LIVE | MORPH (between the last two scenes recalled) | SWING | PUMP (sidechain) | LEVEL (0–100, 67 = unity) |
-| SETUP (preparation) | MIDI IN | XFADE (cut, 1, 2, 4 bars) | QUANTIZE | BARS (1–8; bars added repeat the loop) |
+| SETUP (preparation) | MIDI IN | XFADE (cut, 1, 2, 4 bars) | — (free; QUANTIZE: OPTION CONTROL) | BARS (1–8; bars added repeat the loop) |
 | USER | what you gave them (MAP CONTROL) | | | |
 | EQ (the master, orange) | BASS (±12 dB, 120 Hz) | MID (±12 dB) | TREBLE (±12 dB, 8 kHz) | MID FREQ (250 Hz – 4 kHz) |
 
@@ -67,7 +67,7 @@ A sound taken (SEL): the title stays as it was while it waited ("T1 BLEEP"), gre
 | **ARP** creative | 1 MUTATE · 2 HUMANIZE · 3 FILL · 4 SIMPLIFY · 5/6 ROTATE </> · 7 REVERSE · 8/9 TRANSPOSE −/+ · 10 EXPAND · 11 CONTRACT · 12 CHANCE · 13 RATCHET · 14/15 OCTAVE −/+ — strength = the **FORCE**: ARP held + **K1** (VEL = the key's velocity, 0–100 % by 10 %, 50 % at power-on; 0 % undoes CHANCE and RATCHET); on a track, let ARP go before the key to apply (mint), the key first to give up. ARP held + **K2**, the loop playing: **MOTION REC** (the track's motion lane: each 1/16 passing takes K2's value; a sound without a MOTION slot gets MOTION → CUTOFF); ARP + 1st black key (F#3): **MOTION CLEAR**. Every gesture in detail: [21](21-fm1-smk37-controls.md) |
 | **GLO** scenes (GLO let go before the key = taken, the key first = given up) | 1–8 **LOAD** scene 1–8 (playing: on the next bar, cut or cross-fade) · 9–16 **SAVE** scene 1–8 (pink on a screen keyboard) · GLO + PLAY scene chain · ARP + SEL **SOUND EDIT** (every parameter of the track's sound: waves, filter, envelopes, tempo-locked LFOs, modulation matrix) · GLO + SEL **MAP CONTROL** (what the USER page's 4 knobs do: an effect, a level, a macro, a MIDI CC…) · GLO + ALGO bars per scene |
 | **SEQ** perform: title "∞ DIV / FILTER". The loops (keys 1–5), on a track: SEQ let go before the key = on, latched, again = off (on A: at once); SEQ tapped = the loop lets go; OCT−/OCT+ = loop ×2 / ÷2, OCT+ from 1/16 reaches **1/32** (no key). The effects and breaks (6–16) act **at once**: hold = while held, tap = latched | In groups. Time: 1–5 LOOP 1 bar…1/16 · 6 **SLICER** (the selected track cut in 1/16s, on the beat; on A: the whole mix; OCT− / OCT+ while it runs: 1/4 … 1/64) · 7 DELAY THROW. Filters: 8 FILTER SHUT · 9 FILTER OPEN. Sound: 10 DRIVE · 11 CRUSH. Cuts: 12 BREAK · 13 SOLO · 14 DRUMS ONLY · 15 ALL OUT. 16 ALL FX OFF — tracks taken out come back on the next bar; a LOOP running: its track turns red, SEQ flickers; an effect taken: white on green at the bottom, 0.5 s |
-| **SEL** tracks | 1–4 mute, at once (lit: playing; fast blink: muted) · 5 (free) · 6 to 16 **valid on release** (SEL let go first, the key still held), like ARP / SEQ / GLO: 6 **A VOL** (below) · 7 QUANTIZE · 8 CLOCK IN · 9 CLOCK OUT · 10–15 EUCLID 3..8 hits / 16 · 16 **PLAY MODE** LIVE ↔ FULL MIDI (also in OPTION CONTROL). Black keys: **1st (F#3) MUTE ALL 4** (A plays on; fast blink while all are out) · **3rd (A#3) LOOP EDIT**, at once (violet key, LE in blue) · **4th (C#4) CLEAR TRACK** (red; valid on release; A: every track). **A VOL** (6th white key, D4, valid on release): the playing tracks' levels and A's go to one level — the 2 middle ones averaged with 4 tracks, the 2 loudest with 2 or 3 — step by step over the longest loop (a 4-bar loop: 4 bars), then it stops (again: stopped; a LEVEL turned by hand stops it; the key swells slowly, 2 s, while it runs; “A VOL” at the right of the SEL title) |
+| **SEL** tracks | 1–4 mute, at once (lit: playing; fast blink: muted) · 5 (free) · 6 to 16 **valid on release** (SEL let go first, the key still held), like ARP / SEQ / GLO: 6 **A VOL** (below) · 7 (free) · 8 CLOCK IN · 9 CLOCK OUT · 10–15 EUCLID 3..8 hits / 16 · 16 **PLAY MODE** LIVE ↔ FULL MIDI (also in OPTION CONTROL). Black keys: **1st (F#3) MUTE ALL 4** (A plays on; fast blink while all are out) · **3rd (A#3) LOOP EDIT**, at once (violet key, LE in blue) · **4th (C#4) CLEAR TRACK** (red; valid on release; A: every track). **A VOL** (6th white key, D4, valid on release): the playing tracks' levels and A's go to one level — the 2 middle ones averaged with 4 tracks, the 2 loudest with 2 or 3 — step by step over the longest loop (a 4-bar loop: 4 bars), then it stops (again: stopped; a LEVEL turned by hand stops it; the key swells slowly, 2 s, while it runs; “A VOL” at the right of the SEL title) |
 
 ## The screen
 
@@ -83,6 +83,25 @@ CUTOFF  RESO   ENV    SEQ
 55      20     58     25
             OCT +0       SOUND
 ```
+
+## Quantize: the loops in time, still played
+
+When a take ends (REC off, CAPTURE, STOP), its notes are recalled to the grid in two steps:
+
+1. **The start**: the take's first note goes on the nearest 16th, and the whole take moves with it. The gaps between
+   your notes stay as you played them.
+2. **The force**: each note then goes part of the way to its own 16th. QUANT FORCE says how far: **0 %** leaves your
+   playing as it is, **100 %** puts every note on the grid (the "robot" sound), **60 %** (the default) brings a note
+   played 30 ms late to 12 ms late: in time, and still played.
+
+A note a third of a 16th or more from the grid (a triplet, a note pushed on purpose) stays where it is; a flam (two
+hits within ~25 ms) moves as one. **AUTO** (the default) also finds rolls, three hits or more much closer than a
+16th, and puts them on the 32nd or the 16th triplet, whichever their pace is nearer. **1/16** keeps the 16th
+everywhere; **OFF** leaves everything as played. While the take runs you hear it as you play it; UNDO takes the whole
+take back.
+
+QUANTIZE and QUANT FORCE are settings, not live controls: **OPTION CONTROL** (HOME + white key 7), kept with the
+settings (a live set opened does not change them). EDIT on either row: AUTO at 60 %.
 
 ## The band
 
