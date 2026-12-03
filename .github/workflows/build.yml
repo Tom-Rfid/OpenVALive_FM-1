@@ -82,7 +82,7 @@ jobs:
       - name: FM-1 firmware (release build)
         run: python3 "$HOME/fm1-base/tools/build.py" targets/fm1 --release "$VERSION"
 
-      - name: Each theme's firmware (va/profiles/: kids)
+      - name: Each theme's firmware (va/profiles, kids)
         run: |
           for theme in kids; do
             sh scripts/profile.sh $theme
