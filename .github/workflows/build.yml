@@ -89,6 +89,7 @@ jobs:
         run: |
           python3 "$HOME/fm1-base/tools/make_site.py" targets/fm1 \
             "targets/fm1/build/openvalive-$VERSION.fwsc" "$VERSION" build/site
+          python3 targets/fm1/site/install_tweak.py build/site/install/index.html   # recovery lines at the end
 
       - name: Collect the files
         run: |
