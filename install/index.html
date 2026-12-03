@@ -56,6 +56,8 @@
   dialog .row { display: flex; gap: 12px; justify-content: flex-end; margin: 24px 0 0; }
   button.plain { background: none; color: var(--fg); border: 1px solid var(--dim); }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  .rescue { border: 2px solid #e8742a; border-radius: 10px; padding: 2px 16px 8px; margin: 40px 0 16px; }
+  .rescue h2 { color: #e8742a; margin: 14px 0 10px; }
 </style>
 </head>
 <body>
@@ -65,15 +67,6 @@
   <p data-t="intro">Connect the FM-1 by USB, then press Install. It works in Chrome or Edge; the browser asks once to allow MIDI: allow it.</p>
   <p data-t="warn">Do not unplug the USB cable while writing.</p>
   <p class="small" data-t="direct"></p>
-  <p class="small"><span data-t="brick"></span>
-    <a href="https://github.com/hugelton/felucca-bsp/tree/main/tools" data-t="bricklink">recovering an FM-1 that won't start</a></p>
-  <p class="small" data-t="back"></p>
-  <p class="small"><a href="https://www.m-vave.com/download" target="_blank" rel="noopener">www.m-vave.com/download<span class="sr" data-t="newtab"> (opens in a new tab)</span></a></p>
-  <div id="mbootopt" hidden>
-    <p class="opt"><input type="checkbox" id="mboot"><label for="mboot" data-t="mboot"></label></p>
-    <p class="small"><span data-t="mbootwhy"></span>
-      <a href="https://github.com/jvitkauskas/m-bootloader" target="_blank" rel="noopener">github.com/jvitkauskas/m-bootloader<span class="sr" data-t="newtab"> (opens in a new tab)</span></a></p>
-  </div>
   <p class="backup"><strong data-t="bakh">Back up first.</strong> <span data-t="confirmbak"></span>
     <a class="baklink" href="../backup/" target="_blank" rel="noopener"><span data-t="backuplink"></span><span class="sr" data-t="newtab"> (opens in a new tab)</span></a></p>
   <p><button type="button" id="go" disabled data-t="install">Install</button></p>
@@ -103,6 +96,18 @@
   <p id="reportstatus" role="status"></p>
   <label class="sr" for="report" data-t="reportlabel">Crash report</label>
   <textarea id="report" readonly hidden rows="14"></textarea>
+  <section class="rescue">
+    <h2 data-t="rescueh">Only if something does not work</h2>
+    <p class="small"><span data-t="brick"></span>
+      <a href="https://github.com/hugelton/felucca-bsp/tree/main/tools" data-t="bricklink">recovering an FM-1 that won't start</a></p>
+    <p class="small" data-t="back"></p>
+    <p class="small"><a href="https://www.m-vave.com/download" target="_blank" rel="noopener">www.m-vave.com/download<span class="sr" data-t="newtab"> (opens in a new tab)</span></a></p>
+    <div id="mbootopt" hidden>
+      <p class="opt"><input type="checkbox" id="mboot"><label for="mboot" data-t="mboot"></label></p>
+      <p class="small"><span data-t="mbootwhy"></span>
+        <a href="https://github.com/jvitkauskas/m-bootloader" target="_blank" rel="noopener">github.com/jvitkauskas/m-bootloader<span class="sr" data-t="newtab"> (opens in a new tab)</span></a></p>
+    </div>
+  </section>
   <p><a href="../" data-t="manual">Back to OPENVALIVE</a></p>
 </main>
 <dialog id="appask" aria-labelledby="appaskh">
@@ -944,6 +949,7 @@ class Updater {
 const $ = (id) => document.getElementById(id);
 const TEXT = {
   ja: {
+    rescueh: "うまくいかないときだけ",
     intro: "FM-1 を USB で接続し、「インストール」を押してください。Chrome か Edge で使えます。ブラウザが MIDI の使用許可を一度求めるので、許可してください。",
     newtab: "（新しいタブで開きます）", progress: "進行状況", pct: " {n}%",
     warn: "書き込み中は USB を抜かないでください。",
@@ -952,7 +958,7 @@ const TEXT = {
     direct: "USB ケーブルはパソコンに直接つないでください。Probe や Transporter などの機材は不要です。",
     brick: "万一 FM-1 が起動しなくなった場合は、Mac から標準ファームウェアに戻せます:",
     bricklink: "起動しない FM-1 の復旧（英語）",
-    back: "公式ファームウェアに戻すには、このページ下の「純正ファームウェアに戻す」か、M-VAVE 公式のアップデーター M-UPGRADE（Downloads → PC Software → M-UPGRADE）を使います。M-UPGRADE 3.11 はこのページのバージョンを見つけますが、それより古いバージョンは見つけられません（「A USB MIDI device is present but did not answer」と表示されます）。その場合はこのページ下のボタンを使ってください。",
+    back: "公式ファームウェアに戻すには、このページ上の「純正ファームウェアに戻す」か、M-VAVE 公式のアップデーター M-UPGRADE（Downloads → PC Software → M-UPGRADE）を使います。M-UPGRADE 3.11 はこのページのバージョンを見つけますが、それより古いバージョンは見つけられません（「A USB MIDI device is present but did not answer」と表示されます）。その場合はこのページ下のボタンを使ってください。",
     stockh: "純正ファームウェアに戻す",
     stockwhy: "M-VAVE の FM-1 ファームウェアを、OPENVALIVE（またはそのセーフモード）から同じ USB ケーブルで書き込みます。OPENVALIVE で保存したものは消えることがあります。",
     stock1: "M-VAVE の FM-1 ファームウェアをダウンロード:",
@@ -1011,6 +1017,7 @@ const TEXT = {
     resother: "エラーコード ",
   },
   en: {
+    rescueh: "Only if something does not work",
     intro: "Connect the FM-1 by USB, then press Install. It works in Chrome or Edge; the browser asks once to allow MIDI: allow it.",
     newtab: " (opens in a new tab)", progress: "Progress", pct: ", {n} percent",
     warn: "Do not unplug the USB cable while writing.",
@@ -1019,7 +1026,7 @@ const TEXT = {
     direct: "Connect the USB cable directly to the computer. No probe or Transporter is needed.",
     brick: "If the FM-1 no longer starts, a Mac can put the stock firmware back:",
     bricklink: "recovering an FM-1 that won't start",
-    back: "To go back to the official firmware, use \"Back to the stock firmware\" below, or M-VAVE's own updater, M-UPGRADE (Downloads → PC Software → M-UPGRADE). M-UPGRADE 3.11 finds the version on this page, not older ones (it says \"A USB MIDI device is present but did not answer\"): use the button below for those.",
+    back: "To go back to the official firmware, use \"Back to the stock firmware\" above, or M-VAVE's own updater, M-UPGRADE (Downloads → PC Software → M-UPGRADE). M-UPGRADE 3.11 finds the version on this page, not older ones (it says \"A USB MIDI device is present but did not answer\"): use the button below for those.",
     stockh: "Back to the stock firmware",
     stockwhy: "This writes M-VAVE's own FM-1 firmware back, from OPENVALIVE (or its safe mode, or another firmware with the same update entry) over the same USB cable. What OPENVALIVE saved may be lost.",
     stock1: "Download M-VAVE's FM-1 firmware:",
