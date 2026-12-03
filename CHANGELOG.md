@@ -2,6 +2,11 @@
 
 # Next (dev)
 
+## 3 December 2026 — CORE b057b65: FREE LOOP, "HOLD = PUNCH"
+
+- EDIT (GLOBE on the SMK-37) tapped twice within 0.4 s: FREE LOOP, its own length in whole bars from the first note
+  to EDIT (1 to 12), yellow on the line; the track's next reference. Held without a note: "HOLD = PUNCH" in orange.
+
 ## 3 December 2026 — CORE 5204735: LOOP REC, an elastic take (4 → 8 → 12 bars)
 
 - The take keeps the track's own length and grows by it when played past the point it started from (an 8th after
