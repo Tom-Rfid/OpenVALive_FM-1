@@ -1,5 +1,13 @@
 # Changelog
 
+
+# Next (dev)
+
+## 3 December 2026 — CORE 4264873: LOOP REC and the punch, the track's old loop goes quiet
+
+- From EDIT (GLOBE on the SMK-37) pressed to the take's end, the selected track's old loop is silent: only the keys
+  and the take sound, the other tracks play on. Another line selected ends the take on its own track.
+
 # Next (branch dev-quant)
 
 ## 1 December 2026 — CORE 8b5a0d5: QUANTIZE AUTO and its force, in OPTION CONTROL
