@@ -108,26 +108,7 @@ release ARP
 key 18 up
 wait 50
 expect bars 2
-# the creative FORCE: 50 % at power-on; ARP held + K1, by 10 %; under 0 %: VEL (the key's velocity); A's arpeggio
-# and the loop untouched
-expect force 50
-press ARP
-turn K1 3 5
-wait 50
-release ARP
-wait 50
-expect force 80
-press ARP
-turn K1 -12 5
-wait 50
-release ARP
-wait 50
-expect force 255
-press ARP
-turn K1 6 5
-wait 50
-release ARP
-wait 50
+# the creative FORCE: 50 % at power-on (CREATIVE FORCE in OPTION CONTROL)
 expect force 50
 expect bars 2
 expect notes 4

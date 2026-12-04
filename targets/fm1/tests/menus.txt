@@ -94,7 +94,12 @@ turn SELECT 1 10
 turn PRESET 3 10
 wait 50
 expect scale 3
-turn SELECT 1 10
+# (then CREATIVE FORCE and MOTION K1..K4: the next row with PRESET is K1's, CUTOFF -> RESO)
+turn SELECT 2 10
+turn PRESET 1 10
+wait 50
+expect motion_k1 5
+turn SELECT 4 10
 turn PRESET -2 10
 wait 50
 shot options.png

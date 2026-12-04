@@ -2,6 +2,11 @@
 
 # Next (dev)
 
+## 4 December 2026 — motion lanes v2 (branch motion, CORE 9f91b89)
+
+- ARP or REC held + K1..K4, the loop playing: that knob's motion lane (MOTION K1..K4 in OPTION CONTROL); the track's
+  line shows it (cyan playing, violet stopped). CREATIVE FORCE in OPTION CONTROL (was ARP + K1).
+
 ## 4 December 2026 — LOOP REC bar line to bar line, GRAB on EDIT held (CORE 2afc8d3)
 
 - **EDIT tapped**: LOOP REC from the bar line nearest the press to the bar line nearest EDIT again, 1..12 bars
