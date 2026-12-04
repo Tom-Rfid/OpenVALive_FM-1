@@ -21,6 +21,20 @@
 
 - EDIT (GLOBE on the SMK-37) tapped twice within 0.4 s: FREE LOOP, its own length in whole bars from the first note
   to EDIT (1 to 12), yellow on the line; the track's next reference. Held without a note: "HOLD = PUNCH" in orange.
+## 3 December 2026 — dev-kids: themes; va: CORE dev-kids 068aeaf
+
+- **A firmware per theme** (OpenVALive CORE `profiles/`): electro as before, and **kids** (`openvalive-fm1-kids-X.fwsc`, `OpenVALive-FM1-Kids-X.zip`):
+  its 54 sounds in 8 families (20 of its own, synthesised), its toy-block boot picture, MAX VOLUME 70 % and SCALE LOCK
+  PENTA at start. Built by `sh scripts/profile.sh kids && python3 ~/fm1-base/tools/build.py targets/fm1-kids`; CI builds both.
+- OPTION CONTROL: **MAX VOLUME** (the MASTER's ceiling) and **SCALE LOCK** (OFF / MAJOR / MINOR / PENTA / PENTA MIN /
+  BLUES), for every theme. Doc 21 = CORE's doc 19.
+- Tests: the kids build in the simulator (`targets/fm1/tests/kids.txt`: its sounds at start, limits, the scale on three keys); menus: SCALE LOCK.
+
+## 3 December 2026 — dev-sons: dev merged in; va: CORE 54a25e3 (sounds.conf, fixed sound numbers, settings OLSI)
+
+- The sounds' numbers are fixed for good (drum kits from 96, USER from 112): the simulator scripts follow. Settings
+  "OLSI" read the OLSH of the dev-sons previews and every older format. dev-sounds is dropped: its settings go back to
+  the defaults. The sounds a firmware builds, their order and families: CORE's `sounds.conf`.
 
 ## 3 December 2026 — CORE 5204735: LOOP REC, an elastic take (4 → 8 → 12 bars)
 
@@ -39,6 +53,23 @@
   its grid line (60 % by default); triplets and pushed notes stay, a flam moves as one; AUTO (default) puts rolls on
   the 32nd or the 16th triplet. QUANTIZE (OFF / 1/16 / AUTO) and QUANT FORCE are OPTION CONTROL rows, kept with the
   settings; SETUP's K3 and SEL's 7th white key (QNT) are free. Docs: the user guide's "Quantize" section, doc 21, 22.
+
+## 1 December 2026 — branch dev-sons (on dev-tribal, with evo)
+
+- CORE dev-sons: 13 new synth sounds (PWM PAD, SYNTH BASS, FAT MONO, FOREST BASS, AIRPORT PAD, BREATH, OB BRASS,
+  HARP, GLASS, DUNGEON, MUSIC BOX, ACID FOLD, LIVING PAD), kits DRUMS 606 and DRUMS PSY: 81 factory sounds; settings
+  OLSH (0.1.x's and dev-tribal's migrate); the level classes (CORE tools/levels, doc 23).
+- Docs: 20 (the 81 sounds, in order, TRIBAL and the 15 new), 05, README, MANUAL; the simulator scripts: the drum kits
+  from 74, the USER sounds from 81.
+
+## 1 December 2026 — branch evo (preview, not released): CORE evo
+
+- OpenVALive CORE evo: the **DIST** page (MODE TUBE / HARD / FOLD, DRIVE, CRUSH, VOLUME), **motion lanes** (ARP held +
+  K2), the creative **FORCE** (ARP held + K1), CLOCK IN / OUT kept by SAVE ALL and the clock sent while stopped
+  (CORE's CHANGELOG).
+- Simulator: `menus.txt` (8 pages, DIST, the new sound's page), `basic.txt` (FORCE, CLOCK OUT after a reboot),
+  `motion.txt` (new); 258 checks.
+- Docs: 05, 21 (the creative layer in detail, DIST, the clock), 22 (MCL, the DIST screen, keys-arp.png).
 
 # v0.1.1 — 27 November 2026
 

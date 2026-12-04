@@ -3,13 +3,13 @@ master 3000
 wait 3500
 turn SELECT 4
 wait 100
-expect preset 60
+expect preset 192
 press SAVE
 key 26 down 100
 wait 50
 release SAVE
 key 26 up
 wait 100
-expect live_sound 72
-expect preset 60
+expect live_sound 215
+expect preset 192
 expect dropped 0

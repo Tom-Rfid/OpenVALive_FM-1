@@ -1,0 +1,30 @@
+# The kids theme (va/profiles/kids), in its own build: sh scripts/profile.sh kids, then
+#   python3 <fm1-base>/tools/build.py targets/fm1-kids --host
+#   targets/fm1-kids/build/host/openvalive_host targets/fm1/tests/kids.txt targets/fm1-kids/build/host
+# Its boot picture, its sounds at start (T1 TOY PIANO), MAX VOLUME 70 % and SCALE LOCK PENTA from the first boot.
+master 3000
+wait 700
+shot kids_boot.png
+expect track 0
+expect preset 83
+expect max_vol 70
+expect master_cap 2867
+expect scale 3
+# SCALE LOCK PENTA (C D E G A): a key off the scale plays the scale's note below it. Key 0 is F3 (53): E3 (52);
+# key 5 A#3: A3 (57); key 7 C4 (60) stays
+key 0 down 100
+wait 50
+expect held_note 52
+expect voices 1
+key 0 up
+wait 100
+key 5 down 100
+wait 50
+expect held_note 57
+key 5 up
+wait 100
+key 7 down 100
+wait 50
+expect held_note 60
+key 7 up
+wait 300
