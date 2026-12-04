@@ -10,7 +10,7 @@ wait 200
 key 0 up
 wait 300
 tap EDIT
-wait 100
+wait 1100
 expect notes 1
 press SAVE
 key 14 down 100

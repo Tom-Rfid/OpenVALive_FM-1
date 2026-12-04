@@ -2,6 +2,23 @@
 
 # Next (dev)
 
+## 4 December 2026 — LOOP REC bar line to bar line, GRAB on EDIT held (CORE 2afc8d3)
+
+- **EDIT tapped**: LOOP REC from the bar line nearest the press to the bar line nearest EDIT again, 1..12 bars
+  ("3/4 BARS" / "4 BARS" on the line). The elastic take and FREE LOOP are gone.
+- **EDIT held 0.4 s: GRAB**, the phrase just played becomes the loop.
+- Tests: capture.txt rewritten (start / end on the bar lines, a menu button, no note, GRAB), loop.txt (5 bars, 12
+  bars by itself) in place of elastic.txt.
+
+## 4 December 2026 — PUNCH on REC held (CORE d49cd16)
+
+- **REC held + keys** (any key): PUNCH until REC is let go. REC + the leftmost key (RESET) is gone: SEL's CLEAR TRACK.
+  EDIT held no longer punches.
+
+## 3 December 2026 — CORE b057b65: FREE LOOP, "HOLD = PUNCH"
+
+- EDIT (GLOBE on the SMK-37) tapped twice within 0.4 s: FREE LOOP, its own length in whole bars from the first note
+  to EDIT (1 to 12), yellow on the line; the track's next reference. Held without a note: "HOLD = PUNCH" in orange.
 ## 3 December 2026 — dev-kids: themes; va: CORE dev-kids 068aeaf
 
 - **A firmware per theme** (OpenVALive CORE `profiles/`): electro as before, and **kids** (`openvalive-fm1-kids-X.fwsc`, `OpenVALive-FM1-Kids-X.zip`):
