@@ -2,6 +2,11 @@
 
 # Next (dev)
 
+## 4 December 2026 — PUNCH on REC held (CORE d49cd16)
+
+- **REC held + keys** (any key): PUNCH until REC is let go. REC + the leftmost key (RESET) is gone: SEL's CLEAR TRACK.
+  EDIT held no longer punches.
+
 ## 3 December 2026 — CORE b057b65: FREE LOOP, "HOLD = PUNCH"
 
 - EDIT (GLOBE on the SMK-37) tapped twice within 0.4 s: FREE LOOP, its own length in whole bars from the first note

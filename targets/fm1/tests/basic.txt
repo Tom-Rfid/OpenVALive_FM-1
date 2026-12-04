@@ -124,15 +124,15 @@ tap REC
 wait 50
 expect recording 0
 expect notes 1
-# PUNCH: EDIT held + a note records over the track (replacing what the playhead passes), EDIT let go stops;
-# one undo puts the loop back
-press EDIT
+# PUNCH: REC held + a note records over the track (replacing what the playhead passes), REC let go stops
+# (and does not toggle recording); one undo puts the loop back
+press REC
 key 9 down 100
 wait 50
 expect recording 1
 wait 200
 key 9 up
-release EDIT
+release REC
 wait 50
 expect recording 0
 tap ENV
