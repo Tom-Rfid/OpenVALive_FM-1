@@ -83,6 +83,20 @@ CUTOFF  RESO   ENV    SEQ
             OCT +0       SOUND
 ```
 
+## Recording: three gestures
+
+Everything records while the transport plays (stopped: "PLAY FIRST"), on the selected track, always from bar line
+to bar line. Each take is one undo step: ENV undoes it, LFO puts it back.
+
+| I want to… | Gesture | What happens |
+|---|---|---|
+| **make a new loop** | **EDIT tapped**, play, **EDIT tapped** again | **LOOP REC.** The take starts on the bar line nearest the first press and ends on the bar line nearest the second, half a bar either side: press a little late and it starts on the next "1"; a little early and what you just played is in. Pressed late at the end, the bar being played is finished first. 1 to 12 bars (3, 5, 7 too). The track's old loop goes quiet while you play. On the right of the line: "3/4 BARS" (orange: 3 bars, the next guide at 4, a multiple of the track's loop), "4 BARS" in mint: the length that fits the other loops. |
+| **keep what I just played** | **EDIT held** 0.4 s | **GRAB.** Nothing to arm: the phrase you just played (back to your last bar of silence, 12 bars at most) becomes the loop, from the bar line of its first note to the bar line nearest the press. For free playing: jam, and grab the good bit. |
+| **replace a passage** | **REC held** + keys | **PUNCH.** From the first key, the track's old loop goes quiet and what the playhead passes is replaced by what you play, until REC is let go ("PUNCH DONE"). |
+| **add a layer** | **REC tapped** | **Overdub.** The loop runs and every pass adds what you play; REC again ends it. |
+
+Then LOOP EDIT (HOME + black key 4, or SEL + black key 3) shows the loop note by note.
+
 ## Quantize: the loops in time, still played
 
 When a take ends (REC off, CAPTURE, STOP), its notes are recalled to the grid in two steps:
