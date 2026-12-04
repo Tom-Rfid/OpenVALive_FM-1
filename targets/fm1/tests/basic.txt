@@ -46,16 +46,16 @@ expect p9 0
 midi B0 4A 7F
 wait 50
 expect p9 100
-# The loop take needs PLAY (at STOP: "PLAY FIRST"); playing: EDIT tapped arms it, the first note starts it, four notes
-# one per beat (120 BPM), EDIT again: the loop, from the first note to now
+# The loop take needs PLAY (at STOP: "PLAY FIRST"); playing: EDIT tapped starts it on the nearest bar line (here
+# bar 3's, 120 BPM: a bar is 2 s), four notes one per beat, EDIT early in the next bar: it ends on that bar line, 1 bar
 tap EDIT
 wait 50
 expect notes 0
 tap PLAY
-wait 3500
+wait 4000
 tap EDIT
 wait 50
-expect cap 0
+expect cap_armed 1
 key 0 down 110
 wait 250
 key 0 up

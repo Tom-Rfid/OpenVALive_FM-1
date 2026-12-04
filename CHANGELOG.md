@@ -2,6 +2,14 @@
 
 # Next (dev)
 
+## 4 December 2026 — LOOP REC bar line to bar line, GRAB on EDIT held (CORE 2afc8d3)
+
+- **EDIT tapped**: LOOP REC from the bar line nearest the press to the bar line nearest EDIT again, 1..12 bars
+  ("3/4 BARS" / "4 BARS" on the line). The elastic take and FREE LOOP are gone.
+- **EDIT held 0.4 s: GRAB**, the phrase just played becomes the loop.
+- Tests: capture.txt rewritten (start / end on the bar lines, a menu button, no note, GRAB), loop.txt (5 bars, 12
+  bars by itself) in place of elastic.txt.
+
 ## 4 December 2026 — PUNCH on REC held (CORE d49cd16)
 
 - **REC held + keys** (any key): PUNCH until REC is let go. REC + the leftmost key (RESET) is gone: SEL's CLEAR TRACK.
