@@ -2,6 +2,8 @@
 
 # Next (dev)
 
+## 4 December 2026 — CORE 053d868: APP_OUT_LIMITER (on here; the SMK-37 turns it off)
+
 ## 4 December 2026 — CORE a7f82b0: the output louder (+6 dB and a limiter)
 
 - At MASTER 100 % one sound alone now peaks about -3 dBFS (it was about -9); a limiter replaces the clip at full
