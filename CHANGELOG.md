@@ -2,6 +2,8 @@
 
 # Next (dev)
 
+# v0.2.0 — 4 December 2026 (OpenVALive CORE 0.4.0)
+
 ## 4 December 2026 — LOOP REC bar line to bar line, GRAB on EDIT held (CORE 2afc8d3)
 
 - **EDIT tapped**: LOOP REC from the bar line nearest the press to the bar line nearest EDIT again, 1..12 bars
