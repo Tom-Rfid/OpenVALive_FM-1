@@ -39,7 +39,8 @@ expect muted 15
 press SEL
 tapkey b0 100
 release SEL
-wait 50
+# (playing: the tracks come back on the next bar)
+wait 2050
 expect muted 0
 press SEL
 wait 100

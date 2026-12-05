@@ -94,7 +94,12 @@ turn SELECT 1 10
 turn PRESET 3 10
 wait 50
 expect scale 3
-# (then CREATIVE FORCE and MOTION K1..K4: the next row with PRESET is K1's, CUTOFF -> RESO)
+# (then CREATIVE FORCE, DELAY TIME, REVERB, REVERB SIZE and MOTION K1..K4): REVERB at 100 % (it runs from here on),
+# then K1's row, CUTOFF -> RESO
+turn SELECT 3 10
+turn PRESET 7 10
+wait 50
+expect reverb 7
 turn SELECT 2 10
 turn PRESET 1 10
 wait 50
@@ -124,4 +129,5 @@ expect map_open 0
 turn PRESET 1 10
 wait 50
 expect page 6
+expect dropped 0
 expect dropped 0
