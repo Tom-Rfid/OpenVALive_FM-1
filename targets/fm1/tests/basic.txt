@@ -86,26 +86,26 @@ expect notes 0
 tap LFO
 wait 50
 expect notes 4
-# Creative Engine: hold ARP + white key 10 (EXPAND), then white key 11 (CONTRACT)
+# Creative Engine: hold ARP + white key 7 (EXPAND), then white key 8 (CONTRACT)
 # on a track, ARP + key only shows the gesture (its %); a tap chooses it, ARP let go takes the last one chosen...
 press ARP
-tapkey 16 100
+tapkey w6 100
 release ARP
 wait 50
 expect bars 2
 # ...as it does with the key still held
 press ARP
-key 16 down 100
+key w6 down 100
 wait 50
 release ARP
-key 16 up
+key w6 up
 wait 50
 expect bars 4
 press ARP
-key 18 down 100
+key w7 down 100
 wait 50
 release ARP
-key 18 up
+key w7 up
 wait 50
 expect bars 2
 # the creative FORCE: 50 % at power-on (CREATIVE FORCE in OPTION CONTROL)
@@ -155,19 +155,41 @@ release GLO
 key 14 up
 wait 50
 expect scenes 1
-# tracks layer: hold FX + white key 11 = Euclid 4/16 on track 1, white key 1 = mute track 1
+# tracks layer: hold SEL + white key 12 = Euclid 4/16 on track 1, white key 1 = mute track 1
 press SEL
-key 18 down 100
+key w11 down 100
 wait 30
 tapkey 0 100
 release SEL
-key 18 up
+key w11 up
 wait 50
 expect notes 4
 expect steps 16
 expect muted 1
 wait 1500
 shot tracks.png
+# SEL + white key 5 (MO): track 1 alone, the others muted; again: the mutes as they were
+press SEL
+tapkey w4 100
+release SEL
+wait 2100
+expect muted 14
+press SEL
+tapkey w4 100
+release SEL
+wait 2100
+expect muted 1
+# FX + white key 2: the MOOD page at once (no page turn on release), key 1: SOUND
+press FX
+tapkey w1 100
+release FX
+wait 50
+expect page 1
+press FX
+tapkey w0 100
+release FX
+wait 50
+expect page 0
 # aftertouch over MIDI reaches the selected track's synth (track 1)
 midi D0 7F
 wait 50
@@ -331,20 +353,20 @@ expect kind 1
 tapkey 7 120
 expect voices 1
 wait 1600
-# CONTROLLER mode (hold FX + white key 16): the keys only send MIDI
-press SEL
-key 26 down 100
+# CONTROLLER mode (HOME + white key 14, FULL MIDI): the keys only send MIDI
+press HOME
+key w13 down 100
 wait 30
-release SEL
-key 26 up
+release HOME
+key w13 up
 expect controller 1
 tapkey 7 120
 expect voices 0
-press SEL
-key 26 down 100
+press HOME
+key w13 down 100
 wait 30
-release SEL
-key 26 up
+release HOME
+key w13 up
 expect controller 0
 # a drum kit on track 3 (PRESET's order: LEAD - 12 = DRUMS 808, the kits sit after the basses), then back
 turn SELECT -1
@@ -503,13 +525,13 @@ wait 50
 expect muted 1
 wavstop
 expect dropped 0
-# CLOCK OUT on: SEL + white key 9 (CKO), SEL let go first; kept by SAVE ALL below (CLOCK IN stays off)
+# CLOCK OUT on: HOME + white key 13 (CKO), HOME let go first; kept by SAVE ALL below (CLOCK IN stays off)
 expect clock_out 0
-press SEL
-key w8 down 100
+press HOME
+key w12 down 100
 wait 50
-release SEL
-key w8 up
+release HOME
+key w12 up
 wait 50
 expect clock_out 1
 expect clock_in 0
@@ -575,15 +597,15 @@ expect notes 0
 turn K1 4 10
 wait 20000
 expect dirty 1
-# the drum keys: original (D# = COWBELL 56) by default; FX + white key 7 (E4), FX let go first: GM (D# = clap 39),
-# kept at once (no SAVE): still GM after the reboot; HOME + white key 7 (E4) opens the settings rows
+# the drum keys: original (D# = COWBELL 56) by default; HOME + white key 16 (GM), HOME let go first: GM (D# = clap
+# 39), kept at once (no SAVE): still GM after the reboot; HOME + white key 7 (E4) opens the settings rows
 expect drum_map 0
 expect drum_key_d# 56
-press FX
-key w6 down 100
+press HOME
+key w15 down 100
 wait 50
-release FX
-key w6 up
+release HOME
+key w15 up
 wait 50
 expect drum_map 1
 expect drum_key_d# 39
@@ -600,15 +622,15 @@ expect map_open 0
 reboot
 wait 700
 expect bpm 130
-# FX + white key 1, FX let go first: the line plays as it was made (octave 0 here), no page turn
+# FX + the 3rd black key (FX RESET), FX let go first: the line plays as it was made (octave 0 here), no page turn
 tap OCT+
 wait 50
 expect octave 1
 press FX
-key 0 down 100
+key b2 down 100
 wait 50
 release FX
-key 0 up
+key b2 up
 wait 50
 expect octave 0
 expect drum_map 1
