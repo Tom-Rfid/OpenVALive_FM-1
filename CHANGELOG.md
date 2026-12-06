@@ -1,5 +1,132 @@
 # Changelog
 
+# Next (dev)
+
+# v0.3.0 — 7 December 2026 (OpenVALive CORE v0.4.0)
+
+The live release: what the 0.2.x previews of the motion branch brought, tried on the keyboards.
+
+- **Recording**: LOOP REC from bar line to bar line (EDIT tapped, 1 to 12 bars, examples in the guide), GRAB (EDIT
+  held: the phrase just played becomes the loop), PUNCH (REC held + keys), overdub (REC tapped). The first loop sets
+  the empty tracks; a loop's "1" is at the left of its line wherever it was started; QUANT keeps slides and fast notes.
+- **Motion lanes**: ARP or REC held + K1..K4 records that knob's movement, four lanes a track (MOTION K1..K4 in OPTION
+  CONTROL).
+- **Layers rearranged**: FX + keys 1–7 go straight to the knob pages; SEL has MUTE OTHERS, ROTATE / REVERSE and
+  UNMUTE ON BAR / LOOP; ARP the creative gestures; HOME the quick settings (CLOCK, FULL MIDI, drum keys).
+- **Sound**: DELAY SYNC (note lengths at the tempo), a master REVERB (ROOM / HALL), Morph that leaves the mutes alone.
+- **Never lost**: the live set saves itself when stopped (SAVE ALL still there); an empty scene says so.
+- **Kids**: its own firmware (logo, sounds, MAX VOLUME), in the release v0.3.0-kids.
+
+## 6 December 2026 — 0.2.10: Morph leaves the mutes alone, TEMPO keeps the header's right
+
+- MORPH (knob or wheel) no longer brings muted tracks back; a scene recall and XFADE still take the scene's mutes.
+- Turning the tempo: TEMPO on the left, MASTER, CPU, the transport and the BPM (bright, bold) stay on the right.
+
+## 6 December 2026 — 0.2.9: UNMUTE ON BAR / LOOP
+
+- SEL + the 2nd black key: an unmute while playing waits for the next bar (BAR) or for the start of the track's own
+  loop (LP); kept with the settings. The waiting track's number and notes blink fast.
+
+## 6 December 2026 — 0.2.8: FX page shortcuts, SEL / ARP / HOME rearranged
+
+- FX + keys 1–7: the knob pages at once; FX RESET on the 3rd black key, PAN (SMK-37) on the 1st.
+- SEL: MO (MUTE OTHERS), ROTATE < / >, REVERSE, EUCLID on keys 11–16. ARP: the other creative gestures on keys 1–12.
+- HOME: CLOCK IN / OUT, FULL MIDI, DRUMS ORIGINAL / GM on the right.
+- An unmute waiting for its bar blinks fast (keys, screen keyboard, SMK-37 pads).
+
+## 6 December 2026 — 0.2.7: the live set kept by itself, clearer layer names (branch motion, CORE e33dd5b)
+
+- The live set is saved by itself: stopped, 3 s after the last change (SAVE ALL still there; not after a SAFE START).
+- GLO + an empty scene: "SCENE n EMPTY" in red, nothing done.
+- On-screen key names: MUTE across SEL's keys 1–4, LOAD / SAVE across the scenes' and USER sounds' keys; SAVE's
+  title "T1 SAVE SOUND"; let go to take it: an arrow up and a push button.
+
+## 6 December 2026 — 0.2.6: a loop's "1" at the left, QUANT for slides, perform loops (branch motion, CORE 7f1482a)
+
+- A LOOP REC take or a GRAB started on any bar: its first bar is the loop's start, at the left of the track line (the
+  notes at the left showed nowhere when the loop came round). While a take records, the old notes dim and the take's
+  notes show bright where they are played. LOOP EDIT's playhead from the loop's "1".
+- QUANT: a slide across the keys keeps its rhythm, a fast double stays two notes, no same-pitch overlap.
+- Perform loops divide the running loop again (same start) and let go on the next 1/16; a muted track comes back
+  with its loop.
+
+## 5 December 2026 — DELAY SYNC, master reverb, unmutes on the bar (branch motion, CORE 03dac69)
+
+- OPTION CONTROL: DELAY TIME SYNC / FREE, REVERB (OFF..100 %), REVERB SIZE (ROOM / HALL); a track unmuted while
+  playing comes back on the next bar.
+
+## 4 December 2026 — motion lanes v2 (branch motion, CORE 9f91b89)
+
+- ARP or REC held + K1..K4, the loop playing: that knob's motion lane (MOTION K1..K4 in OPTION CONTROL); the track's
+  line shows it (cyan playing, violet stopped). CREATIVE FORCE in OPTION CONTROL (was ARP + K1).
+
+## 4 December 2026 — LOOP REC bar line to bar line, GRAB on EDIT held (CORE 2afc8d3)
+
+- **EDIT tapped**: LOOP REC from the bar line nearest the press to the bar line nearest EDIT again, 1..12 bars
+  ("3/4 BARS" / "4 BARS" on the line). The elastic take and FREE LOOP are gone.
+- **EDIT held 0.4 s: GRAB**, the phrase just played becomes the loop.
+- Tests: capture.txt rewritten (start / end on the bar lines, a menu button, no note, GRAB), loop.txt (5 bars, 12
+  bars by itself) in place of elastic.txt.
+
+## 4 December 2026 — PUNCH on REC held (CORE d49cd16)
+
+- **REC held + keys** (any key): PUNCH until REC is let go. REC + the leftmost key (RESET) is gone: SEL's CLEAR TRACK.
+  EDIT held no longer punches.
+
+## 3 December 2026 — CORE b057b65: FREE LOOP, "HOLD = PUNCH"
+
+- EDIT (GLOBE on the SMK-37) tapped twice within 0.4 s: FREE LOOP, its own length in whole bars from the first note
+  to EDIT (1 to 12), yellow on the line; the track's next reference. Held without a note: "HOLD = PUNCH" in orange.
+## 3 December 2026 — dev-kids: themes; va: CORE dev-kids 068aeaf
+
+- **A firmware per theme** (OpenVALive CORE `profiles/`): electro as before, and **kids** (`openvalive-fm1-kids-X.fwsc`, `OpenVALive-FM1-Kids-X.zip`):
+  its 54 sounds in 8 families (20 of its own, synthesised), its toy-block boot picture, MAX VOLUME 70 % and SCALE LOCK
+  PENTA at start. Built by `sh scripts/profile.sh kids && python3 ~/fm1-base/tools/build.py targets/fm1-kids`; CI builds both.
+- OPTION CONTROL: **MAX VOLUME** (the MASTER's ceiling) and **SCALE LOCK** (OFF / MAJOR / MINOR / PENTA / PENTA MIN /
+  BLUES), for every theme. Doc 21 = CORE's doc 19.
+- Tests: the kids build in the simulator (`targets/fm1/tests/kids.txt`: its sounds at start, limits, the scale on three keys); menus: SCALE LOCK.
+
+## 3 December 2026 — dev-sons: dev merged in; va: CORE 54a25e3 (sounds.conf, fixed sound numbers, settings OLSI)
+
+- The sounds' numbers are fixed for good (drum kits from 96, USER from 112): the simulator scripts follow. Settings
+  "OLSI" read the OLSH of the dev-sons previews and every older format. dev-sounds is dropped: its settings go back to
+  the defaults. The sounds a firmware builds, their order and families: CORE's `sounds.conf`.
+
+## 3 December 2026 — CORE 5204735: LOOP REC, an elastic take (4 → 8 → 12 bars)
+
+- The take keeps the track's own length and grows by it when played past the point it started from (an 8th after
+  it: the phrase's end on the "1"); silent there, it plays itself back, a note reopens it, a round untouched ends it.
+  The line orange while it grows, its bars on the right. Loops up to 12 bars.
+
+## 3 December 2026 — CORE 4264873: LOOP REC and the punch, the track's old loop goes quiet
+
+- From EDIT (GLOBE on the SMK-37) pressed to the take's end, the selected track's old loop is silent: only the keys
+  and the take sound, the other tracks play on. Another line selected ends the take on its own track.
+
+## 1 December 2026 — QUANTIZE AUTO and its force, in OPTION CONTROL (CORE 1497892; tried on the keyboard 2 Dec: it works)
+
+- When a take ends, its first note goes on the 16th with the whole take, then each note QUANT FORCE % of the way to
+  its grid line (60 % by default); triplets and pushed notes stay, a flam moves as one; AUTO (default) puts rolls on
+  the 32nd or the 16th triplet. QUANTIZE (OFF / 1/16 / AUTO) and QUANT FORCE are OPTION CONTROL rows, kept with the
+  settings; SETUP's K3 and SEL's 7th white key (QNT) are free. Docs: the user guide's "Quantize" section, doc 21, 22.
+
+## 1 December 2026 — branch dev-sons (on dev-tribal, with evo)
+
+- CORE dev-sons: 13 new synth sounds (PWM PAD, SYNTH BASS, FAT MONO, FOREST BASS, AIRPORT PAD, BREATH, OB BRASS,
+  HARP, GLASS, DUNGEON, MUSIC BOX, ACID FOLD, LIVING PAD), kits DRUMS 606 and DRUMS PSY: 81 factory sounds; settings
+  OLSH (0.1.x's and dev-tribal's migrate); the level classes (CORE tools/levels, doc 23).
+- Docs: 20 (the 81 sounds, in order, TRIBAL and the 15 new), 05, README, MANUAL; the simulator scripts: the drum kits
+  from 74, the USER sounds from 81.
+
+## 1 December 2026 — branch evo (preview, not released): CORE evo
+
+- OpenVALive CORE evo: the **DIST** page (MODE TUBE / HARD / FOLD, DRIVE, CRUSH, VOLUME), **motion lanes** (ARP held +
+  K2), the creative **FORCE** (ARP held + K1), CLOCK IN / OUT kept by SAVE ALL and the clock sent while stopped
+  (CORE's CHANGELOG).
+- Simulator: `menus.txt` (8 pages, DIST, the new sound's page), `basic.txt` (FORCE, CLOCK OUT after a reboot),
+  `motion.txt` (new); 258 checks.
+- Docs: 05, 21 (the creative layer in detail, DIST, the clock), 22 (MCL, the DIST screen, keys-arp.png).
+
 # v0.1.1 — 27 November 2026
 
 - `fmhub.json`: the SMK-37 card (`smk37`: what, image docs/img/smk37-card.png, install, guide). The firmware is 0.1.0's.

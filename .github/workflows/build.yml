@@ -82,6 +82,13 @@ jobs:
       - name: FM-1 firmware (release build)
         run: python3 "$HOME/fm1-base/tools/build.py" targets/fm1 --release "$VERSION"
 
+      - name: Each theme's firmware (va/profiles, kids)
+        run: |
+          for theme in kids; do
+            sh scripts/profile.sh $theme
+            python3 "$HOME/fm1-base/tools/build.py" targets/fm1-$theme --release "$VERSION"
+          done
+
       - name: Browser emulator
         run: python3 "$HOME/fm1-base/tools/build.py" targets/fm1 --web --release "$VERSION"
 
@@ -89,6 +96,10 @@ jobs:
         run: |
           python3 "$HOME/fm1-base/tools/make_site.py" targets/fm1 \
             "targets/fm1/build/openvalive-$VERSION.fwsc" "$VERSION" build/site
+          # the kids firmware beside the normal one: the installer offers both (OpenVALive / OpenVALive Kids)
+          cp "targets/fm1-kids/build/openvalive-$VERSION.fwsc" "build/site/firmware/openvalive-fm1-kids-$VERSION.fwsc"
+          python3 targets/fm1/site/install_tweak.py build/site/install/index.html \
+            "../firmware/openvalive-fm1-kids-$VERSION.fwsc"   # recovery lines at the end, the edition choice
 
       - name: Collect the files
         run: |
@@ -101,6 +112,16 @@ jobs:
           # one zip for Windows: browsers often refuse to download a bare .bat
           zip -qj "dist/OpenVALive-FM1-$VERSION.zip" "dist/openvalive-fm1-$VERSION.fwsc" dist/firmware.json \
             dist/fm1_install.py dist/fm1ports.py dist/flash.ps1 dist/FLASH-FM1.bat
+          for theme in kids; do                 # a theme: its own firmware and zip, the same installer
+            T="$(echo ${theme:0:1} | tr a-z A-Z)${theme:1}"
+            mkdir -p "dist/$theme"
+            cp "targets/fm1-$theme/build/openvalive-$VERSION.fwsc" "dist/openvalive-fm1-$theme-$VERSION.fwsc"
+            cp "targets/fm1-$theme/build/firmware.json" "dist/$theme/"
+            cp "targets/fm1-$theme/build/openvalive-$VERSION.fwsc" "dist/$theme/openvalive-fm1-$theme-$VERSION.fwsc"
+            zip -qj "dist/OpenVALive-FM1-$T-$VERSION.zip" "dist/$theme/openvalive-fm1-$theme-$VERSION.fwsc" \
+              "dist/$theme/firmware.json" dist/fm1_install.py dist/fm1ports.py dist/flash.ps1 dist/FLASH-FM1.bat
+            rm -r "dist/$theme"
+          done
           ls -la dist
 
       - uses: actions/upload-artifact@v4
@@ -146,7 +167,11 @@ jobs:
           # a commit on top of gh-pages, no force push (the repository's rules refuse force pushes)
           URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git clone -q --depth 1 --branch gh-pages "$URL" pages || { mkdir pages && git -C pages init -q -b gh-pages; }
-          rsync -a --delete --exclude .git site/ pages/
+          # the home page (index.html EN, fr.html FR) is the hand-made one, as on the SMK-37's site: kept when it
+          # is there (make_site's landing page only fills an empty site)
+          KEEP=""
+          [ -f pages/index.html ] && [ -f pages/fr.html ] && KEEP="--exclude /index.html --exclude /fr.html"
+          rsync -a --delete --exclude .git $KEEP site/ pages/
           cd pages
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
@@ -163,8 +188,19 @@ jobs:
       - name: Release (Actions > build > Run workflow, "release" ticked)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.release }}
         run: |
-          gh release create "v$VERSION" dist/* --target "$HEAD_SHA" --title "OpenVALive FM-1 $VERSION" \
-            --notes "See CHANGELOG.md. Windows: OpenVALive-FM1-$VERSION.zip, then FLASH-FM1.bat. Install: docs/_EN/04-install.md. The synth: OpenVALive CORE $(git -C va describe --tags --always)."
+          # two releases: vX.Y.Z (OpenVALive) and vX.Y.Z-kids (OpenVALive Kids), each linking to the other
+          R="https://github.com/$GITHUB_REPOSITORY/releases/tag"
+          CORE="$(git -C va describe --tags --always)"
+          mkdir -p kids
+          mv dist/*-kids-* dist/*-Kids-* kids/
+          cp dist/fm1_install.py dist/fm1ports.py dist/flash.ps1 dist/FLASH-FM1.bat kids/
+          printf '%s\n' "**OpenVALive FM-1 $VERSION.** Windows: \`OpenVALive-FM1-$VERSION.zip\`, then FLASH-FM1.bat; or the browser: https://tom-rfid.github.io/OpenVALive_FM-1/install/ (Chrome / Edge)." "" \
+            "**The Kids edition** (its own logo, sounds and volume ceiling): [v$VERSION-kids]($R/v$VERSION-kids)." "" \
+            "What's new: CHANGELOG.md. Recording loops step by step: docs/_EN/06-recording-live.md (FR: docs/_FR/06-enregistrer-en-live.md). The synth: OpenVALive CORE $CORE." > notes.md
+          gh release create "v$VERSION" dist/* --target "$HEAD_SHA" --title "OpenVALive FM-1 $VERSION" --notes-file notes.md
+          printf '%s\n' "**OpenVALive FM-1 $VERSION, Kids edition**: the same firmware with its own logo, sounds (Christmas, toys, animals) and a volume ceiling. Windows: \`OpenVALive-FM1-Kids-$VERSION.zip\`, then FLASH-FM1.bat; or the browser installer (choose OpenVALive Kids): https://tom-rfid.github.io/OpenVALive_FM-1/install/" "" \
+            "**The normal edition**: [v$VERSION]($R/v$VERSION). The synth: OpenVALive CORE $CORE." > notes-kids.md
+          gh release create "v$VERSION-kids" kids/* --target "$HEAD_SHA" --title "OpenVALive FM-1 $VERSION Kids" --notes-file notes-kids.md
 
       - name: Rolling pre-release (main = nightly, other branches = preview-<branch>)
         if: ${{ !startsWith(github.ref, 'refs/tags/v') && !(github.event_name == 'workflow_dispatch' && inputs.release) }}

@@ -1,0 +1,47 @@
+# The motion lanes (ARP held + K1..K4, the loop playing): K1's lane aims at CUTOFF (MOTION K1, 4); turned up while
+# the bar passes it draws a ramp (the lane's steps differ); ARP + the 1st black key clears it. Stopped, nothing
+# records. REC held + K2: the RESO lane (5), REC let go does not toggle recording.
+wait 3500
+expect motion_on 0
+press ARP
+turn K1 4 5
+wait 50
+release ARP
+wait 50
+expect motion_on 0
+tap PLAY
+wait 300
+press ARP
+turn K1 4 5
+wait 200
+turn K1 6 5
+wait 200
+turn K1 8 5
+wait 200
+turn K1 8 5
+wait 300
+shot motion_rec.png
+release ARP
+wait 100
+expect motion_on 1
+expect motion_dst 4
+expect motion_varied 1
+press ARP
+tapkey b0 100
+release ARP
+wait 100
+expect motion_on 0
+press REC
+turn K2 6 5
+wait 300
+release REC
+wait 100
+expect motion_on 2
+expect motion_dst 5
+expect recording 0
+press ARP
+tapkey b0 100
+release ARP
+wait 100
+expect motion_on 0
+expect dropped 0

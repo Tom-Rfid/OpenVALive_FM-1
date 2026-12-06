@@ -1,6 +1,6 @@
 # 20. The sounds and the drum keys
 
-PRESET turns through the 65 factory sounds in this order (nine families by character, F1–F9: ACID, BASS, DRUMS, PERC, LEAD, KEYS, SOFT, FX, DARK, the most played first in each; then USER as "US"; OCT− / OCT+ jump between them, SOUNDS chooses which ones PRESET offers), then USER 1–8: a track's sound as you set it (knobs, SOUND EDIT), kept with SAVE + white keys 9–16, loaded with SAVE + 1–8 or PRESET. Their names say where they came from: "U3 ACID 303" (U = USER).
+PRESET turns through the 81 factory sounds in this order (nine families by character, F1–F9: ACID, BASS, DRUMS, PERC, LEAD, KEYS, SOFT, FX, DARK, the most played first in each; then USER as "US"; OCT− / OCT+ jump between them, SOUNDS chooses which ones PRESET offers), then USER 1–8: a track's sound as you set it (knobs, SOUND EDIT), kept with SAVE + white keys 9–16, loaded with SAVE + 1–8 or PRESET. Their names say where they came from: "U3 ACID 303" (U = USER).
 Track 1 starts on **ACID 303** (tracks 2, 3, 4: BASS, LEAD, DRUMS 808). A runs the synth sounds and USER sounds that
 hold a synth. The same list on the FM-1 and the SMK-37. Every button and key of the FM-1: [05](05-using-the-fm1.md).
 
@@ -17,66 +17,82 @@ filter, WHALE's pure tone, INIT's two saws, a kick.
 | 3 | **ACID SQUARE** | F1 acid | the 303's other wave: a square, hollower, the same squelch and glide. |
 | 4 | **ACID DEEP** | F1 acid | round, hypnotic acid: low filter, long decay, longer glide, a little echo (minimal, dub techno). |
 | 5 | **ACID SCREAM** | F1 acid | acid that screams: resonance at the edge, short hard filter envelope, pushed drive. For build-ups. |
-| 6 | **TALK** | F1 acid | a saw through a narrow band-pass swaying on the 1/8: a vowel-like “yoi”, with acid's glide and drive (one filter: an approach of a real formant). |
-| 7 | **BASS** | F2 bass | mono legato with glide: saw + sub-octave, snappy resonant filter, drive. |
-| 8 | **SUB** | F2 bass | round triangle and its sub-octave, a touch of drive. |
-| 9 | **REESE** | F2 bass | drum & bass Reese: two saws detuned against each other, low-passed, mono. |
-| 10 | **PSY BASS** | F2 bass | the psytrance bass: two saws a hair apart and a strong sub, a clicky filter snap, driven; it holds as long as the key (short notes give the rolling K-B-B-B lines). |
-| 11 | **DEEP SUB** | F2 bass | dub's deep sub: round, the sub oscillator full, almost no filter movement. |
-| 12 | **BOOM** | F2 bass | a big 808-style bass: round triangle and sub, the pitch falling a little on the attack, a long hold, a touch of drive. |
-| 13 | **RUBBER** | F2 bass | the minimal bass: triangle and square, a low resonant filter bumped open on each note, short and bouncy. |
-| 14 | **WOBBLE** | F2 bass | an LFO on the tempo (1/8, from each note) opens and shuts the filter: dubstep / DnB wobble. |
-| 15 | **DRUMS 808** | F3 drums | analog-style drum machine: boomy kick, soft snare, hats, clap, toms, rim, cowbell, triangle. |
-| 16 | **DRUMS 909** | F3 drums | 909 style from the same voices: a higher, shorter kick with its click, a cracking snare, bright metallic hats (computed, not samples). |
-| 17 | **DRUMS TIGHT** | F3 drums | short and punchy, for fast patterns. |
-| 18 | **DRUMS LOFI** | F3 drums | dark and driven. |
-| 19 | **DRUMS IRON** | F3 drums | industrial: low, metallic, distorted, long rattling hats. |
-| 20 | **PLUCK** | F4 perc | a bright attack that dies down to a soft tone held with the key, a ringing release, chorus and echoes. |
-| 21 | **BLEEP** | F4 perc | the minimal bleep: a round tone, short and high, into a ping-pong of echoes. |
-| 22 | **CLICK** | F4 perc | minimal's tiny pitched percussion: a square and a breath of noise through a narrow band-pass that follows the key. |
-| 23 | **METAL** | F4 perc | a square and a saw a ninth apart, slightly off, through a ringing band-pass: struck metal (high) or wood (low), ringing on while held and after. Close to an FM percussion, without FM. |
-| 24 | **PLATE** | F4 perc | a struck metal sheet that rings: two squares an odd interval apart through a singing band-pass, a long ring, chorus and a dark echo. |
-| 25 | **BLIP** | F4 perc | a tiny square, each note a random pitch and brightness: glitchy fast patterns behind the mix. |
-| 26 | **DROPS** | F4 perc | water drops: a round tone whose pitch springs up as it dies (the plop), each a little apart, an echo; fast or arpeggiated: a trickle. |
-| 27 | **LEAD** | F5 lead | mono legato: pulse-width-modulated square + saw an octave up, vibrato, delay. |
-| 28 | **GOA LEAD** | F5 lead | the psytrance / goa lead: a saw and a square an octave up, a resonant filter, vibrato, a glide, a long echo. |
-| 29 | **HOOVER** | F5 lead | the rave / hard techno hoover: two saws pulled far apart, both choruses, a slow glide, driven. |
-| 30 | **ARP** | F5 lead | cut for fast hypnotic arpeggios: saw and square, snappy filter, short body, an echo. |
-| 31 | **RAVE SAX** | F5 lead | the 90s rave / house sax, brassy: two saws close together, the filter blown open on the attack then settling (a horn's blat), the pitch scooping up into the note, a breath, drive, vibrato, an echo. |
-| 32 | **BRASS** | F5 lead | the filter opens after the attack, like a breath. |
-| 33 | **BAGPIPE** | F5 lead | an electro bagpipe: two saws a fourth apart (the drone under the chanter), a nasal resonant filter, driven, held. |
-| 34 | **INIT** | F5 lead | two slightly detuned saws: a neutral start for SOUND EDIT. |
-| 35 | **STAB** | F6 keys | the house / techno chord stab: two saws and a little sub, a snappy filter attack, then a body that holds with the keys, chorus, an echo. Play chords. |
-| 36 | **DEEP STAB** | F6 keys | the deep house stab, rounder and warmer than STAB: square and saw, a soft filter snap, a body that holds with the keys. |
-| 37 | **DUB CHORD** | F6 keys | the dub techno chord: two saws, a dark muted filter, a short body thrown into a long dark echo that keeps turning. Play chords, short. |
-| 38 | **POLY** | F6 keys | warm poly chords, Juno style: two saws gently detuned, the filter half open, a soft attack, both choruses. |
-| 39 | **ORGAN** | F6 keys | triangle + square an octave up + sub, chorus II as a rotary. |
-| 40 | **VINTAGE KEYS** | F6 keys | a 70s electric piano: a bell-like start that fades, darker when soft, a slow tremolo and chorus I. |
-| 41 | **LUTE** | F6 keys | a dark electro lute: a pluck and its fifth (the old modes), a resonant snap, a slow phaser, a dark echo. |
-| 42 | **PAD** | F7 soft | slow attack, moving filter, Juno-style chorus, delay. |
-| 43 | **STRINGS** | F7 soft | string ensemble: detuned saws, slow attack, both choruses. |
-| 44 | **DEEP PAD** | F7 soft | dark and slow: two saws and the sub, a low filter breathing on a slow LFO, long attack and release, both choruses. |
-| 45 | **STRINGS 70** | F7 soft | a 70s string machine: two saws close together, a gentle attack, both choruses deep (the ensemble) and a slow phaser. |
-| 46 | **CHOIR** | F7 soft | detuned saws in a band-pass around the voice, a slow breath in, vibrato, both choruses: the breaks' synth choir. |
-| 47 | **SWEEP** | F7 soft | the pad through the phaser. |
-| 48 | **FLUTE** | F7 soft | a breathy recorder from a cave: a round triangle, breath, a soft attack, vibrato, a long dark echo. |
-| 49 | **WHALE** | F7 soft | a pure tone sliding for seconds between notes, slow sway, far echoes. Play legato, low. |
-| 50 | **RISER** | F8 FX | noise and a saw, heard at once, filter and pitch (an octave) rising for about 8 s while held (4 bars at 120 BPM), then staying up. |
-| 51 | **DOWNLIFTER** | F8 FX | the other way: open and an octave up, falling and fading for about 8 s (held). |
-| 52 | **NOISE** | F8 FX | white noise in a low-pass, held: K1 (cutoff) opens it for a build-up of your own. |
-| 53 | **ZAP** | F8 FX | the pitch dives two octaves in a blink, a little echo. |
-| 54 | **LASER** | F8 FX | a longer dive, the filter singing on the way down, echoes that keep it flying. |
-| 55 | **DUB SIREN** | F8 FX | the dub siren: a square swept up and down by a slow LFO, into a long echo. Hold a note. |
-| 56 | **SHAKER** | F8 FX | high-passed noise pulsing on the 1/16 (an LFO on the tempo): a hat loop to hold. |
-| 57 | **RAIN** | F8 FX | rain: bright noise in a band-pass, drops from a fast random level and filter; higher notes, lighter rain. Chorus spreads it wide. |
-| 58 | **THUNDER** | F8 FX | thunder: noise through a closed low-pass that swells in and rumbles; low notes boom (the sub), a hard hit cracks. Hold it for a long roll. |
-| 59 | **DRONE** | F9 dark | an octave-down square under a saw, a filter breathing over half a minute. Hold a chord. |
-| 60 | **RUMBLE** | F9 dark | the techno rumble under the kick: a dark sub and a little noise, the filter low, a dark echo feeding back. |
-| 61 | **WIND** | F9 dark | filtered noise: the keys move the band, a slow LFO breathes. |
-| 62 | **HOLD** | F9 dark | a ship's hold: creaks, the hull groaning, long echoes. |
-| 63 | **CREAK** | F9 dark | a door or a hull creaking: a low saw through a sharp band-pass, cut into grains, the pitch slowly bending; slow notes groan, hard ones crack. |
-| 64 | **GRUNGE** | F9 dark | detuned saws and sub, driven hard, phaser and bitcrusher. |
-| 65 | **SCREECH** | F9 dark | metal screech: a filter on the edge of whistling, swept and crushed. |
+| 6 | **ACID FOLD** | F1 acid | a new acid, not a 303 copy: ACID 303's line into the FOLD distortion (DIST page); the accent (velocity) opens the filter, which folds it more: played hard it turns metallic. |
+| 7 | **TALK** | F1 acid | a saw through a narrow band-pass swaying on the 1/8: a vowel-like “yoi”, with acid's glide and drive (one filter: an approach of a real formant). |
+| 8 | **BASS** | F2 bass | mono legato with glide: saw + sub-octave, snappy resonant filter, drive. |
+| 9 | **SYNTH BASS** | F2 bass | the synthwave bass: a saw and a square an octave down, a sub, a filter that snaps shut, a short body (octaves in eighths stay clear), chorus I for the 80s shine. |
+| 10 | **FAT MONO** | F2 bass | the vintage Moog-like mono: two saws wide apart, a sub, a low filter with a slow bloom, the TUBE drive, glide. |
+| 11 | **SUB** | F2 bass | round triangle and its sub-octave, a touch of drive. |
+| 12 | **REESE** | F2 bass | drum & bass Reese: two saws detuned against each other, low-passed, mono. |
+| 13 | **PSY BASS** | F2 bass | the psytrance bass: two saws a hair apart and a strong sub, a clicky filter snap, driven; it holds as long as the key (short notes give the rolling K-B-B-B lines). |
+| 14 | **FOREST BASS** | F2 bass | the psytrance 'forest' bass: higher and shorter than PSY BASS (for the rolling 1/16 lines above 145 BPM), a resonant snap, a little FOLD so each note bites. |
+| 15 | **DEEP SUB** | F2 bass | dub's deep sub: round, the sub oscillator full, almost no filter movement. |
+| 16 | **BOOM** | F2 bass | a big 808-style bass: round triangle and sub, the pitch falling a little on the attack, a long hold, a touch of drive. |
+| 17 | **RUBBER** | F2 bass | the minimal bass: triangle and square, a low resonant filter bumped open on each note, short and bouncy. |
+| 18 | **WOBBLE** | F2 bass | an LFO on the tempo (1/8, from each note) opens and shuts the filter: dubstep / DnB wobble. |
+| 19 | **DRUMS 808** | F3 drums | analog-style drum machine: boomy kick, soft snare, hats, clap, toms, rim, cowbell, triangle. |
+| 20 | **DRUMS 909** | F3 drums | 909 style from the same voices: a higher, shorter kick with its click, a cracking snare, bright metallic hats (computed, not samples). |
+| 21 | **DRUMS 606** | F3 drums | 606 style: a small dry kick, a snappy short snare, thin ticking hats, less low end: the 303's old partner, it leaves the bass the room. |
+| 22 | **DRUMS TIGHT** | F3 drums | short and punchy, for fast patterns. |
+| 23 | **DRUMS PSY** | F3 drums | psytrance: a short punchy kick (a strong click, a fast drop: the bass rolls between the kicks), a tight snare and clap, crisp hats for the off-beat. |
+| 24 | **DRUMS LOFI** | F3 drums | dark and driven. |
+| 25 | **DRUMS IRON** | F3 drums | industrial: low, metallic, distorted, long rattling hats. |
+| 26 | **PLUCK** | F4 perc | a bright attack that dies down to a soft tone held with the key, a ringing release, chorus and echoes. |
+| 27 | **HARP** | F4 perc | for arpeggios (ARP on A): a triangle and a quiet saw an octave up, a clean strike, a long ring that fades by itself, brighter played hard. |
+| 28 | **BLEEP** | F4 perc | the minimal bleep: a round tone, short and high, into a ping-pong of echoes. |
+| 29 | **GLASS** | F4 perc | a bell, approached without FM: a triangle and another a tenth and an octave up, the filter open, a fast fade and a long tail, chorus and echo. |
+| 30 | **MUSIC BOX** | F4 perc | the toy, but musical: a triangle and another two octaves up, a short tine that fades, a small echo. |
+| 31 | **CLICK** | F4 perc | minimal's tiny pitched percussion: a square and a breath of noise through a narrow band-pass that follows the key. |
+| 32 | **METAL** | F4 perc | a square and a saw a ninth apart, slightly off, through a ringing band-pass: struck metal (high) or wood (low), ringing on while held and after. Close to an FM percussion, without FM. |
+| 33 | **PLATE** | F4 perc | a struck metal sheet that rings: two squares an odd interval apart through a singing band-pass, a long ring, chorus and a dark echo. |
+| 34 | **BLIP** | F4 perc | a tiny square, each note a random pitch and brightness: glitchy fast patterns behind the mix. |
+| 35 | **DROPS** | F4 perc | water drops: a round tone whose pitch springs up as it dies (the plop), each a little apart, an echo; fast or arpeggiated: a trickle. |
+| 36 | **TRIBAL** | F4 perc | a hand drum (djembe, tom): a triangle and a sub falling a few semitones in 0.1 s, a slap of noise on the strike, a short skin, each hit a little apart. |
+| 37 | **LEAD** | F5 lead | mono legato: pulse-width-modulated square + saw an octave up, vibrato, delay. |
+| 38 | **GOA LEAD** | F5 lead | the psytrance / goa lead: a saw and a square an octave up, a resonant filter, vibrato, a glide, a long echo. |
+| 39 | **HOOVER** | F5 lead | the rave / hard techno hoover: two saws pulled far apart, both choruses, a slow glide, driven. |
+| 40 | **ARP** | F5 lead | cut for fast hypnotic arpeggios: saw and square, snappy filter, short body, an echo. |
+| 41 | **RAVE SAX** | F5 lead | the 90s rave / house sax, brassy: two saws close together, the filter blown open on the attack then settling (a horn's blat), the pitch scooping up into the note, a breath, drive, vibrato, an echo. |
+| 42 | **BRASS** | F5 lead | the filter opens after the attack, like a breath. |
+| 43 | **BAGPIPE** | F5 lead | an electro bagpipe: two saws a fourth apart (the drone under the chanter), a nasal resonant filter, driven, held. |
+| 44 | **INIT** | F5 lead | two slightly detuned saws: a neutral start for SOUND EDIT. |
+| 45 | **STAB** | F6 keys | the house / techno chord stab: two saws and a little sub, a snappy filter attack, then a body that holds with the keys, chorus, an echo. Play chords. |
+| 46 | **DEEP STAB** | F6 keys | the deep house stab, rounder and warmer than STAB: square and saw, a soft filter snap, a body that holds with the keys. |
+| 47 | **OB BRASS** | F6 keys | the American brass stab of the 80s ('Jump'): wide saws, the filter opening fast then settling, played as chords, brighter played hard, chorus II. |
+| 48 | **DUB CHORD** | F6 keys | the dub techno chord: two saws, a dark muted filter, a short body thrown into a long dark echo that keeps turning. Play chords, short. |
+| 49 | **POLY** | F6 keys | warm poly chords, Juno style: two saws gently detuned, the filter half open, a soft attack, both choruses. |
+| 50 | **ORGAN** | F6 keys | triangle + square an octave up + sub, chorus II as a rotary. |
+| 51 | **VINTAGE KEYS** | F6 keys | a 70s electric piano: a bell-like start that fades, darker when soft, a slow tremolo and chorus I. |
+| 52 | **LUTE** | F6 keys | a dark electro lute: a pluck and its fifth (the old modes), a resonant snap, a slow phaser, a dark echo. |
+| 53 | **PAD** | F7 soft | slow attack, moving filter, Juno-style chorus, delay. |
+| 54 | **PWM PAD** | F7 soft | the Juno pad: a square whose width sweeps slowly around 50 % (PWM) and a saw slightly apart, a soft attack, both choruses: warm and moving, no filter sweep. |
+| 55 | **STRINGS** | F7 soft | string ensemble: detuned saws, slow attack, both choruses. |
+| 56 | **DEEP PAD** | F7 soft | dark and slow: two saws and the sub, a low filter breathing on a slow LFO, long attack and release, both choruses. |
+| 57 | **LIVING PAD** | F7 soft | a pad that moves by itself: an LFO locked to 2 bars sweeps the filter, each note a little apart, the pulse width breathing; MOTION -> CUTOFF already set for a motion lane (ARP + K2). |
+| 58 | **AIRPORT PAD** | F7 soft | the ambient pad that floats (after Eno): a triangle and a soft saw, very long attack and release, the filter breathing over about ten seconds, both choruses, a long dark echo. |
+| 59 | **STRINGS 70** | F7 soft | a 70s string machine: two saws close together, a gentle attack, both choruses deep (the ensemble) and a slow phaser. |
+| 60 | **CHOIR** | F7 soft | detuned saws in a band-pass around the voice, a slow breath in, vibrato, both choruses: the breaks' synth choir. |
+| 61 | **BREATH** | F7 soft | a breath played in notes: noise and a little saw in a band-pass that follows the key and wanders (a slow random LFO, each note a little elsewhere), a soft attack: alive, between WIND and a voice. |
+| 62 | **SWEEP** | F7 soft | the pad through the phaser. |
+| 63 | **FLUTE** | F7 soft | a breathy recorder from a cave: a round triangle, breath, a soft attack, vibrato, a long dark echo. |
+| 64 | **RISER** | F8 FX | noise and a saw, heard at once, filter and pitch (an octave) rising for about 8 s while held (4 bars at 120 BPM), then staying up. |
+| 65 | **DOWNLIFTER** | F8 FX | the other way: open and an octave up, falling and fading for about 8 s (held). |
+| 66 | **NOISE** | F8 FX | white noise in a low-pass, held: K1 (cutoff) opens it for a build-up of your own. |
+| 67 | **ZAP** | F8 FX | the pitch dives two octaves in a blink, a little echo. |
+| 68 | **LASER** | F8 FX | a longer dive, the filter singing on the way down, echoes that keep it flying. |
+| 69 | **DUB SIREN** | F8 FX | the dub siren: a square swept up and down by a slow LFO, into a long echo. Hold a note. |
+| 70 | **SHAKER** | F8 FX | high-passed noise pulsing on the 1/16 (an LFO on the tempo): a hat loop to hold. |
+| 71 | **RAIN** | F8 FX | rain: bright noise in a band-pass, drops from a fast random level and filter; higher notes, lighter rain. Chorus spreads it wide. |
+| 72 | **THUNDER** | F8 FX | thunder: noise through a closed low-pass that swells in and rumbles; low notes boom (the sub), a hard hit cracks. Hold it for a long roll. |
+| 73 | **DRONE** | F9 dark | an octave-down square under a saw, a filter breathing over half a minute. Hold a chord. |
+| 74 | **DUNGEON** | F9 dark | dungeon synth: a dark organ (a saw and a square an octave down, a sub), a low filter, a slow swell, a slow phaser and a long dark echo, a breath of vibrato: the cellar of a castle. |
+| 75 | **RUMBLE** | F9 dark | the techno rumble under the kick: a dark sub and a little noise, the filter low, a dark echo feeding back. |
+| 76 | **WIND** | F9 dark | filtered noise: the keys move the band, a slow LFO breathes. |
+| 77 | **HOLD** | F9 dark | a ship's hold: creaks, the hull groaning, long echoes. |
+| 78 | **WHALE** | F9 dark | a pure tone sliding for seconds between notes, slow sway, far echoes. Play legato, low. |
+| 79 | **CREAK** | F9 dark | a door or a hull creaking: a low saw through a sharp band-pass, cut into grains, the pitch slowly bending; slow notes groan, hard ones crack. |
+| 80 | **GRUNGE** | F9 dark | detuned saws and sub, driven hard, phaser and bitcrusher. |
+| 81 | **SCREECH** | F9 dark | metal screech: a filter on the edge of whistling, swept and crushed. |
 
 On a synth sound the four SOUND knobs are CUTOFF, RESO, ENV, FX (delay); SOUND EDIT (ARP + SEL) opens every parameter.
 
