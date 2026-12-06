@@ -96,7 +96,10 @@ jobs:
         run: |
           python3 "$HOME/fm1-base/tools/make_site.py" targets/fm1 \
             "targets/fm1/build/openvalive-$VERSION.fwsc" "$VERSION" build/site
-          python3 targets/fm1/site/install_tweak.py build/site/install/index.html   # recovery lines at the end
+          # the kids firmware beside the normal one: the installer offers both (OpenVALive / OpenVALive Kids)
+          cp "targets/fm1-kids/build/openvalive-$VERSION.fwsc" "build/site/firmware/openvalive-fm1-kids-$VERSION.fwsc"
+          python3 targets/fm1/site/install_tweak.py build/site/install/index.html \
+            "../firmware/openvalive-fm1-kids-$VERSION.fwsc"   # recovery lines at the end, the edition choice
 
       - name: Collect the files
         run: |
@@ -185,8 +188,19 @@ jobs:
       - name: Release (Actions > build > Run workflow, "release" ticked)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.release }}
         run: |
-          gh release create "v$VERSION" dist/* --target "$HEAD_SHA" --title "OpenVALive FM-1 $VERSION" \
-            --notes "See CHANGELOG.md. Windows: OpenVALive-FM1-$VERSION.zip, then FLASH-FM1.bat. Install: docs/_EN/04-install.md. The synth: OpenVALive CORE $(git -C va describe --tags --always)."
+          # two releases: vX.Y.Z (OpenVALive) and vX.Y.Z-kids (OpenVALive Kids), each linking to the other
+          R="https://github.com/$GITHUB_REPOSITORY/releases/tag"
+          CORE="$(git -C va describe --tags --always)"
+          mkdir -p kids
+          mv dist/*-kids-* dist/*-Kids-* kids/
+          cp dist/fm1_install.py dist/fm1ports.py dist/flash.ps1 dist/FLASH-FM1.bat kids/
+          printf '%s\n' "**OpenVALive FM-1 $VERSION.** Windows: \`OpenVALive-FM1-$VERSION.zip\`, then FLASH-FM1.bat; or the browser: https://tom-rfid.github.io/OpenVALive_FM-1/install/ (Chrome / Edge)." "" \
+            "**The Kids edition** (its own logo, sounds and volume ceiling): [v$VERSION-kids]($R/v$VERSION-kids)." "" \
+            "What's new: CHANGELOG.md. Recording loops step by step: docs/_EN/06-recording-live.md (FR: docs/_FR/06-enregistrer-en-live.md). The synth: OpenVALive CORE $CORE." > notes.md
+          gh release create "v$VERSION" dist/* --target "$HEAD_SHA" --title "OpenVALive FM-1 $VERSION" --notes-file notes.md
+          printf '%s\n' "**OpenVALive FM-1 $VERSION, Kids edition**: the same firmware with its own logo, sounds (Christmas, toys, animals) and a volume ceiling. Windows: \`OpenVALive-FM1-Kids-$VERSION.zip\`, then FLASH-FM1.bat; or the browser installer (choose OpenVALive Kids): https://tom-rfid.github.io/OpenVALive_FM-1/install/" "" \
+            "**The normal edition**: [v$VERSION]($R/v$VERSION). The synth: OpenVALive CORE $CORE." > notes-kids.md
+          gh release create "v$VERSION-kids" kids/* --target "$HEAD_SHA" --title "OpenVALive FM-1 $VERSION Kids" --notes-file notes-kids.md
 
       - name: Rolling pre-release (main = nightly, other branches = preview-<branch>)
         if: ${{ !startsWith(github.ref, 'refs/tags/v') && !(github.event_name == 'workflow_dispatch' && inputs.release) }}

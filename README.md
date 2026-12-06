@@ -14,6 +14,17 @@ Hold a key to stutter or sweep. Let the **Creative Engine** mutate, humanize, fi
 > [l'installation](docs/_FR/04-installation.md) et [l'utilisation](docs/_FR/05-utilisation-fm1.md) ; les repères d'un coup d'œil (clavier à l'écran, aide, menus) :
 > [22 — Repères](docs/_FR/22-reperes-ecran-et-menus.md).
 
+## New in 0.3
+
+- **Record live, bar line to bar line**: LOOP REC (EDIT tapped twice), GRAB (EDIT held: keep what you just played),
+  PUNCH (REC held), overdub (REC tapped). Step by step with diagrams and examples:
+  **[06 — Recording live](docs/_EN/06-recording-live.md)** · 🇫🇷 **[06 — Enregistrer en live](docs/_FR/06-enregistrer-en-live.md)**
+- **Motion lanes**: ARP or REC held + K1..K4 records a knob's movement, four lanes a track.
+- **FX + keys 1–7** jump straight to a knob page; **SEL** has MUTE OTHERS and UNMUTE ON BAR / LOOP; **HOME** the quick
+  settings (MIDI clock, FULL MIDI, drum keys).
+- DELAY SYNC, a master REVERB, the live set saved by itself when stopped.
+- **Kids edition** (its own logo, sounds and volume ceiling): the release `v0.3.0-kids`, next to each release.
+
 ## At a glance
 
 <table><tr>
