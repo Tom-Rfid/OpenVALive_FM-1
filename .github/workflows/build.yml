@@ -200,7 +200,7 @@ jobs:
           gh release create "v$VERSION" dist/* --target "$HEAD_SHA" --title "OpenVALive FM-1 $VERSION" --notes-file notes.md
           printf '%s\n' "**OpenVALive FM-1 $VERSION, Kids edition**: the same firmware with its own logo, sounds (Christmas, toys, animals) and a volume ceiling. Windows: \`OpenVALive-FM1-Kids-$VERSION.zip\`, then FLASH-FM1.bat; or the browser installer (choose OpenVALive Kids): https://tom-rfid.github.io/OpenVALive_FM-1/install/" "" \
             "**The normal edition**: [v$VERSION]($R/v$VERSION). The synth: OpenVALive CORE $CORE." > notes-kids.md
-          gh release create "v$VERSION-kids" kids/* --target "$HEAD_SHA" --title "OpenVALive FM-1 $VERSION Kids" --notes-file notes-kids.md
+          gh release create "v$VERSION-kids" kids/* --target "$HEAD_SHA" --title "OpenVALive FM-1 $VERSION Kids" --notes-file notes-kids.md --latest=false   # (the normal edition stays "Latest")
 
       - name: Rolling pre-release (main = nightly, other branches = preview-<branch>)
         if: ${{ !startsWith(github.ref, 'refs/tags/v') && !(github.event_name == 'workflow_dispatch' && inputs.release) }}

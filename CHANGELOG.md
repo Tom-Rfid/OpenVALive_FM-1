@@ -4,7 +4,9 @@
 
 # v0.3.0 — 7 December 2026 (OpenVALive CORE v0.4.0)
 
-The live release: what the 0.2.x previews of the motion branch brought, tried on the keyboards.
+## 7 December 2026 — 0.3.0: the live release
+
+What the 0.2.x previews of the motion branch brought, tried on the keyboards.
 
 - **Recording**: LOOP REC from bar line to bar line (EDIT tapped, 1 to 12 bars, examples in the guide), GRAB (EDIT
   held: the phrase just played becomes the loop), PUNCH (REC held + keys), overdub (REC tapped). The first loop sets
@@ -461,7 +463,7 @@ the `va/` submodule (`scripts/va.sh` / `va.ps1`: init, status, tags, update, use
 OpenVALive_SMK-37. New docs: 03 (how the synth is wired in) and 18 (rules: code, git, publishing). The desktop app
 is released by OpenVALive_CORE. The entries below describe the whole project as it was.
 
-## V0.4 (in progress) "Modulation"
+## V0.4 "Modulation" (shipped in 0.1.0)
 
 Tested by 170 Live Core checks, the FM-1 simulator (80 checks) and the SMK-37 host test (47); the demo render is
 bit-identical (a sound without modulation runs exactly the code it ran before).
