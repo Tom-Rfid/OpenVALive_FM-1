@@ -179,6 +179,17 @@ tapkey w4 100
 release SEL
 wait 2100
 expect muted 1
+# SEL + the 2nd black key: UNMUTE ON LOOP, again: BAR
+press SEL
+tapkey b1 100
+release SEL
+wait 50
+expect unmute_loop 1
+press SEL
+tapkey b1 100
+release SEL
+wait 50
+expect unmute_loop 0
 # FX + white key 2: the MOOD page at once (no page turn on release), key 1: SOUND
 press FX
 tapkey w1 100
