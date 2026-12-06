@@ -526,6 +526,28 @@ wait 50
 expect notes 4
 expect p9 100
 expect user 1
+# GLO + white key 2 (scene 2, empty): EMPTY in red, nothing loaded (GLO let go first or not)
+press GLO
+key w1 down 100
+wait 50
+expect msg_red 1
+release GLO
+key w1 up
+wait 50
+expect msg_red 1
+expect scenes 1
+# kept by itself: stopped, a change, no hand for 3 s: the live set is saved (no SAVE ALL), and comes back
+turn K1 4 10
+wait 100
+expect dirty 1
+wait 1500
+expect dirty 1
+wait 18000
+expect dirty 0
+reboot
+wait 700
+expect dirty 0
+expect bpm 130
 # safe start: HOME held while switching on, the saved set is not loaded (it stays in flash)
 press HOME
 reboot
@@ -534,6 +556,10 @@ release HOME
 wait 100
 expect bpm 120
 expect notes 0
+# ... and not saved by itself over the set in the flash (a change, then 20 s: still dirty)
+turn K1 4 10
+wait 20000
+expect dirty 1
 # the drum keys: original (D# = COWBELL 56) by default; FX + white key 7 (E4), FX let go first: GM (D# = clap 39),
 # kept at once (no SAVE): still GM after the reboot; HOME + white key 7 (E4) opens the settings rows
 expect drum_map 0
