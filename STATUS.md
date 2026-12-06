@@ -38,6 +38,11 @@ splits OpenVALive into three repositories; it passes every test and the 80 simul
 - **The Firmware Hub test**: install from V15, from another firmware, and leave again ([17](docs/_EN/17-publishing.md)).
 - Windows scripts end to end on a clean PC (`va.ps1` not run yet); the web installer and emulator once Pages is on.
 
+## Branch evo (1 December 2026, a preview)
+
+CORE evo: DIST page, motion lanes, creative FORCE, MIDI clock kept and sent while stopped. FM-1 simulator: 258 checks. **Not yet tried on
+the keyboard.** Preview: Releases, `preview-evo`.
+
 ## Decisions
 
 - Platform: **fm1-base + felucca-bsp** (MPL-2.0), not Felucca (GPL-3). Licence **MIT**.

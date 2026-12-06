@@ -89,6 +89,14 @@ catches it from now on.
 
 An interrupted install leaves the FM-1 in update mode: running the installer again finishes it.
 
+## Themes (kids...)
+
+OpenVALive CORE's themes (`va/profiles/`, its forking guide 3c) are built as separate firmwares from the same code:
+`sh scripts/profile.sh kids` writes `targets/fm1-kids/` (not in git: an `app.h` that defines `OLS_PROFILE_KIDS` then
+includes `targets/fm1/app.h`, the same `app.c`, `ols_dsp.c` and `fm1.toml` with the define for the DSP unit), then
+`python3 ~/fm1-base/tools/build.py targets/fm1-kids` builds it (`--host`: the simulator, `targets/fm1/tests/kids.txt`).
+CI builds every theme beside electro: `openvalive-fm1-kids-X.fwsc` and `OpenVALive-FM1-Kids-X.zip` (the same installer).
+
 ## In CI
 
 `.github/workflows/build.yml` does all of this on a clean Ubuntu runner: fetch fm1-base, the toolchain and the SDK,

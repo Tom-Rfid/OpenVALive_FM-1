@@ -1,5 +1,5 @@
-# MAP CONTROL: the EQ page in FX's turn and its BASS knob; a page moved and hidden; EDIT puts the order back.
-# OPTION CONTROL: PERC 3 (G#4) its own percussion, T1's new sound brings the EQ page. The MENU rows go round
+# MAP CONTROL: the EQ page in FX's turn and its BASS knob, then DIST (HARD, DRIVE up); a page moved and hidden; EDIT puts the order back.
+# OPTION CONTROL: PERC 3 (G#4) its own percussion, MAX VOLUME at 80 %, SCALE LOCK PENTA, T1's new sound brings the EQ page. The MENU rows go round
 # SOUNDS -> MAP CONTROL -> OPTION CONTROL. A new sound (THUNDER) on PRESET. Screenshots.
 master 3000
 wait 3600
@@ -15,6 +15,13 @@ turn K1 8 5
 wait 50
 expect eq_bass 160
 shot eq_page.png
+tap FX
+wait 50
+expect page 7
+turn K1 1 5
+turn K2 6 5
+wait 50
+shot dist_page.png
 tap FX
 wait 50
 expect page 0
@@ -49,8 +56,10 @@ tap FX
 tap FX
 tap FX
 tap FX
+tap FX
 wait 50
 expect page 1
+tap FX
 tap FX
 tap FX
 tap FX
@@ -77,7 +86,26 @@ wait 50
 expect perc_g#4 67
 expect perc_g#3 81
 turn SELECT 6 10
-turn PRESET -1 10
+turn PRESET -4 10
+wait 50
+expect max_vol 80
+expect master_cap 3277
+turn SELECT 1 10
+turn PRESET 3 10
+wait 50
+expect scale 3
+# (then CREATIVE FORCE, DELAY TIME, REVERB, REVERB SIZE and MOTION K1..K4): REVERB at 100 % (it runs from here on),
+# then K1's row, CUTOFF -> RESO
+turn SELECT 3 10
+turn PRESET 7 10
+wait 50
+expect reverb 7
+turn SELECT 2 10
+turn PRESET 1 10
+wait 50
+expect motion_k1 5
+turn SELECT 4 10
+turn PRESET -2 10
 wait 50
 shot options.png
 turn SELECT 9 10
@@ -101,4 +129,5 @@ expect map_open 0
 turn PRESET 1 10
 wait 50
 expect page 6
+expect dropped 0
 expect dropped 0

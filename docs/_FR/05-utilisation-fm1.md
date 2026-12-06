@@ -12,7 +12,7 @@ Le manuel illustré publié avec le firmware est [`targets/fm1/docs/MANUAL.md`](
 |---|---|
 | **Touches** | jouent la piste sélectionnée, avec la vélocité ; aussi envoyées en USB-MIDI (canal 1) |
 | **SELECT** (tourner) | piste 1 à 4 |
-| **PRESET** (tourner) | son de la piste : les 65 sons d'usine famille par famille (ACID, BASS, DRUMS, PERC, LEAD, KEYS, SOFT, FX, DARK : [20](20-sons-et-touches-batterie.md)), puis USER 1–8 |
+| **PRESET** (tourner) | son de la piste : les 81 sons d'usine famille par famille (ACID, BASS, DRUMS, PERC, LEAD, KEYS, SOFT, FX, DARK : [20](20-sons-et-touches-batterie.md)), puis USER 1–8 |
 | **ALGO** (tourner) | tempo, 20 à 300 BPM |
 | **K1..K4** | la page de boutons (ci-dessous) |
 | **FX** | page suivante (SOUND orange / MOOD cyan / LIVE menthe / SETUP rose / USER violet) |
@@ -33,6 +33,7 @@ Le manuel illustré publié avec le firmware est [`targets/fm1/docs/MANUAL.md`](
 | **GLO + SEL** | **MAP CONTROL** : les pages de boutons dans l'ordre de FX (PRESET en déplace une, ALGO l'affiche / la masque), puis ce que font K1–K4 sur MOOD, LIVE, EQ et USER (PRESET la cible, ALGO l'option ; une ligne changée en cyan). Parmi les cibles, **PAN** : un bouton place une piste à gauche / droite dans la stéréo (cran au milieu), la commande stéréo du FM-1. EDIT : la valeur par défaut de la ligne. La dernière ligne de SOUNDS, MAP CONTROL et OPTION CONTROL (MENU) passe de l'un à l'autre avec PRESET ou OCT ; n'importe quel bouton de menu ferme et garde |
 | **PRESET**, puis OCT− / OCT+ dans les 2 s (ou tant qu'un son attend SEL) | famille de sons précédente / suivante, affichée devant le nom : F1 ACID, F2 BASS, F3 DRUMS, F4 PERC (sons courts), F5 LEAD, F6 KEYS (stabs, accords, claviers), F7 SOFT (nappes, cordes, chœur), F8 FX (montées, zaps, météo), F9 DARK (drones, les sons durs), puis USER |
 | **FX** (tap) sur une piste de batterie | les pages font SOUND → MOOD → LIVE → SETUP → USER → **EQ** → **DRUM EQ** (rouge ; l'ordre et les pages affichées : MAP CONTROL) : K1 graves (BASS), K2 aigus (TREBLE), K3 le niveau de la grosse caisse, K4 celui des charleys (une piste synthé la saute) |
+| **FX** (tap) sur une piste synthé ou A | après EQ, **DIST** (vert ; une piste de batterie la saute) : K1 **MODE** TUBE (doux, le drive qu'avaient tous les sons) / HARD (écrêtage dur) / FOLD (wavefolder), K2 DRIVE, K3 CRUSH, K4 VOLUME ; chaque piste la sienne (des paramètres du son) ; avec DRIVE à 0 le mode ne change rien |
 | **HOME** + touche blanche 8 (Fa4), HOME relâché d'abord | **SOUNDS** : les sons que PRESET propose. L'écran reste ouvert HOME relâché (les deux mains libres). Une ligne par famille F1–F9 : toute la ligne rouge = famille masquée, « F2 » en bleu = en partie, en vert = tout proposé ; un carré par son ; sur la ligne choisie, le nom du son choisi (et sous le titre sa position « 3/5 », sa famille et ON / HIDDEN). Le nom de chaque famille prend sa couleur. SELECT la ligne, PRESET le son, SEL proposé (vert) / masqué (rouge), OCT− / OCT+ toute la famille masquée / proposée. Dernière ligne **→ NEXT PAGE** (l'aide dit « <- PRESET -> ») : PRESET ou OCT passe à **MAP CONTROL** (OCT− : **OPTION CONTROL**), qui ont la même dernière ligne ; une liste plus longue que l'écran a une barre de défilement à droite. N'importe quel bouton de menu (HOME, FX, ARP, SEQ, GLO, SAVE) ferme et enregistre. Un son masqué continue de jouer là où il est ; PRESET et les sauts de famille le sautent |
 | **HOME** + 4e touche noire (Do#4), HOME relâché d'abord, ou **SEL** + 3e touche noire (La#3), tout de suite | **LOOP EDIT** de la piste choisie : SELECT passe d'une note à l'autre (elle sonne), une touche lui donne sa hauteur, K1 position (1/16), K2 longueur, K3 vélocité, K4 hauteur ; REC efface la note, EDIT en ajoute une un 1/16 plus loin, **EDIT tenu + touches** ajoute des notes au même endroit (un accord) ; PLAY lance la lecture ; HOME ou SEL pour sortir. Toute l'édition = un seul UNDO (ENV) |
 | **OCT− / OCT+** | octave de la ligne sélectionnée, −3 à +3 (T1..T4 et A ont chacune la leur ; un son USER ramène son octave) ; une LOOP en cours : ×2 / ÷2 |
@@ -64,7 +65,7 @@ Un son pris (SEL) : le titre reste celui de l'attente (« T1 BLEEP »), en vert 
 
 | Couche | Touches |
 |---|---|
-| **ARP** créatif | 1 MUTATE · 2 HUMANIZE · 3 FILL · 4 SIMPLIFY · 5/6 ROTATE </> · 7 REVERSE · 8/9 TRANSPOSE −/+ · 10 EXPAND · 11 CONTRACT · 12 CHANCE · 13 RATCHET · 14/15 OCTAVE −/+ — force = vélocité ; sur une piste, relâcher ARP avant la touche applique (menthe), la touche d'abord annule |
+| **ARP** créatif | 1 MUTATE · 2 HUMANIZE · 3 FILL · 4 SIMPLIFY · 5/6 ROTATE </> · 7 REVERSE · 8/9 TRANSPOSE −/+ · 10 EXPAND · 11 CONTRACT · 12 CHANCE · 13 RATCHET · 14/15 OCTAVE −/+ — la force = la **FORCE** : ARP tenu + **K1** (VEL = la vélocité de la touche, 0–100 % par 10 %, 50 % à l'allumage ; 0 % défait CHANCE et RATCHET) ; sur une piste, relâcher ARP avant la touche applique (menthe), la touche d'abord annule. ARP tenu + **K2**, la boucle en lecture : **MOTION REC** (la piste de mouvement de la piste : chaque 1/16 qui passe prend la valeur de K2 ; un son sans emplacement MOTION reçoit MOTION → CUTOFF) ; ARP + 1re touche noire (Fa#3) : **MOTION CLEAR**. Chaque geste en détail : [21](21-commandes-fm1-smk37.md) |
 | **GLO** scènes (GLO relâché avant la touche = pris, la touche d'abord = annulé) | 1–8 **LOAD** : rappelle la scène 1–8 (en lecture : à la mesure suivante, coupe nette ou fondu) · 9–16 **SAVE** : mémorise la scène 1–8 (roses sur un clavier à l'écran) · GLO + PLAY chaîne de scènes · ARP + SEL **SOUND EDIT** (tous les paramètres du son de la piste : formes, filtre, enveloppes, LFO calés sur le tempo, matrice de modulation) · GLO + SEL **MAP CONTROL** (ce que font les 4 boutons de la page USER : un effet, un volume, une macro, un CC MIDI…) · GLO + ALGO mesures par scène |
 | **SEQ** jeu : titre « ∞ DIV / FILTER ». Les boucles (touches 1–5), sur une piste : SEQ relâché avant la touche = allumé, verrouillé, refait = éteint (sur A : tout de suite) ; SEQ tapé = la boucle se relâche ; OCT−/OCT+ = boucle ×2 / ÷2, OCT+ depuis 1/16 atteint **1/32** (sans touche). Les effets et les breaks (6–16) agissent **tout de suite** : tenir = tant qu'on tient, taper = verrouillé | Par groupes. Le temps : 1–5 LOOP 1 mesure…1/16 · 6 **SLICER** (la piste choisie hachée en doubles croches, sur le temps ; sur A : tout le mix ; OCT− / OCT+ pendant qu'il tourne : 1/4 … 1/64) · 7 ENVOI DE DELAY. Les filtres : 8 FILTRE FERMÉ · 9 FILTRE OUVERT. Le son : 10 DRIVE · 11 CRUSH. Les coupures : 12 BREAK · 13 SOLO · 14 DRUMS ONLY · 15 ALL OUT. 16 TOUT COUPER — les pistes retirées reviennent sur la mesure suivante ; une LOOP en cours : sa piste passe en rouge, SEQ clignote ; un effet pris : blanc sur vert en bas, 0,5 s |
 | **SEL** pistes | 1–4 muet, tout de suite (allumée : joue ; clignote vite : coupée) · 5 (libre) · 6 à 16 **validés au relâché** (SEL relâché d'abord, la touche encore tenue), comme ARP / SEQ / GLO : 6 **A VOL** (plus bas) · 7 (libre) · 8 HORLOGE MIDI EN ENTRÉE · 9 HORLOGE EN SORTIE · 10–15 EUCLIDE 3..8 coups / 16 · 16 **PLAY MODE** LIVE ↔ FULL MIDI (aussi dans OPTION CONTROL). Touches noires : **1re (Fa#3) MUET LES 4** (A continue ; clignote vite quand tout est coupé) · **3e (La#3) LOOP EDIT**, tout de suite (touche violette, LE en bleu) · **4e (Do#4) CLEAR TRACK** (rouge ; validé au relâché ; A : toutes les pistes). **A VOL** (6e blanche, Ré4, validé au relâché) : les niveaux des pistes qui jouent et celui de A vont vers un même niveau — la moyenne des 2 du milieu avec 4 pistes, des 2 plus fortes avec 2 ou 3 — pas à pas sur la boucle la plus longue (une boucle de 4 mesures : 4 mesures), puis le mode s'arrête (refait : arrêté ; un LEVEL tourné à la main l'arrête ; la touche monte et descend lentement, 2 s, pendant qu'il tourne ; « A VOL » à droite du titre de SEL) |
@@ -97,6 +98,16 @@ Tout s'enregistre pendant la lecture (à l'arrêt : « PLAY FIRST »), sur la pi
 | **ajouter une couche** | **REC tapé** | **Overdub.** La boucle tourne et chaque tour ajoute ce que tu joues ; REC encore l'arrête. |
 
 Conseil : GRAB est le plus simple sur une piste vide ou mutée (la phrase devient la boucle sans l'ancienne dans les pieds). Sur une piste qui joue, il remplace sa boucle : jouer en live par-dessus puis attraper, c'est une façon de repartir sur une nouvelle couche.
+
+Mouvement : **ARP ou REC tenu + K1..K4**, la boucle en lecture, enregistre la piste de mouvement de ce bouton (une
+mesure de mouvement, en boucle), là où MOTION K1..K4 le dit dans OPTION CONTROL (CUTOFF, RESO, DELAY, PW au départ) ;
+les notes ne bougent pas. La ligne de la piste la montre en cyan en lecture (violet à l'arrêt). ARP + 1re touche
+noire l'efface.
+
+Dans OPTION CONTROL : **DELAY TIME SYNC** (les delays en durées de note au tempo, par défaut) ou FREE, **REVERB** (une
+reverb sur le master, de OFF à 100 %) et **REVERB SIZE** (ROOM / HALL). Une piste réactivée pendant la lecture revient
+sur la mesure suivante (son numéro clignote jusque-là). La touche de perform SLICER est le gate rythmique (elle coupe la
+deuxième moitié de chaque tranche, en rythme).
 
 Ensuite, LOOP EDIT (HOME + 4e touche noire, ou SEL + 3e touche noire) montre la boucle note par note.
 
@@ -142,7 +153,8 @@ MIDI (canal = numéro de piste, boutons = CC 74 71 75 94) ; les boucles continue
 devient un clavier MIDI.
 
 Sortie (**USB** seulement, pas de prise MIDI OUT sur le FM-1) : les touches sur le canal de la piste sélectionnée, les boucles des pistes
-1–4 sur les canaux 1–4, l'horloge MIDI et start/stop quand CLOCK OUT est actif. L'appareil apparaît comme
+1–4 sur les canaux 1–4, l'horloge MIDI et start/stop quand CLOCK OUT est actif (l'horloge continue transport arrêté,
+pour que l'autre machine affiche le tempo). CLOCK IN et CLOCK OUT sont gardés par SAVE ALL. L'appareil apparaît comme
 « OpenVALive FM-1 ».
 
 ### Synchroniser avec une boîte à rythmes (Roland T-8...) ou un logiciel
