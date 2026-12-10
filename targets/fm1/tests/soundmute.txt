@@ -1,0 +1,30 @@
+# A sound on a track with a loop waits for SEL (a check mark when taken); on the same track muted it changes at once
+#   targets/fm1/build/host/openvalive_host targets/fm1/tests/soundmute.txt targets/fm1/build/host
+wait 4000
+tap REC
+wait 100
+tapkey w0
+wait 150
+tapkey w2
+wait 150
+tap REC
+wait 150
+expect notes 2
+expect pending -1
+expect preset 0
+turn PRESET 1 50
+wait 100
+expect pending 51
+expect preset 0
+turn PRESET -1 50
+wait 100
+expect pending -1
+press SEL
+tapkey w0 100
+release SEL
+wait 100
+expect muted 1
+turn PRESET 1 50
+wait 100
+expect pending -1
+expect preset 51

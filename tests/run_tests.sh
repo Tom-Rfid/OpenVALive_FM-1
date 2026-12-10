@@ -51,6 +51,7 @@ if [ -n "${FM1_BASE:-}" ] && [ -f "$FM1_BASE/include/fastmath.h" ]; then
            && targets/fm1/build/host/openvalive_host targets/fm1/tests/loopedit.txt targets/fm1/build/host >>$B/fm1_run.log 2>&1 \
            && targets/fm1/build/host/openvalive_host targets/fm1/tests/steprec.txt targets/fm1/build/host >>$B/fm1_run.log 2>&1 \
            && targets/fm1/build/host/openvalive_host targets/fm1/tests/beatgrid.txt targets/fm1/build/host >>$B/fm1_run.log 2>&1 \
+           && targets/fm1/build/host/openvalive_host targets/fm1/tests/soundmute.txt targets/fm1/build/host >>$B/fm1_run.log 2>&1 \
            && targets/fm1/build/host/openvalive_host targets/fm1/tests/capture.txt targets/fm1/build/host >>$B/fm1_run.log 2>&1 \
            && targets/fm1/build/host/openvalive_host targets/fm1/tests/loop.txt targets/fm1/build/host >>$B/fm1_run.log 2>&1 \
            && targets/fm1/build/host/openvalive_host targets/fm1/tests/perform.txt targets/fm1/build/host >>$B/fm1_run.log 2>&1 \
