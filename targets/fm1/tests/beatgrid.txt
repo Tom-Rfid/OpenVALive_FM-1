@@ -1,0 +1,41 @@
+# BEAT GRID (REC at STOP on a drum track, T4): the white keys put hits in / out, SELECT the instrument, OCT+ a new
+# bar; a screenshot playing
+#   targets/fm1/build/host/openvalive_host targets/fm1/tests/beatgrid.txt targets/fm1/build/host
+wait 4000
+turn SELECT 3 50
+wait 200
+expect track 3
+tap REC
+wait 100
+expect srec 2
+tapkey w0
+wait 50
+tapkey w4
+wait 50
+tapkey w8
+wait 50
+tapkey w12
+wait 100
+expect notes 4
+turn SELECT 1 50
+wait 50
+tapkey w4
+wait 50
+tapkey w12
+wait 50
+tapkey w0
+wait 100
+expect notes 7
+tap PLAY
+wait 700
+shot beatgrid.png
+tap PLAY
+wait 100
+tap OCT+
+wait 50
+tapkey w2
+wait 100
+expect bars 2
+tap REC
+wait 100
+expect srec 0

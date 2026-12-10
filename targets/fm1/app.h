@@ -13,6 +13,13 @@
 #define APP_DIM_LEVELS          /* the dim lights at any brightness (plat_dim_ns): brighter, and breathing under a layer */
 void app_splash(void);
 
+/* the battery, top right of the header (va/app/src/ui_draw.c draw_battery): fm1-base's reading of the cell
+ * (plat_battery_raw, plat_battery_charging) turned into a %, and the reading itself in OPTION CONTROL's title */
+#define APP_BATTERY_RAW
+int fm1_battery(void);
+#define APP_BATTERY() fm1_battery()
+#define APP_BATTERY_READING() plat_battery_raw()
+
 /* where each flash object lives (openvalive_app.h: settings, the panel calibration, the live set in two objects,
  * the 8 user sounds, the CONTROL MAP) */
 #define APP_STORE_MAP {0xFC000u, 0xDC000u, 0xD8000u, 0xDA000u, 0xD6000u, 0xD4000u}

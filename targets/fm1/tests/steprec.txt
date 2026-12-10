@@ -1,0 +1,86 @@
+# STEP REC (REC at STOP on a synth track): a note a step, a chord in one window, ties and a rest, a key held from
+# the step before (kept / let go late), a brush, EDIT one step back, ENV undoes it all
+#   targets/fm1/build/host/openvalive_host targets/fm1/tests/steprec.txt targets/fm1/build/host
+wait 4000
+tap SEL
+wait 200
+expect notes 0
+expect playing 0
+tap REC
+wait 100
+expect srec 1
+key w0 down 100
+wait 120
+key w0 up
+wait 150
+expect notes 1
+expect srec_cursor 1
+key w2 down 90
+wait 20
+key w4 down 90
+wait 20
+key w6 down 90
+wait 150
+expect srec_cursor 2
+key w2 up
+key w4 up
+key w6 up
+wait 100
+key w7 down 100
+wait 150
+tap SEL
+wait 50
+tap SEL
+wait 100
+key w7 up
+wait 50
+tap SEL
+wait 100
+expect srec_cursor 6
+shot steprec.png
+tap REC
+wait 200
+expect srec 0
+expect notes 5
+expect bars 1
+expect notes_t0 1
+reboot
+wait 4000
+tap REC
+wait 100
+expect srec 1
+key w0 down 100
+wait 150
+expect notes 1
+key w2 down 100
+wait 150
+expect notes 3
+key w2 up
+key w4 down 100
+wait 30
+key w0 up
+wait 150
+expect notes 4
+key w4 up
+wait 50
+key w6 down 100
+wait 10
+key w6 up
+wait 150
+expect notes 4
+expect srec_cursor 3
+key w7 down 100
+wait 100
+key w7 up
+wait 100
+expect notes 5
+tap EDIT
+wait 100
+expect notes 4
+expect srec_cursor 3
+tap REC
+wait 150
+expect srec 0
+tap ENV
+wait 200
+expect notes 0
