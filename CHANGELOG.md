@@ -7,6 +7,8 @@
   OCT- / OCT+ the bar). One UNDO for it all. LOOP REC, GRAB, PUNCH and overdub unchanged.
 - **Metronome** on HOME + the 4th white key (on release).
 - **LOOP EDIT**: PLAY from STOP plays this loop alone; a red playhead.
+- Sounds: on an empty or muted track a sound changes at once, without the check mark (kept for SEL taking a waiting
+  sound). Settings format OLSJ (OLSI's are read).
 - **Battery** at the top right of the header (level, %; provisional until measured: OPTION CONTROL shows the reading).
 
 # v0.3.0 — 7 December 2026 (OpenVALive CORE v0.4.0)
