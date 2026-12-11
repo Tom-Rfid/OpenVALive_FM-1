@@ -28,6 +28,7 @@ CI builds a complete site with fm1-base's `tools/make_site.py`:
 |---|---|
 | `/` | the home page, `index.html` (EN) and `fr.html` (FR): made by hand like the SMK-37's site and pushed to `gh-pages`; CI keeps them (`targets/fm1/site/landing.md` only fills an empty site) |
 | `/emu/` | the browser emulator |
+| `/lab/` | the sound lab (`va/tools/sound_lab`), which sends its dev sounds to `/emu/` and `/emu-kids/` (the kids emulator) |
 | `/install/` | the **web installer**: flashes the FM-1 from Chrome or Edge over Web MIDI, no Python needed |
 | `/manual/` | the manual (`targets/fm1/docs/MANUAL.md` and its screenshots) |
 | `/firmware/` | the `.fwsc` package |
