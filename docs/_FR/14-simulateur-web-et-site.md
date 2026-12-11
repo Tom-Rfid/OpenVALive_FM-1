@@ -29,7 +29,7 @@ La CI construit un site complet avec `tools/make_site.py` de fm1-base :
 |---|---|
 | `/` | la page d'accueil, `index.html` (EN) et `fr.html` (FR) : faite à la main comme le site du SMK-37 et poussée sur `gh-pages` ; la CI les garde (`targets/fm1/site/landing.md` ne remplit qu'un site vide) |
 | `/emu/` | l'émulateur |
-| `/lab/` | le labo de sons (`va/tools/sound_lab`), qui envoie ses sons de dev à `/emu/` et `/emu-kids/` (l'émulateur Kids) |
+| `/emu-kids/` | l'émulateur Kids, pour le labo de sons de CORE (<https://tom-rfid.github.io/OpenVALive_CORE/lab/>), qui envoie ses sons de dev à `/emu/` et `/emu-kids/` |
 | `/install/` | l'**installateur web** : flashe le FM-1 depuis Chrome ou Edge par Web MIDI, sans Python |
 | `/manual/` | le manuel (`targets/fm1/docs/MANUAL.md` et ses captures) |
 | `/firmware/` | le paquet `.fwsc` |

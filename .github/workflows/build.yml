@@ -92,10 +92,10 @@ jobs:
       - name: Browser emulator
         run: python3 "$HOME/fm1-base/tools/build.py" targets/fm1 --web --release "$VERSION"
 
-      - name: Browser emulator, kids (for the sound lab)
+      - name: Browser emulator, kids (for CORE's sound lab)
         run: python3 "$HOME/fm1-base/tools/build.py" targets/fm1-kids --web --release "$VERSION"
 
-      - name: Site (landing page, web installer, manual, emulator, sound lab)
+      - name: Site (landing page, web installer, manual, emulators)
         run: |
           python3 "$HOME/fm1-base/tools/make_site.py" targets/fm1 \
             "targets/fm1/build/openvalive-$VERSION.fwsc" "$VERSION" build/site
@@ -103,11 +103,11 @@ jobs:
           cp "targets/fm1-kids/build/openvalive-$VERSION.fwsc" "build/site/firmware/openvalive-fm1-kids-$VERSION.fwsc"
           python3 targets/fm1/site/install_tweak.py build/site/install/index.html \
             "../firmware/openvalive-fm1-kids-$VERSION.fwsc"   # recovery lines at the end, the edition choice
-          # the sound lab (va/tools/sound_lab) at /lab/, beside the emulators: /emu/ and the kids one at /emu-kids/
-          python3 va/tools/sound_lab/build.py --emu-kids targets/fm1-kids/build/emu --emu-url ../emu/ --emu-kids-url ../emu-kids/
-          mkdir -p build/site/lab
-          cp va/tools/sound_lab/site/index.html build/site/lab/index.html
-          cp -r va/tools/sound_lab/site/emu-kids build/site/emu-kids
+          # the kids emulator at /emu-kids/, for CORE's sound lab (tom-rfid.github.io/OpenVALive_CORE/lab/: the same
+          # site, so the lab talks to both emulators); its saved settings apart from /emu/'s
+          rsync -a --exclude o2 --exclude web targets/fm1-kids/build/emu/ build/site/emu-kids/
+          sed -i -e 's/"openvalive-emu-store"/"openvalive-kids-emu-store"/' -e 's/"openvalive-emu-prefs"/"openvalive-kids-emu-prefs"/' \
+            build/site/emu-kids/index.html
 
       - name: Collect the files
         run: |
