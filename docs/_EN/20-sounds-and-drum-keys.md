@@ -30,11 +30,11 @@ filter, WHALE's pure tone, INIT's two saws, a kick.
 | 16 | **BOOM** | F2 bass | a big 808-style bass: round triangle and sub, the pitch falling a little on the attack, a long hold, a touch of drive. |
 | 17 | **RUBBER** | F2 bass | the minimal bass: triangle and square, a low resonant filter bumped open on each note, short and bouncy. |
 | 18 | **WOBBLE** | F2 bass | an LFO on the tempo (1/8, from each note) opens and shuts the filter: dubstep / DnB wobble. |
-| 19 | **DRUMS 808** | F3 drums | analog-style drum machine: boomy kick, soft snare, hats, clap, toms, rim, cowbell, triangle. |
-| 20 | **DRUMS 909** | F3 drums | 909 style from the same voices: a higher, shorter kick with its click, a cracking snare, bright metallic hats (computed, not samples). |
-| 21 | **DRUMS 606** | F3 drums | 606 style: a small dry kick, a snappy short snare, thin ticking hats, less low end: the 303's old partner, it leaves the bass the room. |
-| 22 | **DRUMS TIGHT** | F3 drums | short and punchy, for fast patterns. |
-| 23 | **DRUMS PSY** | F3 drums | psytrance: a short punchy kick (a strong click, a fast drop: the bass rolls between the kicks), a tight snare and clap, crisp hats for the off-beat. |
+| 19 | **DRUMS 808** | F3 drums | the long round boom (a low clean sine falling slowly, a light click), a soft snare with its tone, dark metallic hats, no drive. |
+| 20 | **DRUMS 909** | F3 drums | the punchiest: a higher, short kick, a strong click, a fast saturated drop (harmonics: heard on a small speaker), a noisy cracking snare, bright sizzling hats. |
+| 21 | **DRUMS 606** | F3 drums | small and bright: a high short kick, a snappy high snare, thin ticking hats, less low end: the 303's old partner, it leaves the bass the room. |
+| 22 | **DRUMS TIGHT** | F3 drums | everything short and dry: a brief kick, a clipped snare, closed ticking hats. For fast, busy patterns. |
+| 23 | **DRUMS PSY** | F3 drums | psytrance: the hardest kick (short, the most click and drop, driven: the bass rolls between the kicks), a tight snare and clap, crisp off-beat hats, the whole kit driven. |
 | 24 | **DRUMS LOFI** | F3 drums | dark and driven. |
 | 25 | **DRUMS IRON** | F3 drums | industrial: low, metallic, distorted, long rattling hats. |
 | 26 | **PLUCK** | F4 perc | a bright attack that dies down to a soft tone held with the key, a ringing release, chorus and echoes. |
@@ -47,7 +47,7 @@ filter, WHALE's pure tone, INIT's two saws, a kick.
 | 33 | **PLATE** | F4 perc | a struck metal sheet that rings: two squares an odd interval apart through a singing band-pass, a long ring, chorus and a dark echo. |
 | 34 | **BLIP** | F4 perc | a tiny square, each note a random pitch and brightness: glitchy fast patterns behind the mix. |
 | 35 | **DROPS** | F4 perc | water drops: a round tone whose pitch springs up as it dies (the plop), each a little apart, an echo; fast or arpeggiated: a trickle. |
-| 36 | **TRIBAL** | F4 perc | a hand drum (djembe, tom): a triangle and a sub falling a few semitones in 0.1 s, a slap of noise on the strike, a short skin, each hit a little apart. |
+| 36 | **TRIBAL** | F4 perc | a round, fat hand drum that keeps its attack: a triangle and some sub falling fast (60 ms), warm drive, a slap of noise, a full skin; each hit a little apart. |
 | 37 | **LEAD** | F5 lead | mono legato: pulse-width-modulated square + saw an octave up, vibrato, delay. |
 | 38 | **GOA LEAD** | F5 lead | the psytrance / goa lead: a saw and a square an octave up, a resonant filter, vibrato, a glide, a long echo. |
 | 39 | **HOOVER** | F5 lead | the rave / hard techno hoover: two saws pulled far apart, both choruses, a slow glide, driven. |
@@ -93,6 +93,23 @@ filter, WHALE's pure tone, INIT's two saws, a kick.
 | 79 | **CREAK** | F9 dark | a door or a hull creaking: a low saw through a sharp band-pass, cut into grains, the pitch slowly bending; slow notes groan, hard ones crack. |
 | 80 | **GRUNGE** | F9 dark | detuned saws and sub, driven hard, phaser and bitcrusher. |
 | 81 | **SCREECH** | F9 dark | metal screech: a filter on the edge of whistling, swept and crushed. |
+
+**Added in the next version (studio, 11 Dec 2026)**:
+
+| Sound | Family | What it is |
+|---|---|---|
+| **PSY PLUCK** | F1 acid | the goa riff: two saws a hair apart, a resonant filter snapped shut, an echo on 3/16 (dotted 1/8). |
+| **ACID 303 DIST** | F1 acid | "Acid Tracks": a mono saw, high resonance, velocity opens the filter (accents), glide on tied notes, hard drive, an echo on 3/16. |
+| **ROLLING BASS** | F1 acid | the psy rolling bass: a dry mono saw and sub, a snapping filter, for three 16ths after each beat. |
+| **TALKING DRUM** | F3 drums | a hand drum whose pitch glides down at each hit. |
+| **SUPERSAW** | F5 lead | the trance and psy lead: two detuned saws and a sub, chorus I+II, a touch of echo. |
+| **SHIMMER PAD** | F7 soft | psychill: two saws an octave apart, a slow swell, chorus I+II, a long echo feeding back. |
+| **TAPE PAD** | F7 soft | a worn pad: a saw and a square, a slow wow on the pitch, a little crush, chorus I. |
+| **AAH PAD** | F7 soft | a choir "aah": two saws through a fixed band-pass (a vowel), slow movement, a light vibrato. |
+| **PSY FX** | F8 FX | noise through a very resonant band-pass, swept slowly and chirping at random: for breaks. |
+| **SPACE DRONE** | F9 dark | a drone that moves by itself: saws a fifth apart and a sub, a slow sweep, random steps, phaser, long echo. |
+
+FLUTE moves to F5 lead, BREATH to F8 FX, SWEEP to F9 dark (a family shows 11 sounds at most).
 
 On a synth sound the four SOUND knobs are CUTOFF, RESO, ENV, FX (delay); SOUND EDIT (ARP + SEL) opens every parameter.
 

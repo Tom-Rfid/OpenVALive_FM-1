@@ -31,11 +31,11 @@ qui siffle de SCREECH, le son pur de WHALE, les deux scies d'INIT, une grosse ca
 | 16 | **BOOM** | F2 bass | une grosse basse façon 808 : triangle rond et sub, la hauteur qui descend un peu à l'attaque, longue tenue, un peu de saturation. |
 | 17 | **RUBBER** | F2 bass | la basse minimale : triangle et carré, un filtre bas résonant qui s'ouvre d'un coup à chaque note, courte et rebondie. |
 | 18 | **WOBBLE** | F2 bass | un LFO au tempo (1/8, repart à chaque note) ouvre et ferme le filtre : le wobble dubstep / DnB. |
-| 19 | **DRUMS 808** | F3 batteries | boîte à rythmes façon analogique : grosse caisse ronde, caisse claire douce, charleys, clap, toms, rim, cowbell, triangle. |
-| 20 | **DRUMS 909** | F3 batteries | façon 909 avec les mêmes voix : grosse caisse plus haute et plus courte avec son clic, caisse claire qui claque, charleys métalliques brillants (calculés, pas d'échantillons). |
-| 21 | **DRUMS 606** | F3 batteries | façon 606 : petite grosse caisse sèche, caisse claire vive et courte, charleys fins qui tiquent, moins de grave : le vieux partenaire de la 303, il laisse la place à la basse. |
-| 22 | **DRUMS TIGHT** | F3 batteries | court et percutant, pour les motifs rapides. |
-| 23 | **DRUMS PSY** | F3 batteries | psytrance : grosse caisse courte et percutante (clic fort, chute rapide : la basse roule entre deux coups), caisse claire et clap serrés, charleys nets pour le contretemps. |
+| 19 | **DRUMS 808** | F3 batteries | la longue grosse caisse ronde (sinus grave propre qui descend lentement, un léger clic), caisse claire douce avec son ton, charleys métalliques sombres, pas de saturation. |
+| 20 | **DRUMS 909** | F3 batteries | la plus percutante : grosse caisse plus haute et courte, fort clic, chute rapide et saturée (harmoniques : elle s'entend sur un petit haut-parleur), caisse claire bruitée qui claque, charleys brillants qui grésillent. |
+| 21 | **DRUMS 606** | F3 batteries | petite et claire : grosse caisse haute et courte, caisse claire vive et aiguë, charleys fins qui tiquent, moins de grave : le vieux partenaire de la 303, il laisse la place à la basse. |
+| 22 | **DRUMS TIGHT** | F3 batteries | tout court et sec : grosse caisse brève, caisse claire coupée, charleys fermés qui tiquent. Pour les motifs rapides et chargés. |
+| 23 | **DRUMS PSY** | F3 batteries | psytrance : la grosse caisse la plus dure (courte, le plus de clic et de chute, saturée : la basse roule entre les coups), caisse claire et clap serrés, charleys nets pour le contretemps, tout le kit saturé. |
 | 24 | **DRUMS LOFI** | F3 batteries | sombre et saturé. |
 | 25 | **DRUMS IRON** | F3 batteries | industriel : grave, métallique, distordu, longs charleys qui grésillent. |
 | 26 | **PLUCK** | F4 perc | une attaque brillante qui retombe sur un son doux tenu avec la touche, un relâchement qui résonne, chorus et échos. |
@@ -48,7 +48,7 @@ qui siffle de SCREECH, le son pur de WHALE, les deux scies d'INIT, une grosse ca
 | 33 | **PLATE** | F4 perc | une plaque de métal frappée qui résonne : deux carrés à un intervalle étrange dans un passe-bande qui chante, une longue résonance, chorus et écho sombre. |
 | 34 | **BLIP** | F4 perc | un tout petit carré, chaque note une hauteur et une brillance au hasard : des motifs rapides et glitchés derrière le mix. |
 | 35 | **DROPS** | F4 perc | des gouttes d'eau : un son rond dont la hauteur remonte en s'éteignant (le « ploc »), chacune un peu différente, un écho ; joué vite ou en arpège : un ruissellement. |
-| 36 | **TRIBAL** | F4 perc | un tambour à main (djembé, tom) : triangle et sub qui tombent de quelques demi-tons en 0,1 s, une claque de bruit à la frappe, une peau courte, chaque coup un peu différent. |
+| 36 | **TRIBAL** | F4 perc | un tambour à main rond et gras qui garde son attaque : un triangle et un peu de sub qui tombent vite (60 ms), saturation douce, une claque de bruit, une peau pleine ; chaque coup un peu différent. |
 | 37 | **LEAD** | F5 lead | mono legato : carré à largeur modulée + scie une octave au-dessus, vibrato, delay. |
 | 38 | **GOA LEAD** | F5 lead | le lead psytrance / goa : une scie et un carré une octave au-dessus, filtre résonant, vibrato, glissé, long écho. |
 | 39 | **HOOVER** | F5 lead | le « hoover » rave / hard techno : deux scies très écartées, les deux chorus, un glissé lent, saturé. |
@@ -94,6 +94,23 @@ qui siffle de SCREECH, le son pur de WHALE, les deux scies d'INIT, une grosse ca
 | 79 | **CREAK** | F9 sombre | une porte ou une coque qui grince : une scie grave dans un passe-bande serré, découpée en grains, la hauteur qui ploie lentement ; lent ça gémit, fort ça craque. |
 | 80 | **GRUNGE** | F9 sombre | scies désaccordées et sub, très saturées, phaser et bitcrusher. |
 | 81 | **SCREECH** | F9 sombre | crissement métallique : un filtre au bord du sifflement, balayé et écrasé. |
+
+**Ajoutés dans la prochaine version (studio, 11 déc. 2026)** :
+
+| Son | Famille | Ce que c'est |
+|---|---|---|
+| **PSY PLUCK** | F1 acid | le riff goa : deux scies un poil désaccordées, filtre résonant refermé d'un coup, écho à 3/16 (croche pointée). |
+| **ACID 303 DIST** | F1 acid | « Acid Tracks » : scie mono, forte résonance, la vélocité ouvre le filtre (accents), glide sur les notes liées, saturation dure, écho à 3/16. |
+| **ROLLING BASS** | F1 acid | la basse qui roule de la psy : scie et sub mono, secs, filtre qui claque, pour trois doubles croches après chaque temps. |
+| **TALKING DRUM** | F3 batteries | un tambour à main dont la hauteur glisse vers le bas à chaque coup. |
+| **SUPERSAW** | F5 lead | le lead des montées trance et psy : deux scies désaccordées et un sub, chorus I+II, un peu d'écho. |
+| **SHIMMER PAD** | F7 doux | psychill : deux scies à l'octave, montée lente, chorus I+II, long écho qui remonte. |
+| **TAPE PAD** | F7 doux | un pad usé : scie et carré, un léger pleurage lent sur la hauteur, un peu de crush, chorus I. |
+| **AAH PAD** | F7 doux | un chœur « aah » : deux scies dans un passe-bande fixe (une voyelle), un mouvement lent, un léger vibrato. |
+| **PSY FX** | F8 FX | du bruit dans un passe-bande très résonant, balayé lentement et qui gazouille au hasard : pour les breaks. |
+| **SPACE DRONE** | F9 sombre | une nappe qui évolue seule : scies à la quinte et sub, balayage lent, pas aléatoires, phaser, long écho. |
+
+FLUTE passe en F5 lead, BREATH en F8 FX, SWEEP en F9 sombre (une famille montre 11 sons au plus).
 
 Sur un son de synthé, les quatre boutons SOUND sont CUTOFF, RESO, ENV, FX (delay) ; SOUND EDIT (ARP + SEL) ouvre
 tous les paramètres.
