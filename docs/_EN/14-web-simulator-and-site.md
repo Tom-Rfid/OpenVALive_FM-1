@@ -9,6 +9,17 @@ keyboard all work.
 - Online: <https://tom-rfid.github.io/OpenVALive_FM-1/emu/>
 - In the repository: `prebuilt/web/emu/` (serve it, see below)
 
+## Dev sounds (the sound lab)
+
+The emulator plays the **dev sounds** of CORE's sound lab (`va/tools/sound_lab`): factory sounds changed in the lab,
+played **without a new firmware**. The lab sends them live when both pages come from the same site and are open in the
+same browser; otherwise the lab saves them as a `.json` and the emulator's **Dev sounds** button loads it. **Forget dev
+sounds** goes back to the factory sounds.
+
+It is built **for the emulator only** (`fm1.toml`: `web_cflags = ["-DOLS_DEV_SOUNDS"]`): the FM-1's firmware has none
+of it. The files: `targets/fm1/web.c` (the exports), `targets/fm1/web/emu/app.js` and `app_worklet.js` (the page and the
+worklet). In detail: `va/docs/_EN/24-sound-lab.md` (using it) and `va/docs/_EN/25-sound-lab-inside.md` (how it is made).
+
 ## The site
 
 CI builds a complete site with fm1-base's `tools/make_site.py`:

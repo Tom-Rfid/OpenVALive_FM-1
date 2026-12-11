@@ -2,6 +2,10 @@
 
 # Next (dev)
 
+- The browser emulator plays the **dev sounds** of CORE's sound lab (`va/tools/sound_lab`): factory sounds changed in
+  the lab, without a new firmware, live from the lab or from its `.json` (the **Dev sounds** button). Emulator only
+  (`web_cflags = ["-DOLS_DEV_SOUNDS"]`, `targets/fm1/web.c`, `targets/fm1/web/emu/`): nothing in the firmware.
+
 - Ten new sounds (PSY PLUCK, ACID 303 DIST, ROLLING BASS, TALKING DRUM, SUPERSAW, SHIMMER PAD, TAPE PAD, AAH PAD, PSY FX,
   SPACE DRONE); TRIBAL round and fat; the drum kits punchier (kick, then snare, clap and hats brought up) and retuned
   apart (808, 909, TIGHT, 606, PSY).

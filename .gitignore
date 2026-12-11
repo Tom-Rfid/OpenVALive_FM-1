@@ -1,6 +1,7 @@
 build/
 targets/fm1/build/
-targets/fm1/web/
+# made by fm1-base tools/build.py (targets/fm1/web/emu/ is ours: the dev sounds)
+targets/fm1/web/words/
 *.wav
 *.f32
 __pycache__/

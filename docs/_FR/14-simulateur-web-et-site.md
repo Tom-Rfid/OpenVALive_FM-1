@@ -9,6 +9,18 @@ d'ordinateur fonctionnent.
 - En ligne : <https://tom-rfid.github.io/OpenVALive_FM-1/emu/>
 - Dans le dépôt : `prebuilt/web/emu/` (à servir, voir plus bas)
 
+## Les sons de dev (le labo de sons)
+
+L'émulateur joue les **sons de dev** du labo de sons de CORE (`va/tools/sound_lab`) : des sons d'usine changés dans
+le labo, joués **sans nouveau firmware**. Le labo les envoie en direct quand les deux pages viennent du même site et
+sont ouvertes dans le même navigateur ; sinon, le labo les enregistre en `.json` et le bouton **Dev sounds** de
+l'émulateur le charge. **Forget dev sounds** revient aux sons d'usine.
+
+C'est compilé **seulement pour l'émulateur** (`fm1.toml` : `web_cflags = ["-DOLS_DEV_SOUNDS"]`) : le firmware du FM-1
+n'en a rien. Les fichiers : `targets/fm1/web.c` (les exports), `targets/fm1/web/emu/app.js` et `app_worklet.js` (la
+page et le worklet). Le détail : `va/docs/_FR/24-labo-de-sons.md` (s'en servir) et
+`va/docs/_FR/25-labo-de-sons-interieur.md` (comment c'est fait).
+
 ## Le site
 
 La CI construit un site complet avec `tools/make_site.py` de fm1-base :

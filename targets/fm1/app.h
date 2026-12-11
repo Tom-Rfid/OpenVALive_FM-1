@@ -7,6 +7,7 @@
 
 #define APP_NAME "OPENVALIVE"
 #define APP_SPLASH_RGB RGB(90, 200, 160)
+#define APP_WEB                 /* the browser emulator: the app's own exports (web.c: the sound lab's dev sounds) */
 #define APP_TOUCH               /* key velocity (and pressure): lib/touch.h */
 #define APP_OVERLOAD            /* rendering over 90 % of its time: app_overload() sheds a voice */
 #define APP_SPLASH              /* the boot screen: the logo and the version (va/app/src/splash.c) */

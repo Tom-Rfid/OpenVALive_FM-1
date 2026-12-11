@@ -5,6 +5,7 @@ id_fixed = true                # the identity is FM-1_023 for every build (scrip
 usb_manufacturer = "OpenVALive"
 usb_product = "OpenVALive FM-1"         # kept: the installers and DAWs know the device by this name
 o2 = ["ols_dsp.c"]             # the DSP at -O2, the rest at -Os
+web_cflags = ["-DOLS_DEV_SOUNDS"]   # the browser emulator only: the sound lab's dev sounds (va/app/src/dev_sounds.c, web.c)
 words = "words.tsv"
 ble = false                    # no Bluetooth: RAM and flash go to music
 midi_stamp = true              # incoming MIDI time-stamped where it lands: a steady MIDI clock (T-8, DAW...)
