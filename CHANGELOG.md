@@ -4,6 +4,7 @@
 
 - The **sound lab** (https://tom-rfid.github.io/OpenVALive_CORE/lab/): every sound of the firmware in the browser, every
   parameter live; its changes play in this emulator (and the kids one, /emu-kids/).
+- BOOM: its pitch drop heard (it sounded like DEEP SUB); 909, PSY and IRON kits less driven (no more crushed cymbals).
 - The browser emulator plays the **dev sounds** of CORE's sound lab (`va/tools/sound_lab`): factory sounds changed in
   the lab, without a new firmware, live from the lab or from its `.json` (the **Dev sounds** button). Emulator only
   (`web_cflags = ["-DOLS_DEV_SOUNDS"]`, `targets/fm1/web.c`, `targets/fm1/web/emu/`): nothing in the firmware.
