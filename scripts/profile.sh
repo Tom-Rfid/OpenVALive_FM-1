@@ -6,7 +6,8 @@
 #
 # The theme itself (its sounds, boot picture, MAX VOLUME and SCALE LOCK at start) lives in OpenVALive CORE
 # (va/profiles/<name>/). This folder only says which one: its app.h defines OLS_PROFILE_<NAME> then includes
-# targets/fm1/app.h; app.c, ols_dsp.c and fm1.toml are targets/fm1's, the DSP unit given the same define.
+# targets/fm1/app.h; app.c, ols_dsp.c, web.c, web/emu/ and fm1.toml are targets/fm1's, the DSP unit given the same
+# define.
 # Run it again after changing targets/fm1 (CI does, before each theme's build).
 set -eu
 cd "$(dirname "$0")/.."
@@ -26,7 +27,10 @@ cat > "$dir/app.h" <<EOF
 #define OLS_PROFILE_$NAME
 #include "../fm1/app.h"
 EOF
-cp targets/fm1/app.c targets/fm1/ols_dsp.c "$dir/"
+cp targets/fm1/app.c targets/fm1/ols_dsp.c targets/fm1/web.c "$dir/"
+# the browser emulator's own part (the sound lab's dev sounds)
+mkdir -p "$dir/web/emu"
+cp targets/fm1/web/emu/app.js targets/fm1/web/emu/app_worklet.js "$dir/web/emu/"
 # fm1.toml: the same, the DSP unit (o2) given the theme too, the words from targets/fm1
 sed -e "s|^words = \"words.tsv\"|words = \"../fm1/words.tsv\"|" targets/fm1/fm1.toml > "$dir/fm1.toml"
 shot=$(sed -n 's/^screenshot = "\(.*\)"/\1/p' targets/fm1/fm1.toml)   # (a path inside the target: copied)
