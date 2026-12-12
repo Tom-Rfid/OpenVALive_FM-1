@@ -1,5 +1,10 @@
 # Changelog
 
+# v0.3.4 — 12 December 2026 (OpenVALive CORE v0.4.4)
+
+- Kids: the DRUMS family on the keyboard, with three cartoon drums, BOING DRUM, TAIKO and POP DRUM, and TALKING DRUM
+  (CORE).
+
 # v0.3.3 — 12 December 2026 (OpenVALive CORE v0.4.3)
 
 - Kids: PIANO, FM PIANO (an 80s FM electric piano) and LEAD; a failed automatic save waits longer each time (CORE).
