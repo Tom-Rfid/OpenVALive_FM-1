@@ -1,5 +1,9 @@
 # Changelog
 
+# v0.3.3 — 12 December 2026 (OpenVALive CORE v0.4.3)
+
+- Kids: PIANO, FM PIANO (an 80s FM electric piano) and LEAD; a failed automatic save waits longer each time (CORE).
+
 # v0.3.2 — 11 December 2026 (OpenVALive CORE v0.4.2)
 
 - Drums, every key of every kit checked: the four toms tuned up with a stick on the skin, at the snares' level; the
