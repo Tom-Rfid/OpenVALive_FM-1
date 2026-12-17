@@ -1,5 +1,13 @@
 # Changelog
 
+# v0.3.5 — not released yet (OpenVALive CORE v0.4.5)
+
+- FX held on A to every line; DIST K4 = the line's LEVEL; knob steps on round values; DIST after USER (CORE).
+- LIMITER and SPEAKER BASS in OPTION CONTROL (the built-in speaker: a 130 Hz low cut with virtual bass, so kicks no
+  longer saturate it; nothing changes with the jack).
+- The battery: a bar under the header's line (no icon nor figure), pale yellow dashes running out when plugged in (CORE).
+- Sound families: pianos, bass, drums first (CORE).
+
 # v0.3.4 — 12 December 2026 (OpenVALive CORE v0.4.4)
 
 - Kids: the DRUMS family on the keyboard, with three cartoon drums, BOING DRUM, TAIKO and POP DRUM, and TALKING DRUM
