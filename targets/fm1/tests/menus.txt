@@ -25,6 +25,10 @@ expect eq_bass 159
 shot eq_page.png
 tap FX
 wait 50
+expect page 8
+shot move_page.png
+tap FX
+wait 50
 expect page 0
 press GLO
 tap SEL
@@ -58,8 +62,10 @@ tap FX
 tap FX
 tap FX
 tap FX
+tap FX
 wait 50
 expect page 1
+tap FX
 tap FX
 tap FX
 tap FX
@@ -116,7 +122,7 @@ turn PRESET 1 10
 wait 50
 expect motion_k1 5
 turn SELECT 4 10
-turn PRESET -2 10
+turn PRESET -3 10
 wait 50
 shot options.png
 turn SELECT 9 10

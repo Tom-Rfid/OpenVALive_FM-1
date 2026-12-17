@@ -285,8 +285,8 @@ tap SEL
 release GLO
 wait 50
 expect map_open 1
-# MAP CONTROL: the pages (8 rows, DIST last), MACRO, LIVE, EQ (12), then USER K1
-turn SELECT 20 5
+# MAP CONTROL: the pages (9 rows), MACRO, LIVE, EQ (12), then USER K1
+turn SELECT 21 5
 wait 50
 turn PRESET 1 10
 wait 50

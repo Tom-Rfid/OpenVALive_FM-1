@@ -1,6 +1,6 @@
 # FX held + a knob on A: every track follows A (in five detents). LIVE's LEVEL on A: A and T1..T4 to the same level;
 # DIST on A: DRIVE on the synth tracks too; DIST's K4 is the line's LEVEL (the same as LIVE's K4). DIST three FX
-# presses after LIVE.
+# presses after LIVE (LIVE five back: EQ and MOVE between).
 master 3000
 wait 3600
 turn SELECT 4
@@ -53,6 +53,7 @@ expect page 7
 turn K4 -2 5
 wait 50
 expect level 63
+tap FX
 tap FX
 tap FX
 tap FX
