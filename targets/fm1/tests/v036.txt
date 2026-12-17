@@ -100,3 +100,25 @@ expect playing 1
 wait 17000
 expect fade 0
 expect playing 0
+# opened by SEL + 3rd black key (A#3): letting go of that SEL stays in LOOP EDIT (it left at once in the first preview),
+# then HOME leaves and the menus work again (FX: the next page, MOVE to SOUND)
+tap PLAY
+wait 100
+press SEL
+key 5 down 100
+wait 50
+key 5 up
+wait 50
+release SEL
+wait 200
+expect ledit_open 1
+tap FX
+wait 50
+expect ledit_mode 1
+tap HOME
+wait 200
+expect ledit_open 0
+expect page 8
+tap FX
+wait 100
+expect page 0
