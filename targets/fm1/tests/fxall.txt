@@ -1,0 +1,65 @@
+# FX held + a knob on A: every track follows A (in five detents). LIVE's LEVEL on A: A and T1..T4 to the same level;
+# DIST on A: DRIVE on the synth tracks too; DIST's K4 is the line's LEVEL (the same as LIVE's K4). DIST three FX
+# presses after LIVE.
+master 3000
+wait 3600
+turn SELECT 4
+wait 100
+expect on_a 1
+tap FX
+tap FX
+wait 50
+expect page 2
+press FX
+wait 50
+turn K4 -10 5
+release FX
+wait 100
+expect a_level 69
+expect level_min 69
+expect level_max 69
+tap FX
+tap FX
+tap FX
+wait 50
+expect page 7
+press FX
+wait 50
+turn K2 6 5
+release FX
+wait 100
+expect drive_a 30
+expect drive_t1 30
+turn K4 4 5
+wait 50
+expect a_level 81
+expect level_max 69
+turn SELECT -1
+wait 50
+turn SELECT -1
+wait 50
+turn SELECT -1
+wait 100
+expect on_a 0
+expect track 1
+# (T4, drums, passed on the way: back to SOUND) to DIST in five presses
+tap FX
+tap FX
+tap FX
+tap FX
+tap FX
+wait 50
+expect page 7
+turn K4 -2 5
+wait 50
+expect level 63
+tap FX
+tap FX
+tap FX
+tap FX
+wait 50
+expect page 2
+turn K4 2 5
+wait 50
+expect level 69
+expect dropped 0

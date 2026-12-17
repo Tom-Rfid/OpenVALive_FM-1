@@ -12,9 +12,11 @@
 #define APP_OVERLOAD            /* rendering over 90 % of its time: app_overload() sheds a voice */
 #define APP_SPLASH              /* the boot screen: the logo and the version (va/app/src/splash.c) */
 #define APP_DIM_LEVELS          /* the dim lights at any brightness (plat_dim_ns): brighter, and breathing under a layer */
+#define APP_SPEAKER 1           /* the built-in speaker and its jack switch: the low cut and SPEAKER BASS without the jack */
+#define APP_OUT_LIMITER 1       /* the output's peak limiter, LIMITER in OPTION CONTROL (the SMK-37 has neither) */
 void app_splash(void);
 
-/* the battery, top right of the header (va/app/src/ui_draw.c draw_battery): fm1-base's reading of the cell
+/* the battery, a bar under the header's line (va/app/src/ui_draw.c draw_battery): fm1-base's reading of the cell
  * (plat_battery_raw, plat_battery_charging) turned into a %, and the reading itself in OPTION CONTROL's title */
 #define APP_BATTERY_RAW
 int fm1_battery(void);

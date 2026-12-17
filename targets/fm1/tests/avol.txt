@@ -1,5 +1,5 @@
-# SEL + the first black key: MUTE ALL; SEL + the 6th white key (D4): A VOL (valid on release: SEL let go first). Track 1 at 50 %, track 2 at 100 %:
-# the two loudest averaged (75 %), reached over the longest loop (1 bar, 2 s at 120 BPM), A too, then it stops
+# SEL + the first black key: MUTE ALL; SEL + the 6th white key (D4): A VOL (valid on release: SEL let go first). Track 1 at 51 %, track 2 at 100 %:
+# the two loudest averaged (76 %: 51 and 100; the level moves by 2 % of the knob a detent), reached over the longest loop (1 bar, 2 s at 120 BPM), A too, then it stops
 master 3000
 wait 3600
 tap PLAY
@@ -28,9 +28,9 @@ wait 50
 tap FX
 tap FX
 wait 50
-turn K4 -32 5
+turn K4 -16 5
 wait 50
-expect level 50
+expect level 51
 press SEL
 tapkey b0 100
 release SEL
@@ -60,9 +60,9 @@ shot avol_keys.png
 release SEL
 wait 1500
 expect avol 0
-expect level 75
-expect a_level 75
+expect level 76
+expect a_level 76
 turn SELECT 1 10
 wait 50
-expect level 75
+expect level 76
 expect dropped 0

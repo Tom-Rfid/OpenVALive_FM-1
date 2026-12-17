@@ -257,19 +257,19 @@ release SEQ
 key 19 up
 wait 2100
 expect held_out 0
-# MACRO page (SEL once): ENERGY up, back to 50
+# MACRO page (SEL once): ENERGY up, back to 50 (5 % a detent)
 tap FX
-turn K1 16 10
+turn K1 5 10
 wait 50
 expect energy 75
-turn K1 -16 10
+turn K1 -5 10
 expect energy 50
-# LIVE page (SEL again): K3 = PUMP
+# LIVE page (SEL again): K3 = PUMP (5 % a detent)
 tap FX
-turn K3 32 5
+turn K3 10 5
 wait 50
 expect pump 50
-turn K3 -32 5
+turn K3 -10 5
 # SETUP page (SEL again): K2 = scene cross-fade 1 bar
 tap FX
 turn K2 1 10
