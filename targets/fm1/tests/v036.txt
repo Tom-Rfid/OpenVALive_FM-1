@@ -122,3 +122,19 @@ expect page 8
 tap FX
 wait 100
 expect page 0
+# A plays drum kits too (a line like the others, without recording): from A's LEAD, PRESET - 26 = DRUMS IRON
+turn SELECT 8
+wait 50
+expect on_a 1
+turn PRESET -26 10
+wait 100
+expect lv_drum 1
+expect lv_peak 0
+key 0 down 120
+wait 150
+key 0 up
+wait 50
+expect lv_peak >50
+turn PRESET 26 10
+wait 100
+expect lv_drum 0
