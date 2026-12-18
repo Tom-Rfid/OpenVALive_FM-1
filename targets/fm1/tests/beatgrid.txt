@@ -1,5 +1,6 @@
-# BEAT GRID (REC at STOP on a drum track, T4): the white keys put hits in / out, SELECT the instrument, OCT+ a new
-# bar; a screenshot playing
+# BEAT GRID (REC at STOP on a drum track, T4): the white keys put hits in / out, PRESET the row (instrument), SELECT
+# the step, EDIT a hit, K3 another instrument of the row (HATS: OPEN), K1 a step cut in 2, OCT+ a new bar; a screenshot playing. Then NOTE GRID on T1 (STEP REC, FX):
+# EDIT a note, K3 the octave, EDIT another (a chord in two colours)
 #   targets/fm1/build/host/openvalive_host targets/fm1/tests/beatgrid.txt targets/fm1/build/host
 wait 4000
 turn SELECT 3 50
@@ -17,7 +18,7 @@ wait 50
 tapkey w12
 wait 100
 expect notes 4
-turn SELECT 1 50
+turn PRESET 1 50
 wait 50
 tapkey w4
 wait 50
@@ -26,6 +27,22 @@ wait 50
 tapkey w0
 wait 100
 expect notes 7
+turn SELECT 2 50
+tap EDIT
+wait 100
+expect notes 8
+turn PRESET 1 50
+turn K3 1 50
+tap EDIT
+wait 50
+turn K3 -1 50
+turn SELECT 2 50
+tap EDIT
+wait 100
+expect notes 10
+turn K1 2 50
+wait 100
+expect notes 10
 tap PLAY
 wait 700
 shot beatgrid.png
@@ -36,6 +53,28 @@ wait 50
 tapkey w2
 wait 100
 expect bars 2
+tap REC
+wait 100
+expect srec 0
+turn SELECT -3 50
+wait 200
+expect track 0
+tap REC
+wait 100
+tap FX
+wait 100
+tap EDIT
+wait 50
+turn K3 1 50
+wait 50
+tap EDIT
+wait 50
+turn PRESET 4 50
+turn SELECT 4 50
+tap EDIT
+wait 100
+expect notes 3
+shot notegrid.png
 tap REC
 wait 100
 expect srec 0
