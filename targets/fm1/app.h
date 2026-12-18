@@ -28,5 +28,6 @@ int fm1_battery(void);
 #define APP_STORE_MAP {0xFC000u, 0xDC000u, 0xD8000u, 0xDA000u, 0xD6000u, 0xD4000u}
 
 /* simulator checks (host/plat_host.c "expect") */
+#define APP_KEYS_SCREEN 1u      /* a layer button held shows its keys on the screen (OPTION CONTROL: KEYS ON SCREEN) */
 #define APP_HOST_EXPECT
 int app_expect(const char *what, int *got);

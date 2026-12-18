@@ -10,6 +10,10 @@ expect track 3
 tap REC
 wait 100
 expect srec 2
+# FX twice: the 16 white keys are the lane's steps (as a TR; the default: a key goes on the cursor's step)
+tap FX
+tap FX
+wait 50
 tapkey w0
 wait 50
 tapkey w4
@@ -50,6 +54,7 @@ release EDIT
 wait 100
 expect notes 10
 tap FX
+tap FX
 wait 50
 turn SELECT 1 50
 key 1 down 100
@@ -65,7 +70,24 @@ key 3 up
 wait 100
 expect notes 12
 tap FX
+tap FX
 wait 50
+key 1 down 100
+wait 50
+key 1 up
+wait 100
+expect notes 13
+key 1 down 100
+wait 50
+key 1 up
+wait 100
+expect notes 12
+turn ALGO 1 50
+wait 100
+expect notes 13
+turn ALGO -1 50
+wait 100
+expect notes 12
 tap PLAY
 wait 700
 shot beatgrid.png
