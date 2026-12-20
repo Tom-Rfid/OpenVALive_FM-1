@@ -1,6 +1,6 @@
 # Changelog
 
-# v0.3.7 — not released yet (OpenVALive CORE v0.4.7; 0.3.5 and 0.3.6 were previews only)
+# v0.3.7 — 20 December 2026 (OpenVALive CORE v0.4.7; 0.3.5 and 0.3.6 were previews only)
 
 - KEYS ON SCREEN on by default (a layer button held shows what its keys do; OPTION CONTROL turns it off).
 - BEAT GRID remade (6 rows of families, a cursor, steps cut in 2-4, velocity) and the NOTE GRID for synth tracks (FX in
