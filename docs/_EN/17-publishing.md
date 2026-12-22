@@ -6,8 +6,9 @@ The CI does the work (`.github/workflows/build.yml`):
 
 | You push | You get |
 |---|---|
-| a branch with a PR | a `preview-<branch>` prerelease: `.fwsc`, desktop apps, site |
-| `main` | the `nightly` prerelease and the website (gh-pages) |
+| a branch with a PR | the tests and the build, nothing published |
+| Actions > build > Run workflow on a branch ("release" not ticked) | a `preview-<branch>` prerelease: `.fwsc`, zips, site |
+| `main` | the website (gh-pages), no release |
 | a tag `vX.Y.Z` | a **release** with `openvalive-fm1-X.Y.Z.fwsc`, `firmware.json`, the installers and the desktop apps |
 
 To release: merge to `main`, update `VERSION` and `CHANGELOG.md`, then `git tag v0.2.0 && git push --tags`.

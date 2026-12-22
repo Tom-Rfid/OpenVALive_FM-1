@@ -1,9 +1,10 @@
 # OpenVALive FM-1 - full build: tests, FM-1 firmware, browser emulator, web installer site. The synth itself is
 # OpenVALive CORE, the va/ submodule, at the version this repository pins. Publishes:
-#   push to main      -> the site on the gh-pages branch + a rolling "nightly" pre-release
+#   push to main      -> the site on the gh-pages branch (no release)
 #   tag vX.Y.Z        -> the site + a GitHub release vX.Y.Z
-#   pull request      -> a "preview-<branch>" pre-release (same-repository branches only)
-#   manual run        -> a "preview-<branch>" pre-release (Actions tab > build > Run workflow)
+#   pull request      -> the tests and the build only
+#   manual run        -> a "preview-<branch>" pre-release (Actions tab > build > Run workflow, "release" not ticked);
+#                        "release" ticked: the release vX.Y.Z and its Kids edition
 # scripts/update-prebuilt.sh copies a release's files into prebuilt/ (committed in git).
 #
 # Forks: everything works the same in a fork. Change id_prefix in targets/fm1/fm1.toml, and the
@@ -211,10 +212,10 @@ jobs:
             "What's new: CHANGELOG.md. Recording loops step by step: docs/_EN/06-recording-live.md (FR: docs/_FR/06-enregistrer-en-live.md). The synth: OpenVALive CORE $CORE." > notes.md
           gh release create "v$VERSION" dist/* --target "$HEAD_SHA" --title "OpenVALive FM-1 $VERSION" --notes-file notes.md --latest
 
-      - name: Rolling pre-release (main = nightly, other branches = preview-<branch>)
-        if: ${{ !startsWith(github.ref, 'refs/tags/v') && !(github.event_name == 'workflow_dispatch' && inputs.release) }}
+      - name: Pre-release preview-<branch>, only when asked (Run workflow, "release" not ticked)
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.release }}
         run: |
-          if [ "$GITHUB_REF" = "refs/heads/main" ]; then TAG=nightly; else TAG="preview-$(echo "$BRANCH" | tr '/' '-')"; fi
+          TAG="preview-$(echo "$BRANCH" | tr '/' '-')"
           gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$TAG" dist/* --prerelease --target "$HEAD_SHA" \
             --title "OpenVALive FM-1 $VERSION ($TAG, $(echo "$HEAD_SHA" | cut -c1-7))" \
