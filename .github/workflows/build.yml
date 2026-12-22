@@ -2,7 +2,7 @@
 # OpenVALive CORE, the va/ submodule, at the version this repository pins. Publishes:
 #   push to main      -> the site on the gh-pages branch (no release)
 #   tag vX.Y.Z        -> the site + a GitHub release vX.Y.Z
-#   pull request      -> the tests and the build only
+#   pull request      -> nothing here (tests.yml runs the tests)
 #   manual run        -> a "preview-<branch>" pre-release (Actions tab > build > Run workflow, "release" not ticked);
 #                        "release" ticked: the release vX.Y.Z and its Kids edition
 # scripts/update-prebuilt.sh copies a release's files into prebuilt/ (committed in git).
@@ -16,7 +16,7 @@ on:
   push:
     branches: [main]
     tags: ['v*']
-  pull_request:
+    paths-ignore: ['docs/**', '*.md', 'fmhub.json']      # words and links only: nothing to build
   workflow_dispatch:
     inputs:
       release:

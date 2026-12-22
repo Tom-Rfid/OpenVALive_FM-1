@@ -1,7 +1,11 @@
 name: tests
 on:
   push:
-  pull_request:
+    branches: [main]
+    paths-ignore: ['docs/**', '*.md', 'fmhub.json']      # words and links only: nothing to build
+  pull_request:                                        # one check, before the merge into dev
+    branches: [dev]
+    paths-ignore: ['docs/**', '*.md', 'fmhub.json']      # words and links only: nothing to build
 jobs:
   fm1:
     runs-on: ubuntu-24.04
