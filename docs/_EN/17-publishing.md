@@ -6,7 +6,7 @@ The CI does the work (`.github/workflows/build.yml`):
 
 | You push | You get |
 |---|---|
-| a branch with a PR | the tests and the build, nothing published |
+| a branch with a PR | the tests, nothing built or published |
 | Actions > build > Run workflow on a branch ("release" not ticked) | a `preview-<branch>` prerelease: `.fwsc`, zips, site |
 | `main` | the website (gh-pages), no release |
 | a tag `vX.Y.Z` | a **release** with `openvalive-fm1-X.Y.Z.fwsc`, `firmware.json`, the installers and the desktop apps |
