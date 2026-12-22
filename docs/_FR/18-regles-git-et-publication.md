@@ -74,7 +74,7 @@ puis `main` fusionné dans `dev`.
 | Une release GitHub avec le `.fwsc` | `openvalive-fm1-X.Y.Z.fwsc`, depuis Actions > build > Run workflow sur `main` |
 | Le chemin du retour dans chaque paquet | le chargeur de mise à jour de fm1-base est dans chaque paquet |
 | Les deux puces flash (`0x856014`, `0xB36014`) | `firmware.json` liste les deux |
-| `fmhub.json` à la racine | `what`, `author`, `kinds`, `play` (émulateur), `cheat` (manuel), `image`, `color` |
+| `fmhub.json` à la racine | `what`, `author`, `kinds`, `play` (émulateur), `cheat` (le guide visuel, l'accueil du site ; il mène au manuel), `image`, `color` |
 | Une ligne `sounds` si le firmware contient des enregistrements | aucune : tous les sons sont synthétisés |
 | Testé sur un vrai FM-1, depuis la V15 de M-VAVE **et** un autre firmware, et ressorti | noté dans `STATUS.md` avec la date et la puce flash (`fm1_install.py --info`) |
 
