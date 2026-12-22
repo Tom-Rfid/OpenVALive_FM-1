@@ -6,8 +6,9 @@ La CI fait le travail (`.github/workflows/build.yml`) :
 
 | On pousse | On obtient |
 |---|---|
-| une branche avec une PR | une pré-release `preview-<branche>` : `.fwsc`, applis bureau, site |
-| `main` | la pré-release `nightly` et le site (gh-pages) |
+| une branche avec une PR | les tests et la compilation, rien n'est publié |
+| Actions > build > Run workflow sur une branche (« release » non coché) | une pré-release `preview-<branche>` : `.fwsc`, zips, site |
+| `main` | le site (gh-pages), pas de release |
 | un tag `vX.Y.Z` | une **release** avec `openvalive-fm1-X.Y.Z.fwsc`, `firmware.json`, les installeurs et les applis bureau |
 
 Pour publier : fusionner dans `main`, mettre à jour `VERSION` et `CHANGELOG.md`, puis

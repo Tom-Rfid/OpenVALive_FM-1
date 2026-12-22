@@ -2,14 +2,14 @@
 # OpenVALive - copies the files of a CI build (a GitHub release) into prebuilt/,
 # so the repository itself carries ready-to-use binaries.
 #
-#   bash scripts/update-prebuilt.sh [TAG] [OWNER/REPO]
-#     TAG         nightly (default), preview-<branch>, or a release such as v0.1.0
+#   bash scripts/update-prebuilt.sh TAG [OWNER/REPO]
+#     TAG         a release such as v0.3.7, or preview-<branch>
 #     OWNER/REPO  default: Tom-Rfid/OpenVALive_FM-1
 #
 # Needs curl, unzip and python3 (or the gh CLI). Then review and commit prebuilt/.
 set -euo pipefail
 
-TAG="${1:-nightly}"
+TAG="${1:?usage: update-prebuilt.sh TAG [OWNER/REPO]  (a release such as v0.3.7)}"
 REPO="${2:-Tom-Rfid/OpenVALive_FM-1}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="$ROOT/prebuilt"
